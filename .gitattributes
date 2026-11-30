@@ -1,0 +1,2 @@
+# Giữ NGUYÊN byte mọi tệp khi đẩy lên/kéo về từ git (không đổi CRLF<->LF): .bat cần CRLF, và máy co-san.tsv so sha256 từng tệp.
+* -text

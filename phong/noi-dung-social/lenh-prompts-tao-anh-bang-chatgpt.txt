@@ -1,0 +1,15 @@
+Fix ảnh để tránh quá giống AI tạo:
+1/ Phong cách ảnh chụp thật, ống kính 50mm, khẩu độ F1.8, nền mờ nhẹ.
+2/ Ánh sáng tự nhiên ban ngày, cân bằng trắng khoảng 5500K, không ám vàng, không lệch màu.
+3/Xóa hết chi tiết thừa, bóng đổ mềm, tự nhiên, màu điểm đạm, không quá rực
+
+các lệnh tạo ảnh bằng ChatGPT:
+1/ /360view => tạo ra góc nhìn 360 độ cho sản phẩm.
+2/ /xray => tạo hình minh họa theo phong cách X-quang/
+3/ /explodedview => tách sản phẩm thành nhiều bộ phận khác nhau.
+4/ /droneview => Biến sản phẩm có góc quay từ trên cao.
+5/ /anatomy => tạo bảng phân tích cấu trúc cắt lớp sản phẩm.
+6/ /premiumshowcase => biến sản phẩm thành một bức hình chuyên nghiệp.
+7/ /adcreative => biến sản phẩm thành một ấn phẩm quảng cáo
+
+→ Bản 1 (gốc, giữ để tham khảo). Dùng bản đầy đủ: phong/noi-dung-social/PROMPTS-TAO-ANH.md — các lệnh "/360view"… ở trên KHÔNG phải lệnh có sẵn của ChatGPT (xem mục 0 bản đầy đủ).

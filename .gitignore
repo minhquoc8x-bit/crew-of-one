@@ -1,0 +1,12 @@
+# Gói miễn phí — thứ KHÔNG được commit (dữ liệu và tệp riêng của máy bạn)
+_tam/
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.env
+*.env
+*.key
+*.pem
+dieu-phoi/BANG-DIEU-KHIEN.md
+dieu-phoi/BANG-DIEU-KHIEN.html
+dieu-phoi/bang-dieu-khien/co-san.tsv

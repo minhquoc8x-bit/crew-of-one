@@ -1,0 +1,70 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py -B dieu-phoi/bang-dieu-khien/sinh_bang.py *)",
+      "PowerShell(py -B dieu-phoi/bang-dieu-khien/sinh_bang.py *)",
+      "Bash(py -B dieu-phoi/nap-phong/kiem_nap_phong.py *)",
+      "PowerShell(py -B dieu-phoi/nap-phong/kiem_nap_phong.py *)",
+      "Bash(py -B dieu-phoi/giao-viec/kiem_phieu.py *)",
+      "PowerShell(py -B dieu-phoi/giao-viec/kiem_phieu.py *)",
+      "Bash(py -B cong-cu/quet_khoa.py *)",
+      "PowerShell(py -B cong-cu/quet_khoa.py *)",
+      "Bash(python3 -B dieu-phoi/bang-dieu-khien/sinh_bang.py *)",
+      "Bash(python3 -B dieu-phoi/nap-phong/kiem_nap_phong.py *)",
+      "Bash(python3 -B dieu-phoi/giao-viec/kiem_phieu.py *)",
+      "Bash(python3 -B cong-cu/quet_khoa.py *)",
+      "Bash(py -B dieu-phoi/giao-viec/ghi_nhat_ky.py *)",
+      "PowerShell(py -B dieu-phoi/giao-viec/ghi_nhat_ky.py *)",
+      "Bash(python3 -B dieu-phoi/giao-viec/ghi_nhat_ky.py *)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/*.env)",
+      "Read(./**/*.key)",
+      "Read(./**/*.pem)",
+      "Read(./**/khoa-api*)",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "DesignSync",
+      "EnterWorktree",
+      "ExitWorktree",
+      "ListAgents",
+      "Monitor",
+      "NotebookEdit",
+      "PushNotification",
+      "RemoteTrigger",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "SendMessage",
+      "TaskStop",
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Agent(general-purpose)",
+      "Agent(statusline-setup)",
+      "Agent(claude)",
+      "Agent(web-fetch)"
+    ],
+    "blockReadsOutsideWorkingDirectories": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-B",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/chan_loi_khai.py"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  },
+  "disableBundledSkills": true
+}

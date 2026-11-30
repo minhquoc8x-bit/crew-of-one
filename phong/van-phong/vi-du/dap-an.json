@@ -1,0 +1,37 @@
+{
+  "ngay_chot": "2026-11-20",
+  "khach": {
+    "KH01": {
+      "ten": "Công ty Mẫu Một",
+      "phai_thu": 51100000,
+      "con_lai": 35600000,
+      "qua_han": 20000000,
+      "so_dong_giao_dich": 5
+    },
+    "KH02": {
+      "ten": "Cửa hàng Ví Dụ Hai",
+      "phai_thu": 17150000,
+      "con_lai": 10850000,
+      "qua_han": 5750000,
+      "so_dong_giao_dich": 3
+    },
+    "KH03": {
+      "ten": "Đại lý Thử Nghiệm Ba",
+      "phai_thu": 35600000,
+      "con_lai": 25600000,
+      "qua_han": 14600000,
+      "so_dong_giao_dich": 3
+    }
+  },
+  "tong": {
+    "phai_thu": 103850000,
+    "con_lai": 72050000,
+    "qua_han": 40350000
+  },
+  "doanh_thu_theo_nhom_2_thang": {
+    "Văn phòng phẩm": 4740000,
+    "Đồ gia dụng": 2055000,
+    "Thực phẩm khô": 1860000
+  },
+  "doanh_thu_tong_2_thang": 8655000
+}
