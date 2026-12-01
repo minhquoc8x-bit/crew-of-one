@@ -18,7 +18,7 @@ MODEL: <inherit | haiku | sonnet | opus> · EFFORT: <low | medium | high> — <l
 ### Luật cứng máy chấm (chép từ mục 4 `phong/<phòng>/NAP-PHONG.md` — bỏ khối nếu việc không thuộc phòng)
 <chép các dòng "máy chấm" của mục 4 hồ sơ nạp mà việc này chạm tới (vd Web: `<meta name="description">`, `noindex` khi chạy thử, nút chốt đơn `<a href>` thật…) — thợ biết trước, sửa một lượt; không chép thì thợ chỉ biết khi máy trượt (BH13b v3: thợ trượt "thiếu meta description" vì hồ sơ nạp Web còn khuôn trống). Ngưỡng của phiếu (số chữ, số dòng) **không rộng hơn** ngưỡng phòng (BH13b v4: phiếu 120–300 chữ, phòng ≤ 200).>
 
-Hồ sơ thiếu số liên hệ (Zalo/SĐT) mà việc cần nút liên hệ ⇒ phiếu ghi: số mẫu `0900000000` + nhãn `[CẦN: số … thật]` cạnh nút — ⛔ chữ giữ chỗ trong link (vd `zalo.me/SO-ZALO`): máy phòng Web chặn, thợ phải làm lại (luật: `phong/web/AGENTS.md` mục 4.3 — phòng Web chỉ có ở gói đủ; gói không có phòng Web thì bỏ qua dòng này).
+Hồ sơ thiếu số liên hệ (Zalo/SĐT) mà việc cần nút liên hệ ⇒ phiếu ghi: số mẫu `0900000000` + nhãn `[CẦN: số … thật]` cạnh nút — ⛔ chữ giữ chỗ trong link (vd `zalo.me/SO-ZALO`): máy phòng Web chặn, thợ phải làm lại (luật: `phong/web/AGENTS.md` mục 4.3 — phòng Web chỉ có ở Bản Trọn bộ; gói không có phòng Web thì bỏ qua dòng này).
 
 ## 3. ĐƯỢC GHI
 - Đầu ra: `dieu-phoi/giao-viec/<MÃ>/ra/**`

@@ -100,7 +100,7 @@ def main():
              " · ".join(c["chu_cam_nganh"]) or "không"))
     if c["chua_dien"]:
         print("  CHƯA ĐIỀN %d ô: %s" % (len(c["chua_dien"]), ", ".join(k for k, _ in c["chua_dien"])))
-        print("  ⇒ điền theo dòng ↳ dưới mỗi ô (gói đủ: lệnh /khoi-tao — gói miễn phí không có, tự điền); mẫu: vi-du-ho-so/ho-so-tiem-banh.md")
+        print("  ⇒ điền theo dòng ↳ dưới mỗi ô (Bản Trọn bộ: lệnh /khoi-tao — Bản Miễn phí không có, tự điền); mẫu: vi-du-ho-so/ho-so-tiem-banh.md")
         return 1
     print("  ĐỦ ô.")
     return 0

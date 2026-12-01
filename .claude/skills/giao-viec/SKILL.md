@@ -1,7 +1,7 @@
 ---
 name: giao-viec
-description: Điều phối giao một việc cho thợ và nghiệm thu độc lập — soạn phiếu tự chứa, phái agent con tho làm, phái agent con nghiem-thu kiểm bằng máy (chỉ đưa phiếu + đầu ra), rồi ghi sổ. Người dùng gõ /giao-viec <mô tả việc>.
-argument-hint: "<mô tả việc cần thợ làm>"
+description: AI Agent điều phối giao một việc — viết brief giao việc tự chứa, phái AI Agent chuyên môn (agent tho) làm, phái AI Agent kiểm định (agent nghiem-thu) chấm bằng máy chỉ trên brief + đầu ra, rồi ghi sổ. Người dùng gõ /giao-viec <mô tả việc>.
+argument-hint: "<mô tả việc cần giao>"
 disable-model-invocation: true
 ---
 
@@ -18,10 +18,10 @@ Lệnh này ĐỦ luật cho một vòng giao việc (bản đầy đủ: `dieu-
 3. **Phái agent con `tho`.** Prompt chỉ một câu: `Làm đúng phiếu dieu-phoi/giao-viec/<MÃ>/PHIEU.md`. Khối tóm tắt thợ trả về là **lời khai**, chưa phải bằng chứng. Thợ trả `CHẶN: dòng #n …` (máy trượt mà đầu ra không sửa được) ⇒ ⛔ phái nghiệm thu; sửa nguyên nhân (phiếu / báo chủ sửa hồ sơ), kiểm `--truoc-giao`, giao lại. Thợ khai lỗi **thủ tục** (lỡ nối lệnh, lệnh bị từ chối) mà lần chạy lệnh đơn đã ĐẠT ⇒ **không** phải lý do giao lại — sang bước 4, nghiệm thu tự chạy máy.
 4. **Phái agent con `nghiem-thu`.** Prompt **chỉ có hai đường dẫn**, đúng dạng:
    `Phiếu: dieu-phoi/giao-viec/<MÃ>/PHIEU.md · Đầu ra: dieu-phoi/giao-viec/<MÃ>/ra/`
-   ⛔ Không dán lời khai, tóm tắt, số đo của thợ vào prompt này — phá luật "người làm ≠ người nghiệm thu".
+   ⛔ Không dán lời khai, tóm tắt, số đo của thợ vào prompt này — phá luật "người làm ≠ người kiểm định".
 5. **Kết luận + ghi sổ.**
    - Nghiệm thu `KHÔNG ĐẠT` ⇒ không ghi "xong"; giao lại (bước 3) kèm dòng trượt, hoặc báo chủ nếu chạm 4 cổng người.
    - `ĐẠT` ⇒ tự mở file đầu ra để nhìn các mục `CẦN MẮT`, rồi ghi **một dòng** nhật ký bằng máy (chỉ Điều phối được chạy — hook chặn agent con):
      `py -B dieu-phoi/giao-viec/ghi_nhat_ky.py "- YYYY-MM-DD · <MÃ> <việc> · agent tho · ĐẠT (máy: đạt N/N; mắt: …) · → dieu-phoi/giao-viec/<MÃ>/BAO-CAO.md"`
      (việc thuộc một phòng: thêm `--so phong/<phòng>/so.md`).
-   - Báo chủ ≤ 6 dòng: việc · kết quả nghiệm thu (máy) · việc đẻ ra.
+   - Báo chủ ≤ 6 dòng: việc · kết quả kiểm định (máy) · việc đẻ ra. **Lời nói với chủ:** từ ngữ theo bảng 🗣️ `AGENTS.md` mục 0 — tự xưng AI Agent điều phối; agent `tho` = AI Agent chuyên môn, agent `nghiem-thu` = AI Agent kiểm định, phiếu = brief giao việc, nghiệm thu = kiểm định (⛔ nói "thợ", "phiếu", "nghiệm thu", "Điều phối" trơn).

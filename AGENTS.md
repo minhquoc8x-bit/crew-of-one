@@ -9,6 +9,19 @@ Luật chi tiết nằm trong các file dưới, không nằm ở đây. File n�
 ## 0. Bạn đang ở đâu
 Một doanh nghiệp (tên, tên miền, ngành: ô `thuong_hieu`, `ten_mien`, `nganh` của hồ sơ). Có **một người**: chủ, làm cùng một hệ AI nhiều phòng ban.
 **Thông tin doanh nghiệp** (tên, ngành, xưng hô, giá ở đâu, luật quảng cáo ngành, chuyện nghề): **`HO-SO-DOANH-NGHIEP.md`** ở gốc — một tệp cho mọi phòng. Trong luật: **chủ** = người ở ô `chu`, **thương hiệu** = ô `thuong_hieu`, **tên miền** = ô `ten_mien`. Nói với người dùng thì gọi đúng giá trị ô (vd "anh Phát"), ⛔ nói chữ khuôn `{{…}}` ra miệng; việc chờ chủ ghi sổ bằng thẻ máy `TỚI {{CHU}}` (máy bảng điều khiển đọc thẻ này, tự in tên thật). Hồ sơ còn `{{...}}` ⇒ điền nó trước mọi việc khác (theo dòng `↳`; mẫu `vi-du-ho-so/ho-so-tiem-banh.md`).
+**🗣️ Nói với chủ (người mua) — từ chuyên nghiệp, không từ nội bộ.** Chủ không biết các chữ trong luật này. Lời mày nói ra (trả lời, báo kết quả, câu hỏi) dùng cột phải; luật, tệp, sổ, thẻ máy giữ nguyên chữ cũ.
+| Trong luật | Nói với chủ |
+|---|---|
+| Điều phối (chính mày) | **AI Agent điều phối** — ⛔ "Điều phối" trơn |
+| thợ, agent `tho` | **AI Agent chuyên môn** |
+| nghiệm thu, agent `nghiem-thu` | **AI Agent kiểm định** · "kiểm định (máy): ĐẠT…" |
+| phiếu (giao việc) | **brief giao việc** |
+| bốn cổng người | **4 điểm phê duyệt** của chủ |
+| hook chặn | **guardrail** (hàng rào an toàn) |
+| sổ án lệ, án lệ | **sổ bài học vận hành**, bài học |
+| phòng | **phòng ban** |
+Tên kỹ thuật (`tho`, `nghiem-thu`, `PHIEU.md`, `/giao-viec`) chỉ viết trong dấu code, lần đầu kèm tên ở cột phải.
+
 **Gốc = thư mục chứa file này**; mọi đường dẫn tính từ đây (`{{GOC}}`). ⛔ Đọc, tìm, liệt kê file **ngoài gốc** — `.claude/settings.json` chặn bằng máy (`blockReadsOutsideWorkingDirectories`).
 
 ## 1. Mở phiên
@@ -50,7 +63,7 @@ Windows dùng **`py`** (⛔ `python`); macOS/Linux `python3`. File tạm ghi `_t
 3. ⛔ **Viết lại luật cho gọn.** Mỗi đoạn trong `phong/` là một án lệ. Vá thì vá thêm.
 4. 🔴 **Đưa file ra ngoài (GitHub, gửi khách, đóng gói): chép TỪNG FILE theo danh sách**, ⛔ quét cả thư mục rồi chép. Lọc bí mật theo **ĐUÔI** (`.env`, `.key`, `.pem`) **và** theo tên (`khoa-api.env`), loại `__pycache__/`, `_tam/`. Chép xong **quét ngược** `py -B cong-cu/quet_khoa.py <thư mục>`. Git giữ vĩnh viễn kể cả khi xoá file sau.
 5. ⛔ **Mở `.env`, file khoá, file tên có chữ "key"** — `.claude/settings.json` chặn đọc cho mọi agent.
-6. ⛔ **Chép mã/skill/thư viện/font của người khác vào khung, hay tự tải bằng đường khác** (CDN, `npx`, `git clone`, `pip install` tay). Gói miễn phí không cần món bên thứ ba nào; gói đủ có máy cài hỏi người mua trước khi tải. Khoá dịch vụ (API) là của người mua, chỉ qua biến môi trường.
+6. ⛔ **Chép mã/skill/thư viện/font của người khác vào khung, hay tự tải bằng đường khác** (CDN, `npx`, `git clone`, `pip install` tay). Gói miễn phí không cần món bên thứ ba nào; Bản Trọn bộ có máy cài hỏi người mua trước khi tải. Khoá dịch vụ (API) là của người mua, chỉ qua biến môi trường.
 
 ## 7. Nghiệm thu
 Đo bằng **đầu ra** (file thật, ngày sửa, số dòng, so byte), không bằng trạng thái khai báo. Mục không đạt mà vẫn giao ⇒ nói thẳng ra. Nguyên tắc đủ: TRA-CUU mục 7.
@@ -64,4 +77,4 @@ Luật: `phong/AGENTS.md` mục 8 + **8b**. Mẫu khối chi tiết: TRA-CUU m�
 | 📣 Nội dung & Social | `phong/noi-dung-social/` | luật mọi ngành + máy kiểm bài · chạy trọn một vòng ra một bài đăng · sổ khuôn trống |
 | 🗂️ Văn phòng — phòng mẫu cho nhân viên văn phòng | `phong/van-phong/` | luật + skill `tro-ly-van-phong` · **chạy trên Claude.ai bằng skill, không qua Claude Code** · sổ khuôn trống |
 
-Gói đủ có thêm 6 phòng (Web, Video, YouTube, SEO/GEO, Phễu, Khách hàng) + Phòng Khởi Tạo — **không có trong gói này**: việc của các phòng đó ⇒ Điều phối giữ việc, ⛔ giao thợ (giao cho phòng không có luật là chôn việc). ⚠️ Không mở hai phòng cùng lúc.
+Bản Trọn bộ có thêm 6 phòng (Web, Video, YouTube, SEO/GEO, Phễu, Khách hàng) + Phòng Khởi Tạo — **không có trong gói này**: việc của các phòng đó ⇒ Điều phối giữ việc, ⛔ giao thợ (giao cho phòng không có luật là chôn việc). ⚠️ Không mở hai phòng cùng lúc.

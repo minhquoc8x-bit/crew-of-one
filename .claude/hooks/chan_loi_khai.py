@@ -122,14 +122,17 @@ def glob_khop_loi_khai(mau, p, cwd):
 
 def chan(ly_do):
     sys.stderr.write(
-        "CHẶN (hook chan_loi_khai): agent nghiem-thu không được đọc lời khai của thợ "
-        "(BAO-CAO*, TIEN-DO*, NOP-BAI*) — " + ly_do + ". Kết luận chỉ dựa trên máy kiem_phieu.py + file trong ra/.\n")
+        "Guardrail đã chặn AI Agent kiểm định " + ly_do + ". Vì sao: luật chấm độc lập của đội — bên chấm không đọc "
+        "báo cáo tự khai của AI Agent chuyên môn (tệp `BAO-CAO*`, `TIEN-DO*`, `NOP-BAI*`), để lời tự khen không kéo lệch điểm. "
+        "Làm thay: chấm bằng code chấm `kiem_phieu.py` và đọc bài làm trong thư mục `ra/`. Bạn không cần làm gì, việc vẫn chạy tiếp.\n")
     sys.exit(2)
 
 
 def chan_but(ly_do):
-    sys.stderr.write("CHẶN (hook chan_loi_khai): luật một cây bút — agent con không ghi sổ, chỉ Điều phối ghi ("
-                     + ly_do + "). Thợ báo về bằng BAO-CAO.md + một dòng NOP-BAI.csv.\n")
+    sys.stderr.write("Guardrail đã chặn " + ly_do + ". Vì sao: luật một cây bút — chỉ AI Agent điều phối được ghi sổ phòng ban "
+                     "và nhật ký của đội, để sổ không bị ghi chồng hay bị bên làm bài tự ghi công. Làm thay: AI Agent chuyên môn "
+                     "báo kết quả trong `BAO-CAO.md` và một dòng `NOP-BAI.csv`, AI Agent điều phối đọc rồi tự ghi sổ. "
+                     "Bạn không cần làm gì, việc vẫn chạy tiếp.\n")
     sys.exit(2)
 
 
@@ -141,7 +144,8 @@ def main():
     try:
         du_lieu = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="replace") or "{}")
     except Exception as e:  # noqa: BLE001
-        sys.stderr.write(f"chan_loi_khai: đầu vào hook không đọc được ({e}) — chặn cho an toàn\n")
+        sys.stderr.write(f"Guardrail (`chan_loi_khai.py`) không đọc được thông tin Claude Code gửi sang ({e}) nên chặn cho an toàn. "
+                         "Thao tác này chưa chạy. Gõ lại yêu cầu; lặp lại nhiều lần thì chụp màn hình dòng này gửi người làm bộ.\n")
         sys.exit(2)
     cong_cu = du_lieu.get("tool_name", "")
     vao = du_lieu.get("tool_input") or {}
@@ -150,35 +154,35 @@ def main():
         if cong_cu in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
             p = vao.get("file_path") or vao.get("notebook_path") or ""
             if any(SO.search(x) for x in cac_dang(p, cwd)):
-                chan_but(f"{cong_cu} {p}")
+                chan_but(f"AI Agent chuyên môn hoặc AI Agent kiểm định dùng {cong_cu} sửa sổ `{p}`")
         if cong_cu in ("Bash", "PowerShell") and "ghi_nhat_ky" in str(vao.get("command", "")).lower():
-            chan_but("chạy ghi_nhat_ky.py")
+            chan_but("AI Agent chuyên môn hoặc AI Agent kiểm định chạy `ghi_nhat_ky.py` (máy ghi nhật ký)")
     if du_lieu.get("agent_type") != AGENT_CHAN:
         sys.exit(0)
 
     if cong_cu == "Read":
         if la_loi_khai(vao.get("file_path", ""), cwd):
-            chan(f"Read {vao.get('file_path')}")
+            chan(f"mở tệp `{vao.get('file_path')}` (báo cáo tự khai)")
     elif cong_cu == "Grep":
         duong = vao.get("path", "")
         if duong and la_loi_khai(duong, cwd):
-            chan(f"Grep vào file {duong}")
+            chan(f"tìm chữ trong tệp `{duong}` (báo cáo tự khai)")
         if MAU_LOI_KHAI.search(str(vao.get("glob", ""))):
-            chan(f"Grep glob '{vao.get('glob')}'")
+            chan(f"tìm chữ trong các tệp khớp mẫu `{vao.get('glob')}` (mẫu nhắm báo cáo tự khai)")
         if thu_muc_co_loi_khai(duong, cwd):
-            chan(f"Grep cả thư mục '{duong or cwd}' có chứa file lời khai — grep thẳng vào ra/ hoặc một file đầu ra")
+            chan(f"tìm chữ trong cả thư mục `{duong or cwd}` (trong đó có báo cáo tự khai) — tìm thẳng trong `ra/` hoặc một tệp bài làm")
     elif cong_cu == "Glob":
         if MAU_LOI_KHAI.search(str(vao.get("pattern", ""))) or MAU_LOI_KHAI.search(str(vao.get("path", ""))):
-            chan(f"Glob '{vao.get('pattern')}' trong '{vao.get('path', '')}'")
+            chan(f"liệt kê tệp theo mẫu `{vao.get('pattern')}` trong `{vao.get('path', '')}` (mẫu nhắm báo cáo tự khai)")
         if glob_khop_loi_khai(str(vao.get("pattern", "")), vao.get("path", ""), cwd):
-            chan(f"Glob '{vao.get('pattern')}' khớp file lời khai (vd mẫu 'BAO*') — glob thẳng vào ra/ với mẫu không trúng lời khai")
-    elif cong_cu in ("Bash", "PowerShell"):   # 30/11 Chu Lợi: PowerShell (Windows) xử như Bash — trước đó lọt qua
+            chan(f"liệt kê tệp theo mẫu `{vao.get('pattern')}` (mẫu trúng báo cáo tự khai, vd `BAO*`) — liệt kê thẳng trong `ra/` bằng mẫu không trúng các tệp này")
+    elif cong_cu in ("Bash", "PowerShell"):   # 30/11 (vá sau BH17): PowerShell (Windows) xử như Bash — trước đó lọt qua
         lenh = str(vao.get("command", ""))
         if MAU_LOI_KHAI.search(lenh):
-            chan(f"lệnh {cong_cu} nhắc tên file lời khai")
+            chan(f"chạy lệnh {cong_cu} có nhắc tên báo cáo tự khai")
         if NOI_LENH.search(lenh) or not LENH_MAY.match(lenh):
-            chan("nghiem-thu chỉ được chạy một lệnh đơn `py -B dieu-phoi/giao-viec/kiem_phieu.py <phiếu> <đầu ra>` "
-                 "(macOS/Linux: python3); xem file đầu ra thì dùng Read")
+            chan("chạy lệnh khác lệnh chấm — chỉ được chạy đúng một lệnh đơn `py -B dieu-phoi/giao-viec/kiem_phieu.py <brief> <thư mục bài làm>` "
+                 "(macOS/Linux: `python3`), không nối thêm lệnh; xem tệp bài làm thì dùng Read")
     sys.exit(0)
 
 

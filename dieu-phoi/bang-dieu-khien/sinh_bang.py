@@ -83,8 +83,8 @@ NS_REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 NGAY_SO_CU = 14      # số đo cũ hơn ⇒ cờ "Điều phối đo lại" (D4: chỉ mục số dư/credit/số khách, xem doc_so_song)
 NGAY_VIEC_TON = 14   # việc mở tồn lâu hơn ⇒ nhãn (8b.4 nới 03/11: chỉ việc TỚI Điều phối mới dán nhãn)
 NGAY_DAU_RA = 21     # cửa sổ quét đầu ra chưa nghiệm thu (D4: bỏ mốc "sau nhật ký mới nhất" — góc khuất 3 của D3)
-NHAN_TON = "Điều phối xem lại: làm / giao / bỏ"
-NHAN_TON_HTML = "Điều phối xem lại: làm / giao / bỏ"
+NHAN_TON = "AI Agent điều phối xem lại: làm / giao / bỏ"
+NHAN_TON_HTML = "AI Agent điều phối xem lại: làm / giao / bỏ"
 TRAN_LA_BAN = 8      # số dòng tối đa của mục 🧭 mỗi phòng (luật 8b.1)
 # thư mục không phải đầu ra: tên bắt đầu "_" hoặc "." (rác, lưu, to_delete…) + các tên dưới
 # D4: bỏ luôn nhánh media/dữ liệu thô khỏi đường quét (đo 03/11: nguon-ngoai 5.616 file,
@@ -1112,7 +1112,7 @@ def doc_dau_ra(goc, phong, loi, nk_dieu_phoi=None, cac_nop=None, han=None):
                                                     else " · ⚠️ không thấy mục NHẬT KÝ ĐIỀU PHỐI"),
            "muc": None, "ho_so": 0}
     if nk_dieu_phoi is None:
-        loi.append("so-chung.md: không thấy mục ## NHẬT KÝ ĐIỀU PHỐI — đầu ra công cụ chung không biết cái nào đã nghiệm thu")
+        loi.append("so-chung.md: không thấy mục ## NHẬT KÝ ĐIỀU PHỐI — đầu ra công cụ chung không biết cái nào đã kiểm định")
     try:
         rec["muc"], _ = quet_phong(goc, "dieu-phoi", san, da_ke, chi_bao_cao=True, han=han)
     except Exception as e:
@@ -1166,7 +1166,7 @@ def doc_tho(goc, loi):
     try:
         text = doc_text(p)
     except Exception as e:
-        loi.append(f"nhat-ky.tsv thợ: {e}")
+        loi.append(f"nhat-ky.tsv AI Agent chuyên môn: {e}")
         return None
     theo_thang = {}
     tong = dat1 = 0
@@ -1417,7 +1417,7 @@ def fmt_dong_viec(it, rong=200):
 def fmt_so_song(s):
     gia = f"{s['gia_tri']} {s['don_vi']}".strip()
     tuoi = f"{s['tuoi']} ngày" if s["tuoi"] is not None else "?"
-    co = f" · ⚠️ Điều phối đo lại ({'; '.join(s['ly_do'])})" if s["ly_do"] else ""
+    co = f" · ⚠️ AI Agent điều phối đo lại ({'; '.join(s['ly_do'])})" if s["ly_do"] else ""
     ghi = f" · {cat_ngan(s['ghi_chu'])}" if s["ghi_chu"] else ""
     return f"**{s['muc']}:** {gia} · đo {s['ngay_do']} ({tuoi}){co} · nguồn: {s['nguon']}{ghi}"
 
@@ -1546,7 +1546,7 @@ def render_md(d, muc_cat=0):
           "(`py -B cong-cu/phu-thuoc/yeu_cau_may.py --may --phong <phòng>`), ⛔ tự cài; phòng không cần món đó cứ làm.")
     a("")
     # Số sống
-    a("## 💰 Số sống (`dieu-phoi/SO-SONG.csv` — số trong sổ/phiếu mà khác đây thì đây đúng)")
+    a("## 💰 Số sống (`dieu-phoi/SO-SONG.csv` — số trong sổ hay brief mà khác đây thì đây đúng)")
     if d["so_song"] is None:
         a(cc("so_song", "KHÔNG ĐO ĐƯỢC: SO-SONG.csv thiếu hoặc đọc lỗi"))
     else:
@@ -1567,11 +1567,11 @@ def render_md(d, muc_cat=0):
         a(fmt_dong_viec(it, None) + f" (sổ {it['phong']})")
     a("")
     # Đầu ra chưa nghiệm thu
-    a(f"## 📦 Đầu ra chưa nghiệm thu ({dem_dau_ra(d)})")
+    a(f"## 📦 Đầu ra chưa kiểm định ({dem_dau_ra(d)})")
     if d["nop_mo"] is None:
         a("**Hộp nộp bài:** " + cc("nop_bai", "KHÔNG ĐO ĐƯỢC: `dieu-phoi/giao-viec/NOP-BAI.csv` thiếu hoặc đọc lỗi"))
     else:
-        a(f"**Hộp nộp bài** (`dieu-phoi/giao-viec/NOP-BAI.csv`, nguồn chính): {len(d['nop_mo'])} dòng chưa có nhật ký 8b trỏ tới. Nghiệm thu = ghi dòng nhật ký `→` đúng đường dẫn.")
+        a(f"**Hộp nộp bài** (`dieu-phoi/giao-viec/NOP-BAI.csv`, nguồn chính): {len(d['nop_mo'])} dòng chưa có nhật ký 8b trỏ tới. Đã kiểm định = có dòng nhật ký `→` đúng đường dẫn.")
         for x in reversed(d["nop_mo"]):
             a("- " + fmt_nop_bai(x))
     a("")
@@ -1610,7 +1610,7 @@ def render_md(d, muc_cat=0):
         a("KHÔNG ĐO ĐƯỢC: không tách được mốc nào" if d["chu"] is None else "Không có mốc tương lai trong việc mở.")
     a("")
     # Việc giữa phòng / tới Điều phối
-    a(f"## 🔁 Việc mở khác — giữa phòng / tới Điều phối ({len(d['giua_phong']) if d['giua_phong'] is not None else '?'})")
+    a(f"## 🔁 Việc mở khác — giữa phòng ban / tới AI Agent điều phối ({len(d['giua_phong']) if d['giua_phong'] is not None else '?'})")
     if d["giua_phong"] is None:
         a(cc("so_chung", "KHÔNG ĐO ĐƯỢC: so-chung.md đọc lỗi"))
     elif chi_tiet_giua:
@@ -1648,7 +1648,7 @@ def render_md(d, muc_cat=0):
                 for ln in p["la_ban"]:
                     a("- " + cat_ngan(re.sub(r"^- ", "", ln)))
                 if p["la_ban_bo"]:
-                    a(f"- ⚠️ 🧭 dài hơn luật {TRAN_LA_BAN} dòng (8b.1) {p['la_ban_bo']} dòng: Điều phối viết gọn lại")
+                    a(f"- ⚠️ 🧭 dài hơn luật {TRAN_LA_BAN} dòng (8b.1) {p['la_ban_bo']} dòng: AI Agent điều phối viết gọn lại")
             if p["viec_mo"] is None:
                 a("- Việc mở: KHÔNG ĐO ĐƯỢC: không thấy mục 📌 VIỆC CÒN MỞ (sổ lệch khuôn?)")
             else:
@@ -1683,7 +1683,7 @@ def render_md(d, muc_cat=0):
             a(f"- {phong}: {gio} — {cat_ngan(nd, rong_phu)}")
     a("")
     # Thợ
-    a("## 🧑‍🔧 Thợ Claude Code (`tho-claude-code/nhat-ky.tsv`)")
+    a("## 🧑‍🔧 Nhật ký AI Agent chuyên môn (`tho-claude-code/nhat-ky.tsv`)")
     if d["tho"] is None:
         a(cc("tho", "KHÔNG ĐO ĐƯỢC: nhat-ky.tsv đọc lỗi"))
     else:
@@ -1750,14 +1750,14 @@ def render_md(d, muc_cat=0):
     # Bản đồ file
     a("## 🗺️ Bản đồ file (con trỏ cố định)")
     if c.get("toi"):
-        a("- Luật `AGENTS.md` · sổ `dieu-phoi/so-chung.md` · phiếu `dieu-phoi/giao-viec/` · lệnh `.claude/` · đủ: `.html`")
+        a("- Luật `AGENTS.md` · sổ `dieu-phoi/so-chung.md` · brief giao việc `dieu-phoi/giao-viec/` · lệnh `.claude/` · đủ: `.html`")
         # chú thích trong ngoặc ở tiêu đề mục phụ (số đếm ở 🔴 📦 🔁 không đụng)
         L = [re.sub(r" \([^)]*\)$", "", x) if x.startswith(("## ⏰", "## 💓", "## 🧑", "## 📱", "## 🚀", "## 🗺")) else x
              for x in L]
         return che_ca_nhan("\n".join(L) + "\n")
     if c["gon"]:
         a("- Luật: `AGENTS.md`, `phong/AGENTS.md` · sổ chung: `dieu-phoi/so-chung.md` · số sống: `dieu-phoi/SO-SONG.csv`")
-        a("- Sổ phòng: `phong/<phòng>/so.md` · hồ sơ nạp: `phong/<phòng>/NAP-PHONG.md` · phiếu: `dieu-phoi/giao-viec/` · lệnh + agent con: `.claude/`")
+        a("- Sổ phòng: `phong/<phòng>/so.md` · hồ sơ nạp: `phong/<phòng>/NAP-PHONG.md` · brief giao việc: `dieu-phoi/giao-viec/` · lệnh + agent con: `.claude/`")
         return che_ca_nhan("\n".join(L) + "\n")
     for dong in [
         "Luật gốc: `AGENTS.md` · luật phòng: `phong/AGENTS.md` · luật khách: `phong/khach-hang/AGENTS.md`",
@@ -1847,7 +1847,7 @@ def render_html(d):
     else:
         a("<table><tr><th>Mục</th><th>Giá trị</th><th>Ngày đo</th><th>Tuổi</th><th>Nguồn</th><th>Ghi chú</th></tr>")
         for s in d["so_song"]:
-            co = (f"<br><span class='ton'>⚠️ Điều phối đo lại ({esc('; '.join(s['ly_do']))})</span>"
+            co = (f"<br><span class='ton'>⚠️ AI Agent điều phối đo lại ({esc('; '.join(s['ly_do']))})</span>"
                   if s["ly_do"] else "")
             tuoi = f"{s['tuoi']} ngày" if s["tuoi"] is not None else "?"
             a(f"<tr><td><b>{esc(s['muc'])}</b>{co}</td><td>{esc((s['gia_tri'] + ' ' + s['don_vi']).strip())}</td>"
@@ -1865,7 +1865,7 @@ def render_html(d):
         a("<ul>" + "".join(li_viec(it) for it in (d["chu"] + d["chu_phong"])) + "</ul>")
     a("</section>")
     # Đầu ra chưa nghiệm thu
-    a(f"<section><h2>📦 Đầu ra chưa nghiệm thu ({dem_dau_ra(d)})</h2>")
+    a(f"<section><h2>📦 Đầu ra chưa kiểm định ({dem_dau_ra(d)})</h2>")
     if d["nop_mo"] is None:
         a("<p><b>Hộp nộp bài: KHÔNG ĐO ĐƯỢC</b> — <code>phong/_giao-viec/NOP-BAI.csv</code> thiếu hoặc đọc lỗi</p>")
     else:
@@ -1902,7 +1902,7 @@ def render_html(d):
         a("<li>Không có mốc tương lai trong việc mở.</li>")
     a("</ul></section>")
     # Giữa phòng
-    a(f"<section><details><summary><b>🔁 Việc mở khác — giữa phòng / tới Điều phối ({len(d['giua_phong']) if d['giua_phong'] is not None else '?'})</b> — bấm để mở</summary><ul>")
+    a(f"<section><details><summary><b>🔁 Việc mở khác — giữa phòng ban / tới AI Agent điều phối ({len(d['giua_phong']) if d['giua_phong'] is not None else '?'})</b> — bấm để mở</summary><ul>")
     if d["giua_phong"]:
         for it in d["giua_phong"]:
             a(li_viec(it, 260))
@@ -1923,7 +1923,7 @@ def render_html(d):
                 for ln in p["la_ban"]:
                     a(f"<li>🧭 {md_inline(re.sub(r'^- ', '', ln))}</li>")
                 if p["la_ban_bo"]:
-                    a(f"<li class='nho'>⚠️ 🧭 dài hơn luật {TRAN_LA_BAN} dòng (8b.1) {p['la_ban_bo']} dòng: Điều phối viết gọn lại</li>")
+                    a(f"<li class='nho'>⚠️ 🧭 dài hơn luật {TRAN_LA_BAN} dòng (8b.1) {p['la_ban_bo']} dòng: AI Agent điều phối viết gọn lại</li>")
             if p["viec_mo"] is None:
                 a("<li>Việc mở của phòng: <b>KHÔNG ĐO ĐƯỢC:</b> không thấy mục 📌 VIỆC CÒN MỞ (sổ lệch khuôn?)</li></ul>")
             else:
@@ -1972,7 +1972,7 @@ def render_html(d):
         a(f"<li>{esc(cc('nhip', 'KHÔNG ĐO ĐƯỢC hoặc chưa có dòng nhịp nào.'))}</li>")
     a("</ul></section>")
     # Thợ + khách + social
-    a("<section><h2>🧑‍🔧 Thợ Claude Code</h2>")
+    a("<section><h2>🧑‍🔧 Nhật ký AI Agent chuyên môn</h2>")
     if d["tho"] is None:
         a(f"<p>{esc(cc('tho', 'KHÔNG ĐO ĐƯỢC: nhat-ky.tsv đọc lỗi'))}</p>")
     else:
@@ -2033,7 +2033,7 @@ def render_html(d):
     a("<section><h2>🗺️ Bản đồ file</h2><ul>")
     for dong in [
         ("Luật gốc", "AGENTS.md"), ("Luật phòng", "phong/AGENTS.md"), ("Luật khách", "phong/khach-hang/AGENTS.md"),
-        ("Số sống", "dieu-phoi/SO-SONG.csv"), ("Giao việc thợ", "dieu-phoi/giao-viec/"),
+        ("Số sống", "dieu-phoi/SO-SONG.csv"), ("Giao việc", "dieu-phoi/giao-viec/"),
         ("Sổ chung", "dieu-phoi/so-chung.md"), ("Lệnh + agent con", ".claude/"),
         ("Theo dõi khách (tuỳ chọn)", "phong/khach-hang/theo-doi/THEO-DOI-KHACH.xlsx"),
         ("Chatbot", "phong/khach-hang/chatbot/"), ("Nguồn ngoài", "phong/seo-geo/nguon-ngoai/"),
@@ -2188,7 +2188,7 @@ MAU_CHUA_CO = [  # (mẫu trên dòng lỗi, khoá, mô tả cho người đọc
     (r"^so-chung\.md: không thấy mục ## NHẬT KÝ ĐIỀU PHỐI", "nk_dieu_phoi", "mục NHẬT KÝ ĐIỀU PHỐI trong sổ chung"),
     (r"^(phong/[\w-]+/so\.md): \[Errno 2\]", "so_phong", None),
     (r"^_nhip-tim\.md: \[Errno 2\]", "nhip", "nhịp tác vụ định kỳ (khung không dùng tác vụ định kỳ)"),
-    (r"^nhat-ky\.tsv thợ: \[Errno 2\]", "tho", "nhật ký chấm thợ `dieu-phoi/tho-claude-code/nhat-ky.tsv` (tuỳ chọn)"),
+    (r"^nhat-ky\.tsv AI Agent chuyên môn: \[Errno 2\]", "tho", "nhật ký chấm AI Agent chuyên môn `dieu-phoi/tho-claude-code/nhat-ky.tsv` (tuỳ chọn)"),
     (r"^THEO-DOI-KHACH\.xlsx: \[Errno 2\]", "khach", "sổ theo dõi khách `phong/khach-hang/theo-doi/THEO-DOI-KHACH.xlsx` (tuỳ chọn)"),
     (r"^LICH-DANG-SOCIAL\.xlsx: không thấy bản nào", "social", "lịch đăng social `LICH-DANG-SOCIAL.xlsx` (tuỳ chọn)"),
     (r"^SO-SONG\.csv: (?:\[Errno 2\]|file không có dòng số nào)", "so_song", "số sống — `dieu-phoi/SO-SONG.csv` mới có dòng tiêu đề"),
@@ -2266,7 +2266,7 @@ def main():
     md = dien_ten(md, ten)
     ra_md = os.path.join(goc, "dieu-phoi", "BANG-DIEU-KHIEN.md")
     ghi_nguyen_tu(ra_md, md)
-    print(f"Đã ghi {ra_md} ({co_md/1024:.1f} KB/{TRAN_CHU}, cắt mức {muc_cat}, đầu ra chưa nghiệm thu = {dem_dau_ra(d)})")
+    print(f"Đã ghi {ra_md} ({co_md/1024:.1f} KB/{TRAN_CHU}, cắt mức {muc_cat}, đầu ra chưa kiểm định = {dem_dau_ra(d)})")
     if vuot:
         print(f"⚠️ .md vượt trần {TRAN_CHU} dù đã cắt hết mức: phần Số sống/{_PH_CHU}/Đầu ra/🧭 quá lớn", file=sys.stderr)
     if thong_bao_luoi_do(d):

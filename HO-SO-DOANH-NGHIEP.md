@@ -1,10 +1,10 @@
 # HỒ SƠ DOANH NGHIỆP — một tệp cho mọi phòng
 
 > **Tệp này là chỗ DUY NHẤT ghi thông tin riêng của doanh nghiệp** (khung 1.4a · BH9). Luật các phòng (`phong/**`) chỉ có luật nghề, dùng cho mọi ngành. Chữ `{{THUONG_HIEU}}`, `{{CHU}}`, `{{TEN_MIEN}}` trong luật = ô `thuong_hieu`, `chu`, `ten_mien` dưới đây.
-> **Ai điền:** gói đủ — lệnh `/khoi-tao` (Phòng Khởi Tạo hỏi bạn một lượt rồi điền bằng máy). Gói miễn phí — **không có lệnh `/khoi-tao`**, chính bạn điền: thay từng `{{...}}` bằng thông tin thật, theo dòng `↳` ngay dưới. Mẫu đã điền: `vi-du-ho-so/ho-so-tiem-banh.md` (chép mẫu thì phải sửa hết thành thật và xoá ô `la_ho_so_mau` — máy chặn hồ sơ còn là mẫu).
+> **Ai điền:** Bản Trọn bộ — lệnh `/khoi-tao` (Onboarding Agent hỏi bạn một lượt rồi điền bằng máy). Bản Miễn phí — **không có lệnh `/khoi-tao`**, chính bạn điền: thay từng `{{...}}` bằng thông tin thật, theo dòng `↳` ngay dưới. Mẫu đã điền: `vi-du-ho-so/ho-so-tiem-banh.md` (chép mẫu thì phải sửa hết thành thật và xoá ô `la_ho_so_mau` — máy chặn hồ sơ còn là mẫu).
 > **Máy đọc tệp này:** mỗi ô là một dòng `- khoá: giá trị` — giữ nguyên chữ `khoá` bên trái dấu `:`, chỉ sửa phần bên phải. Danh sách nhiều mục ngăn bằng ` · `. Kiểm: `py -B phong/noi-dung-social/cong-cu/ho_so.py` (macOS/Linux: `python3 -B`).
 > **Ô chung** (mục 1–6, 8) — mọi phòng dùng hồ sơ đều đòi. **Ô riêng một phòng** nằm ở mục `## 7.x Riêng phòng `<phòng>`` — máy chỉ đòi khi giao việc cho đúng phòng đó.
-> Còn ô `{{...}}` chưa điền ⇒ máy nghiệm thu (`dieu-phoi/giao-viec/kiem_phieu.py`) báo **TRƯỢT "hồ sơ chưa điền"** cho mọi việc của phòng dùng hồ sơ, và bài nào còn sót chữ `{{...}}` cũng TRƯỢT — kể cả `{{THUONG_HIEU}}` (bài mang chữ khuôn không đăng được).
+> Còn ô `{{...}}` chưa điền ⇒ máy kiểm định (`dieu-phoi/giao-viec/kiem_phieu.py`) báo **TRƯỢT "hồ sơ chưa điền"** cho mọi việc của phòng dùng hồ sơ, và bài nào còn sót chữ `{{...}}` cũng TRƯỢT — kể cả `{{THUONG_HIEU}}` (bài mang chữ khuôn không đăng được).
 > **Hồ sơ chạy thử** (doanh nghiệp hư cấu, dựng để thử/đo khung): thêm dòng `- chay_thu: có — <vì sao>`. Máy cho chạy nhưng đóng dấu "HỒ SƠ CHẠY THỬ"; bài ⛔ đăng. Khác **hồ sơ mẫu** (`la_ho_so_mau: có`, để xem cách điền) — máy chặn.
 > ⛔ Không ghi vào đây: số điện thoại, email, số tài khoản, mật khẩu, tên khách thật, dữ liệu sức khoẻ của ai. Không bịa: ô nào chưa có thật thì ghi `chưa có`.
 
@@ -65,23 +65,23 @@
 - nhip_dang: {{NHIP_DANG}}
   ↳ Mấy bài một tuần bạn theo kịp lâu dài. Ít mà đều hơn nhiều mà đứt.
 
-## 7.2 Riêng phòng `web` (gói đủ — gói miễn phí không có phòng này, để nguyên)
+## 7.2 Riêng phòng `web` (Bản Trọn bộ — Bản Miễn phí không có phòng này, để nguyên)
 - vai_web: tự làm
   ↳ `tự làm` = phòng Web dựng web cho chính doanh nghiệp này (mặc định). `nhận làm cho khách` = bạn BÁN dịch vụ làm web — phòng dựng nhiều web cho khách của bạn, bật luật chống trùng giữa các web (`phong/web/AGENTS.md` mục 3b).
 - thu_muc_web: chưa có
   ↳ Thư mục chứa web trong khung (vd `websites/`) — phòng SEO/GEO soi tệp ở đây. Chưa có web thì để `chưa có`.
 
-## 7.3 Riêng phòng `seo-geo` (gói đủ)
+## 7.3 Riêng phòng `seo-geo` (Bản Trọn bộ)
 - cau_khach_hay_hoi: chưa có
   ↳ 3–5 câu khách hay hỏi hoặc gõ Google trước khi tìm tới bạn, ngăn bằng ` · ` — bằng lời của khách (vd `trám răng có đau không · niềng răng mất bao lâu`). Là hạt giống cho `phong/seo-geo/cong-cu/tim_tu_khoa.py`; `chưa có` thì máy lấy ô `san_pham_dich_vu`.
 
-## 7.4 Riêng phòng `video` (gói đủ)
+## 7.4 Riêng phòng `video` (Bản Trọn bộ)
 - giong_doc: câm
   ↳ Video có giọng đọc không, giọng của ai: `câm` (chữ trên hình, nhạc chọn trong thư viện nền tảng lúc đăng — mặc định) · `giọng chạy máy: <người đọc mẫu> — đã đồng ý` (VoxCPM2, cần card đồ hoạ) · `dịch vụ: ElevenLabs Starter trở lên` (gói Free CẤM dùng thương mại) · `người thật thu`. Clone giọng ai thì người đó phải đồng ý bằng văn bản. Chi phí: `cong-cu/phu-thuoc/CHI-PHI.md`.
 - nguoi_tren_hinh: không
   ↳ Ai được lên hình: `không` (mặc định — chỉ tay, sản phẩm, màn hình, nơi làm việc không thấy mặt) · hoặc danh sách người ĐÃ ĐỒNG Ý, ngăn ` · ` (vd `chủ — đã đồng ý`). Khách, bệnh nhân, trẻ em lên hình ⇒ cần văn bản đồng ý từng người; ngành y: ⛔ dữ liệu sức khoẻ nhận ra được người.
 
-## 7.5 Riêng phòng `youtube` (gói đủ)
+## 7.5 Riêng phòng `youtube` (Bản Trọn bộ)
 - ten_kenh: chưa có
   ↳ Tên kênh YouTube đúng như hiện trên YouTube, hoặc `chưa có` (phòng lập kế hoạch kênh mới).
 - chu_de_kenh: chưa có
@@ -89,11 +89,11 @@
 - nhip_dang_youtube: chưa có
   ↳ Mấy video một tháng bạn theo kịp lâu dài (vd `2 video dài + 4 Shorts một tháng`). Ít mà đều hơn nhiều mà đứt.
 
-## 7.6 Riêng phòng `pheu` (gói đủ)
+## 7.6 Riêng phòng `pheu` (Bản Trọn bộ)
 - san_pham_mien_phi: chưa có
   ↳ Thứ miễn phí đang có THẬT để khách tự tìm tới (công cụ trên web, bài hướng dẫn, buổi tư vấn/kiểm tra đầu miễn phí…), ngăn ` · `, hoặc `chưa có`. Chatbot chỉ được nói "miễn phí" về đúng những thứ ghi ở đây.
 
-## 7.7 Riêng phòng `khach-hang` (gói đủ)
+## 7.7 Riêng phòng `khach-hang` (Bản Trọn bộ)
 - bang_gia: không báo giá qua chatbot
   ↳ Danh mục gói/giá chatbot và tin trả lời ĐƯỢC nói, ngăn ` · `, mỗi mục `tên — giá — gồm gì` (vd `Lấy cao răng — 300.000đ — hai hàm, một lần`). Không muốn báo giá qua tin nhắn tự động ⇒ `không báo giá qua chatbot` (bot chỉ đường sang kênh chốt đơn). Chỉ giá đã chốt thật: số ở đây là số DUY NHẤT máy cho bot nói.
 - khuyen_mai: không
@@ -106,6 +106,6 @@
   ↳ Giấy tờ đưa khách xem trước khi nhận tiền/làm việc (vd `phiếu báo giá + phiếu đồng ý điều trị`, `biên bản thoả thuận`), ngăn ` · `, hoặc `chưa có`. Khung chỉ dựng MẪU THAM KHẢO — giấy có giá trị pháp lý phải người có chuyên môn pháp lý duyệt.
 
 ## 8. Khởi Tạo ghi — chỉ sau khi người mua gật
-> Ô dưới đây đổi cách các phòng chạy. Phòng Khởi Tạo chỉ ghi khi bạn đã gật đề xuất (máy `phong/khoi-tao/cong-cu/khoi_tao.py ap`); gói miễn phí: tự sửa tay nếu muốn.
+> Ô dưới đây đổi cách các phòng chạy. Onboarding Agent chỉ ghi khi bạn đã gật đề xuất (máy `phong/khoi-tao/cong-cu/khoi_tao.py ap`); Bản Miễn phí: tự sửa tay nếu muốn.
 - phong_tat: không
   ↳ Phòng bạn KHÔNG dùng, ngăn bằng ` · ` (vd `youtube · pheu`). Máy chặn giao việc cho phòng tắt. Không tắt phòng nào ⇒ `không`.

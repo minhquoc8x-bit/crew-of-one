@@ -18,7 +18,7 @@
 - Sổ phòng `so.md`: sổ mới, chưa có nhật ký.
 
 ## 3. ⚖️ Quyết định còn hiệu lực của chủ
-- Khung chung mọi ngành, không thí điểm theo ngành; người mua tự tinh chỉnh (gói đủ: Phòng Khởi Tạo đề xuất chỉnh luật theo ngách, gật mới ghi) (nguồn: HO-SO-DOANH-NGHIEP.md đầu tệp — quyết định gốc nằm ngoài khung).
+- Khung chung mọi ngành, không thí điểm theo ngành; người mua tự tinh chỉnh (Bản Trọn bộ: Phòng Khởi Tạo đề xuất chỉnh luật theo ngách, gật mới ghi) (nguồn: HO-SO-DOANH-NGHIEP.md đầu tệp — quyết định gốc nằm ngoài khung).
 - Điều phối KHÔNG viết bài — giao việc, nghiệm thu, bắt góc khuất (nguồn: phong/noi-dung-social/AGENTS.md mục 5).
 - Máy không thao tác tài khoản mạng xã hội; người đăng tay; chữ ra ngoài lần đầu là cổng người (nguồn: phong/noi-dung-social/AGENTS.md mục 6 · phong/noi-dung-social/giao-viec/PROMPT-THO-HANG-TUAN-4-dat-lich-dang.md).
 - Không bịa khách, lời khách, số liệu — không co giãn, mọi ngành (nguồn: phong/noi-dung-social/luat-noi-dung.md mục 2).
@@ -93,7 +93,7 @@
 - Hai bộ đọc cùng một danh sách là hai bộ sẽ lệch: cổng gác và máy kiểm phiếu đọc chung hồ sơ qua một hàm (nguồn: phong/noi-dung-social/cong-cu/ho_so.py).
 
 ## 10. 🔗 Liên quan mảng khác
-- Gói này chỉ có phòng Nội dung & Social và Văn phòng. Dựng video, SEO, web, chăm khách thuộc các phòng của gói đủ — phòng này chỉ viết caption + xếp lịch (nguồn: phong/noi-dung-social/AGENTS.md mục 1).
+- Gói này chỉ có phòng Nội dung & Social và Văn phòng. Dựng video, SEO, web, chăm khách thuộc các phòng của Bản Trọn bộ — phòng này chỉ viết caption + xếp lịch (nguồn: phong/noi-dung-social/AGENTS.md mục 1).
 - Máy kiểm phiếu chung đọc `HO-SO-DOANH-NGHIEP.md` ở gốc cho phòng nào khai dòng `ho_so:` trong `KIEM-CHUNG.md` — phòng này khai (nguồn: dieu-phoi/giao-viec/kiem_phieu.py · phong/noi-dung-social/KIEM-CHUNG.md).
 
 ## 11. ⚠️ Mâu thuẫn & chỗ chưa rõ

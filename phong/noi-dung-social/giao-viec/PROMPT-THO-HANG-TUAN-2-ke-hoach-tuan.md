@@ -7,7 +7,7 @@ Nguyên tắc: **không đoán, không bịa** — mọi bài trong kế hoạch
 1. `HO-SO-DOANH-NGHIEP.md` — toàn bộ (kênh, nhịp, xưng hô, chỗ để giá, luật quảng cáo ngành, kho chuyện nghề).
 2. `xay-kenh/<YYYY-Www>/SO-LIEU.md` + `CAU-HOI-THAT.md` (chặng 1 vừa ghi) · kế hoạch tuần trước đã chấm.
 3. `phong/noi-dung-social/AGENTS.md` mục 3 (loại bài), 4 (ảnh) · `luat-noi-dung.md` mục 2, 6, 8.
-4. Video: dựng video không thuộc phòng này (gói đủ có phòng Video riêng); phiếu này chỉ đưa video vào kế hoạch, không dựng.
+4. Video: dựng video không thuộc phòng này (Bản Trọn bộ có phòng Video riêng); phiếu này chỉ đưa video vào kế hoạch, không dựng.
 
 ## 2. VIỆC
 1. Chép `phong/noi-dung-social/xay-kenh/_MAU-KE-HOACH.md` sang `xay-kenh/<YYYY-Www>/KE-HOACH.md`, điền đủ mục.

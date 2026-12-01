@@ -60,10 +60,10 @@
 - chu_de_kenh: làm bánh kem tại nhà · bánh sinh nhật ít ngọt
 - nhip_dang_youtube: 2 video một tháng
 
-## 7.6 Riêng phòng `pheu` (gói đủ)
+## 7.6 Riêng phòng `pheu` (Bản Trọn bộ)
 - san_pham_mien_phi: bảng chọn cỡ bánh theo số người ăn (bài trên Page)
 
-## 7.7 Riêng phòng `khach-hang` (gói đủ)
+## 7.7 Riêng phòng `khach-hang` (Bản Trọn bộ)
 - bang_gia: không báo giá qua chatbot
 - khuyen_mai: không
 - gio_tra_loi: 7h–19h mỗi ngày

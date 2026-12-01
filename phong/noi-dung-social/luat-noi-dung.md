@@ -31,7 +31,7 @@ H1 nói đúng nội dung, không giật tít · 40–70 chữ đầu trả lờ
 
 ## 6. ⚖️ Ngành có luật quảng cáo riêng ở Việt Nam — đọc trước khi viết
 Bài mạng xã hội giới thiệu sản phẩm/dịch vụ **là quảng cáo** theo Luật Quảng cáo. Hồ sơ ô `luat_quang_cao_rieng` ≠ `không` ⇒ phiếu phải ghi điều ngành đó cấm, và **mọi bài qua mắt người phụ trách pháp lý của doanh nghiệp trước khi đăng** (cổng "chữ ra ngoài lần đầu"). Chữ cấm của ngành ⇒ ô `chu_cam_nganh` của hồ sơ — máy chặn.
-> **Máy đọc bảng này** (`phong/khoi-tao/cong-cu/khoi_tao.py`, gói đủ): cột 2 = từ khoá nhận ngành (so trong ô `nganh` + `san_pham_dich_vu`, ngăn ` · `) — khớp ⇒ hồ sơ bắt buộc `luat_quang_cao_rieng: có…` và ô `chu_cam_nganh` phải chứa đủ cột 4 (`—` = chưa có chữ chắc để chặn). Sửa bảng = sửa luật của máy; giữ đúng 5 cột.
+> **Máy đọc bảng này** (`phong/khoi-tao/cong-cu/khoi_tao.py`, Bản Trọn bộ): cột 2 = từ khoá nhận ngành (so trong ô `nganh` + `san_pham_dich_vu`, ngăn ` · `) — khớp ⇒ hồ sơ bắt buộc `luat_quang_cao_rieng: có…` và ô `chu_cam_nganh` phải chứa đủ cột 4 (`—` = chưa có chữ chắc để chặn). Sửa bảng = sửa luật của máy; giữ đúng 5 cột.
 
 | Ngành | Từ khoá nhận ngành (máy) | Điều cần biết (tra 24–25/11/2026) | Chữ cấm (máy) | Độ chắc |
 |---|---|---|---|---|

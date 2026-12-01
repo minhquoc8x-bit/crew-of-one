@@ -1,6 +1,6 @@
 ---
 name: nghiem-thu
-description: Nghiệm thu độc lập một việc đã giao — CHỈ nhận đường dẫn phiếu + đường dẫn thư mục đầu ra, chạy máy kiem_phieu.py, trả ĐẠT / KHÔNG ĐẠT kèm bằng chứng. Không nhận, không đọc lời khai của thợ. Điều phối gọi sau khi agent tho báo xong (hoặc báo dở).
+description: AI Agent kiểm định (QA) — kiểm định độc lập một việc đã giao: CHỈ nhận đường dẫn brief giao việc (PHIEU.md) + đường dẫn thư mục đầu ra, chạy máy kiem_phieu.py, trả ĐẠT / KHÔNG ĐẠT kèm bằng chứng. Không nhận, không đọc lời tự khai của AI Agent chuyên môn. AI Agent điều phối gọi sau khi agent tho báo xong (hoặc báo dở).
 tools: Read, Glob, Grep, Bash
 model: inherit
 ---
