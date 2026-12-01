@@ -107,7 +107,7 @@ LOAI_BIET = {"co_file", "khong_co_file", "so_dong", "co_chu", "khong_co_chu", "c
 SAN_KIEM = [
     ("có file", {"co_file"}),
     ("đếm", {"so_dong", "so_chu", "co_toi_thieu", "ty_le_co_link"}),
-    ("mới hơn phiếu", {"moi_hon_phieu"}),
+    ("mới hơn brief", {"moi_hon_phieu"}),
     ("nội dung", {"co_chu", "khong_co_chu", "khong_co_khuon", "lenh"}),
 ]
 
@@ -121,10 +121,10 @@ def thieu_san(dk_phieu):
 def dong_san(dk_phieu):
     t = thieu_san(dk_phieu)
     if t:
-        return "TRƯỢT", (f"mục KIỂM của phiếu thiếu sàn: {', '.join(t)} — sàn = co_file + một điều kiện đếm (so_dong/so_chu/"
+        return "TRƯỢT", (f"mục KIỂM của brief thiếu sàn: {', '.join(t)} — sàn = co_file + một điều kiện đếm (so_dong/so_chu/"
                          "co_toi_thieu) + moi_hon_phieu + một điều kiện nội dung (co_chu/khong_co_chu/lenh). "
-                         "Điều phối sửa phiếu TRƯỚC khi giao (MAU-PHIEU.md mục KIỂM)")
-    return "ĐẠT", "phiếu đủ sàn KIỂM (có file · đếm · mới hơn phiếu · nội dung)"
+                         "AI Agent điều phối sửa brief TRƯỚC khi giao (`MAU-PHIEU.md` mục KIỂM)")
+    return "ĐẠT", "brief đủ sàn KIỂM (có file · đếm · mới hơn brief · nội dung)"
 RE_O = re.compile(r"^-\s*([a-z0-9_]+)\s*:\s*(.*?)\s*$")
 RE_KHUON = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
 RE_THAM = re.compile(r"\{ho_so\.([a-z0-9_]+)\}")
@@ -217,7 +217,7 @@ def mo_tham_ho_so(loai, gt, ng, o, ten_ho_so):
         gt = (gt[:k_bo.start()] + gt[k_bo.end():]).rstrip()
         ly_do = " · ".join(g for l, g, _ in (DK_PHIEU or []) if l == k_bo.group(1))
         if ly_do:
-            return [("_khong_ap", f"{loai}: {gt} — phiếu khai {k_bo.group(1)}: {ly_do}", ng)]
+            return [("_khong_ap", f"{loai}: {gt} — brief khai {k_bo.group(1)}: {ly_do}", ng)]
     k_khi = RE_KHI.search(gt)
     if k_khi:
         gt = gt[:k_khi.start()].rstrip()
@@ -299,12 +299,12 @@ def can_mau(quy_uoc):
 def dong_quy_uoc(dau_ra, phieu_khai, truoc_giao=False, tep_phieu=()):
     """-> (kết quả, bằng chứng) cho dòng "quy ước tên" (BH14)."""
     if phieu_khai:
-        return "KHÔNG ÁP", f"phiếu khai đầu ra ngoài quy ước tên của phòng: {phieu_khai} — điều kiện phòng theo loại tệp sẽ không chấm"
+        return "KHÔNG ÁP", f"brief khai đầu ra ngoài quy ước tên của phòng: {phieu_khai} — điều kiện phòng theo loại tệp sẽ không chấm"
     if truoc_giao:
         if any(khop_quy_uoc(t, QUY_UOC) for t in tep_phieu):
-            return "ĐẠT", f"phiếu đòi {' · '.join(tep_phieu)} — khớp quy ước tên của phòng"
-        return "TRƯỢT", (f"phiếu chưa ghi tên tệp đầu ra khớp quy ước tên của phòng: cần {can_mau(QUY_UOC)} "
-                         f"(phiếu đòi: {' · '.join(tep_phieu) or 'không có co_file'}) — đổi tên trong mục VIỆC + KIỂM rồi kiểm lại; "
+            return "ĐẠT", f"brief đòi {' · '.join(tep_phieu)} — khớp quy ước tên của phòng"
+        return "TRƯỢT", (f"brief chưa ghi tên tệp đầu ra khớp quy ước tên của phòng: cần {can_mau(QUY_UOC)} "
+                         f"(brief đòi: {' · '.join(tep_phieu) or 'không có co_file'}) — đổi tên trong mục VIỆC + KIỂM rồi kiểm lại; "
                          "việc thật sự ra loại tệp khác ⇒ thêm dòng `- ngoai_quy_uoc: <lý do>` vào mục KIỂM")
     tep = mo_mau("**/*", dau_ra)
     khop = [t for t in tep if khop_quy_uoc(t, QUY_UOC)]
@@ -314,7 +314,7 @@ def dong_quy_uoc(dau_ra, phieu_khai, truoc_giao=False, tep_phieu=()):
                        + (f" · ⚠️ {len(le)} tệp ngoài quy ước, điều kiện theo loại không chấm chúng: {', '.join(le[:4])}" if le else ""))
     return "TRƯỢT", (f"đầu ra lệch quy ước tên của phòng: cần {can_mau(QUY_UOC)} — đầu ra có "
                      f"{', '.join(tep[:5]) or 'không tệp nào'}; mọi điều kiện phòng theo loại tệp đều KHÔNG ÁP. "
-                     "Đổi tên tệp đầu ra cho khớp (phiếu đòi tên khác ⇒ chặn, Điều phối sửa phiếu)")
+                     "Đổi tên tệp đầu ra cho khớp (brief đòi tên khác ⇒ chặn, AI Agent điều phối sửa brief)")
 
 
 def tim_goc(tu):
@@ -436,7 +436,7 @@ def kiem_mot(loai, gia_tri, dau_ra, goc, moc_phieu):
         tep = gia_tri
     p = duong(tep)
     if p is None:
-        return "HỎNG", f"{tep}: là file lời khai của thợ — máy nghiệm thu không đọc"
+        return "HỎNG", f"{tep}: là báo cáo tự khai của AI Agent chuyên môn — code chấm không đọc"
     rel = os.path.relpath(p, goc).replace(os.sep, "/")
     co = os.path.isfile(p)
     if loai == "khong_co_file":
@@ -452,7 +452,7 @@ def kiem_mot(loai, gia_tri, dau_ra, goc, moc_phieu):
     if loai == "moi_hon_phieu":
         m_tep = os.path.getmtime(p)
         ok = m_tep >= moc_phieu
-        return ("ĐẠT" if ok else "TRƯỢT"), f"{rel}: sửa {'sau' if ok else 'TRƯỚC'} lúc ghi phiếu (lệch {m_tep - moc_phieu:+.0f} s)"
+        return ("ĐẠT" if ok else "TRƯỢT"), f"{rel}: sửa {'sau' if ok else 'TRƯỚC'} lúc ghi brief (lệch {m_tep - moc_phieu:+.0f} s)"
     van = doc_tep(p)
     if loai == "so_dong":
         k = len([x for x in van.splitlines() if x.strip()])
@@ -484,9 +484,9 @@ def kiem_dieu_kien(loai, gia_tri, dau_ra, goc, moc_phieu, cua_phong):
     if loai == "quy_uoc_ten":
         return dong_quy_uoc(dau_ra, NGOAI_QUY_UOC)
     if loai == "ngoai_quy_uoc":
-        return "KHÔNG ÁP", f"phiếu khai ngoài quy ước tên: {gia_tri}"
+        return "KHÔNG ÁP", f"brief khai ngoài quy ước tên: {gia_tri}"
     if loai == "chi_mot_phan":
-        return "KHÔNG ÁP", f"phiếu khai đầu ra chỉ nói một phần hồ sơ (điều kiện phòng `@bo_neu: chi_mot_phan` bỏ): {gia_tri}"
+        return "KHÔNG ÁP", f"brief khai đầu ra chỉ nói một phần hồ sơ (điều kiện phòng `@bo_neu: chi_mot_phan` bỏ): {gia_tri}"
     if loai == "phong_tat":
         tat = ds_o(doc_ho_so(os.path.join(goc, HO_SO)).get("phong_tat"))
         if PHONG_PHIEU in tat:
@@ -497,10 +497,10 @@ def kiem_dieu_kien(loai, gia_tri, dau_ra, goc, moc_phieu, cua_phong):
         o = doc_ho_so(os.path.join(goc, gia_tri))
         thieu = phieu_thieu_o(PHIEU_TEXT, o)
         if thieu:
-            return "TRƯỢT", (f"phiếu chưa chép {len(thieu)} ô hồ sơ: {', '.join(thieu)} — Điều phối chép nguyên dòng "
-                             f"`- khoá: giá trị` từ {gia_tri} vào phiếu (skill /giao-viec bước 2), rồi giao lại; thợ không sửa phiếu. "
+            return "TRƯỢT", (f"brief chưa chép {len(thieu)} ô hồ sơ: {', '.join(thieu)} — AI Agent điều phối chép nguyên dòng "
+                             f"`- khoá: giá trị` từ {gia_tri} vào brief (skill /giao-viec bước 2), rồi giao lại; AI Agent chuyên môn không sửa brief. "
                              "Dòng cần chép: " + " ¦ ".join(f"- {k}: {o[k]}" for k in thieu))
-        return "ĐẠT", f"phiếu đã chép đủ ô hồ sơ thợ cần ({sum(1 for k in O_CHEP_PHIEU if k in o)} ô)"
+        return "ĐẠT", f"brief đã chép đủ ô hồ sơ AI Agent chuyên môn cần ({sum(1 for k in O_CHEP_PHIEU if k in o)} ô)"
     if loai == "ho_so_du":
         p = os.path.join(goc, gia_tri)
         thieu = o_chua_dien(o_cua_phong(doc_ho_so(p), phan_ho_so(p), PHONG_PHIEU))
@@ -548,21 +548,21 @@ def main():
             st.reconfigure(encoding="utf-8")
         except Exception:  # noqa: BLE001
             pass
-    ap = argparse.ArgumentParser(description="Máy nghiệm thu theo mục KIỂM của phiếu (không đọc lời khai thợ)")
+    ap = argparse.ArgumentParser(description="Code chấm theo mục KIỂM của brief (không đọc báo cáo tự khai của AI Agent chuyên môn)")
     ap.add_argument("phieu")
     ap.add_argument("dau_ra", nargs="?")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--truoc-giao", action="store_true", help="kiểm phiếu + hồ sơ TRƯỚC khi phái thợ (không cần đầu ra)")
+    ap.add_argument("--truoc-giao", action="store_true", help="kiểm brief + hồ sơ TRƯỚC khi giao cho AI Agent chuyên môn (không cần đầu ra)")
     a = ap.parse_args()
     if not a.dau_ra and not a.truoc_giao:
-        ap.error("thiếu <thư mục đầu ra> (hoặc thêm --truoc-giao để kiểm phiếu trước khi giao)")
+        ap.error("thiếu <thư mục đầu ra> (hoặc thêm --truoc-giao để kiểm brief trước khi giao)")
 
     goc = tim_goc(os.path.dirname(os.path.abspath(a.phieu))) or tim_goc(os.getcwd())
     if not goc:
         print("HỎNG: không dò được gốc khung (thư mục có AGENTS.md + dieu-phoi/)")
         return 2
     if not os.path.isfile(a.phieu):
-        print(f"HỎNG: không có phiếu {a.phieu}")
+        print(f"HỎNG: không có brief {a.phieu}")
         return 2
     dau_ra = os.path.abspath(a.dau_ra or os.path.join(os.path.dirname(os.path.abspath(a.phieu)), "ra"))
     ghi_ra = ""
@@ -575,7 +575,7 @@ def main():
     PHIEU_TEXT = phieu_text
     dk = doc_muc_kiem(phieu_text)
     if dk is None:
-        print("HỎNG: phiếu không có mục '## KIỂM' — máy không có gì để chấm (sửa phiếu theo MAU-PHIEU.md)")
+        print("HỎNG: brief không có mục '## KIỂM' — code chấm không có gì để chấm (sửa brief theo `MAU-PHIEU.md`)")
         return 2
     if not dk:
         print("HỎNG: mục '## KIỂM' rỗng")
@@ -585,7 +585,7 @@ def main():
     DK_PHIEU = dk
     ds_dk = [("sàn", "san_kiem", "phiếu", "MAU-PHIEU.md mục KIỂM — sàn 4 nhóm")] + [("phiếu",) + x for x in dk]
     phong = doc_phong(phieu_text)
-    ghi_phong = "không ghi phòng => chỉ mục KIỂM của phiếu"
+    ghi_phong = "không ghi phòng => chỉ mục KIỂM của brief"
     global KHUON_CHO_PHEP, PHONG_PHIEU, O_CHEP_PHIEU, QUY_UOC, NGOAI_QUY_UOC
     NGOAI_QUY_UOC = " · ".join(gt for loai, gt, _ in dk if loai == "ngoai_quy_uoc")
     QUY_UOC = None
@@ -597,7 +597,7 @@ def main():
         thu_muc_phong = os.path.join(goc, "phong", phong)
         kc = os.path.join(thu_muc_phong, "KIEM-CHUNG.md")
         if not os.path.isdir(thu_muc_phong):
-            print(f"HỎNG: phiếu ghi phòng '{phong}' nhưng không có thư mục phong/{phong}/ (sai tên phòng?)")
+            print(f"HỎNG: brief ghi phòng '{phong}' nhưng không có thư mục phong/{phong}/ (sai tên phòng?)")
             return 2
         p_hs = os.path.join(goc, HO_SO)
         rel_hs = HO_SO
@@ -615,7 +615,7 @@ def main():
         KHUON_CHO_PHEP = khuon_cho_phep(o)
         if o is not None:
             ds_dk.append(("hồ sơ", "ho_so_du", rel_hs, "hồ sơ doanh nghiệp — mọi ô chung + ô riêng của phòng phải điền"))
-            ds_dk.append(("hồ sơ", "phieu_chep_ho_so", rel_hs, "skill /giao-viec bước 2 — phiếu chép ô hồ sơ thợ cần"))
+            ds_dk.append(("hồ sơ", "phieu_chep_ho_so", rel_hs, "skill /giao-viec bước 2 — brief chép ô hồ sơ AI Agent chuyên môn cần"))
         if os.path.isfile(kc):
             QUY_UOC = doc_quy_uoc(doc_tep(kc))
             MAY_SINH[:] = doc_may_sinh(doc_tep(kc))
@@ -647,7 +647,7 @@ def main():
                                        for l, g, r, b, ng, c in kq]},
                          ensure_ascii=False, indent=1))
     else:
-        print(f"Phiếu: {os.path.relpath(a.phieu, goc)} · đầu ra: {os.path.relpath(dau_ra, goc)}{ghi_ra} · {ghi_phong}{dau_thu}")
+        print(f"Brief: {os.path.relpath(a.phieu, goc)} · đầu ra: {os.path.relpath(dau_ra, goc)}{ghi_ra} · {ghi_phong}{dau_thu}")
         print("| # | Của | Điều kiện | Kết quả | Bằng chứng |\n|---|---|---|---|---|")
         for i, (l, g, r, b, ng, c) in enumerate(kq, 1):
             luat = (" · luật: " + ng) if ng and r not in ("ĐẠT", "KHÔNG ÁP") else ""
@@ -672,7 +672,7 @@ def truoc_giao(a, goc, ds_dk, ghi_phong, dau_thu):
         else:
             continue
         dong.append((cua, loai, gt, r, b))
-    print(f"KIỂM TRƯỚC KHI GIAO · Phiếu: {os.path.relpath(a.phieu, goc)} · {ghi_phong}{dau_thu}")
+    print(f"KIỂM TRƯỚC KHI GIAO · Brief: {os.path.relpath(a.phieu, goc)} · {ghi_phong}{dau_thu}")
     for cua, loai, gt, r, b in dong:
         if r != "ĐẠT":
             print(f"- {r} · {cua} · {loai}: {gt} — {b}")
@@ -693,19 +693,19 @@ def truoc_giao(a, goc, ds_dk, ghi_phong, dau_thu):
             hs = doc_ho_so(os.path.join(goc, HO_SO)) if os.path.isfile(os.path.join(goc, HO_SO)) else {}
             cam = {x.lower() for k in ("chu_cam_rieng", "chu_cam_nganh", "xung_ho_cam") for x in ds_o(hs.get(k))}
             if chu.lower() in cam and any(fnmatch.fnmatch(os.path.basename(tep), m) or fnmatch.fnmatch(m, os.path.basename(tep)) for m in MAY_SINH):
-                r, b = "TRƯỢT", (f"`{tep}` là tệp MÁY SINH của phòng (thợ ⛔ sửa tay; nó có thể mang dòng lời dặn liệt kê chính chữ cấm) — "
+                r, b = "TRƯỢT", (f"`{tep}` là tệp MÁY SINH của phòng (AI Agent chuyên môn ⛔ sửa tay; nó có thể mang dòng lời dặn liệt kê chính chữ cấm) — "
                                  "bỏ dòng khong_co_chu này, máy của phòng đã chấm nội dung tệp đó")
                 dong.append((cua, loai, gt, r, b))
                 print(f"- {r} · {cua} · {loai}: {gt} — {b}")
     hong = any(r == "HỎNG" for *_, r, _b in dong)
     truot = any(r == "TRƯỢT" for *_, r, _b in dong)
     if hong:
-        print("KẾT LUẬN: PHIẾU HỎNG — sửa phiếu rồi kiểm lại, chưa giao")
+        print("KẾT LUẬN: BRIEF HỎNG — sửa brief rồi kiểm lại, chưa giao")
         return 2
     if truot:
-        print("KẾT LUẬN: CHƯA GIAO ĐƯỢC — sửa phiếu/hồ sơ theo dòng trên rồi kiểm lại")
+        print("KẾT LUẬN: CHƯA GIAO ĐƯỢC — sửa brief/hồ sơ theo dòng trên rồi kiểm lại")
         return 1
-    print(f"KẾT LUẬN: PHIẾU GIAO ĐƯỢC ({len(ds_dk)} điều kiện){dau_thu}")
+    print(f"KẾT LUẬN: BRIEF GIAO ĐƯỢC ({len(ds_dk)} điều kiện){dau_thu}")
     return 0
 
 
