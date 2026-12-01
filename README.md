@@ -1,21 +1,31 @@
 # Một Người Một Đội — Crew of One · Bản Miễn phí
 
-**Gõ một câu, có bài Facebook đúng giọng shop bạn, đã qua kiểm.**
+**Một Người Một Đội là tập hợp các AI Agent trong Claude Code làm việc và kiểm tra chéo lẫn nhau, để một người vận hành như cả một đội.** AI Agent điều phối giao việc, AI Agent chuyên môn làm, AI Agent kiểm định chấm bằng máy.
 
-Một bộ tệp cài vào Claude Code trên máy Windows. Bạn điền hồ sơ doanh nghiệp một lần, sau đó giao việc bằng một câu. AI Agent chuyên môn viết, AI Agent kiểm định chấm bằng máy, bạn đọc kết quả.
+AI báo xong chưa chắc đã xong. Ngày 04/09/2026, một tác vụ tự động trong đội AI của người làm bộ báo "thành công" sau 84 giây, mà không tệp nào đổi. Vì vậy trong bộ này, việc giao qua AI Agent điều phối không tới tay bạn chỉ vì AI tự báo "xong": AI Agent kiểm định chấm tệp thật theo điều kiện ghi trong brief, và một guardrail (hàng rào an toàn) viết bằng code cấm nó đọc báo cáo tự khai của AI Agent làm bài.
 
-Chưa dùng Claude Code bao giờ? Phòng Văn phòng trong gói chạy thẳng trên claude.ai: tải một skill lên là có trợ lý làm báo cáo, Excel, công văn.
-
-**0đ, giấy phép MIT:** dùng, sửa, chia sẻ, kể cả cho việc kinh doanh. Phần chính cần Claude Code (tài khoản Claude Pro, 20 USD/tháng) và Python; mục "Bốn bước tới bài đầu tiên" ghi từng dòng lệnh để dán. Bộ dựng trên tính năng riêng của Claude Code nên không chạy trên Codex; Mac, Linux chưa thử. Người làm bộ: Châu Minh Quốc (Sạp Số).
+Ví dụ với Bản Miễn phí: **Gõ một câu, có bài Facebook đúng giọng shop bạn, đã qua kiểm.**
 
 <details>
 <summary><b>In English</b></summary>
 
-Crew of One (free edition) is a set of files for Claude Code on Windows. You fill in your business profile once, then type one sentence and get a Facebook post in your shop's voice. A specialist agent writes it; a separate QA agent runs code that checks it (brand name, form of address, banned words, words banned for your industry's advertising, leftover template text) and flags what code can't judge. A guardrail stops the QA agent from reading the writer's own report about its work.
+Crew of One is a set of AI agents in Claude Code that do the work and cross-check each other, so one person can run like a whole team. An orchestrator agent hands out the work, specialist agents do it, and a QA agent checks it with code.
 
-Needs Claude Code on Claude Pro (USD 20/month) and Python; not for Codex, not tested on Mac or Linux. **Rules and departments are written in Vietnamese**, for Vietnamese small businesses. MIT-licensed. Full Edition (video in your own voice, YouTube, SEO/GEO, web): https://sapso.vn/mot-nguoi-mot-doi/
+An AI saying "done" doesn't mean it's done. On 4 September 2026, one of the maker's automated tasks reported success after 84 seconds and had changed no files. So here, work handed out by the orchestrator never reaches you just because an agent said it finished. The QA agent checks the real files against the conditions written in the brief, and a guardrail written in code blocks it from reading the specialist agent's own report.
+
+This free edition has that core team plus two departments you can use right away. Content & Social: type one sentence, get a Facebook post in your shop's voice, checked by code for brand name, form of address, banned words, words banned in your industry's advertising and leftover template text; what code can't judge is flagged for you to read. Office: reports, Excel, official letters, running on claude.ai. The Full Edition adds Web, Video read in your own voice (needs an NVIDIA graphics card), YouTube, SEO/GEO, Sales funnel and Customer care: https://sapso.vn/mot-nguoi-mot-doi/
+
+Needs Claude Code on Claude Pro (USD 20/month) and Python; not for Codex, not tested on Mac or Linux. **Rules and departments are written in Vietnamese**, for Vietnamese small businesses. MIT-licensed.
 
 </details>
+
+Một bộ tệp cài vào Claude Code trên máy Windows. Bạn điền hồ sơ doanh nghiệp một lần, sau đó giao việc bằng một câu rồi đọc kết quả.
+
+Bản Miễn phí gồm đội lõi (AI Agent điều phối, AI Agent chuyên môn, AI Agent kiểm định, guardrail) và hai phòng dùng ngay: Nội dung & Social, Văn phòng. Bản Trọn bộ thêm sáu phòng: Web, Video đọc bằng giọng của chính bạn (cần card đồ hoạ NVIDIA), YouTube, SEO/GEO, Phễu khách hàng, Chăm sóc khách hàng.
+
+Chưa dùng Claude Code bao giờ? Phòng Văn phòng trong gói chạy thẳng trên claude.ai: tải một skill lên là có trợ lý làm báo cáo, Excel, công văn.
+
+**0đ, giấy phép MIT:** dùng, sửa, chia sẻ, kể cả cho việc kinh doanh. Phần chính cần Claude Code (tài khoản Claude Pro, 20 USD/tháng) và Python; mục "Bốn bước tới bài đầu tiên" ghi từng dòng lệnh để dán. Bộ dựng trên tính năng riêng của Claude Code nên không chạy trên Codex; Mac, Linux chưa thử. Người làm bộ: Châu Minh Quốc (Sạp Số).
 
 Một việc thật, từ câu bạn gõ tới lúc bài về tay:
 
@@ -61,7 +71,7 @@ Hồ sơ điền một lần, AI Agent điều phối tự chép vào brief. Vi�
 
 ### Kỹ năng · Xem tận nơi một đội AI chạy ra sao
 
-Brief thiếu điều kiện chấm thì máy không cho giao. AI Agent kiểm định chỉ nhận brief và bài làm, không đọc lời tự khen của AI Agent làm bài; lệnh cấm này là guardrail (hàng rào an toàn) viết bằng code, không phải một câu dặn AI có thể quên. Mọi thứ là tệp chữ thường: mở ra đọc được, sửa được, chép sang việc khác được.
+Brief thiếu điều kiện chấm thì máy không cho giao. AI Agent kiểm định chỉ nhận brief và bài làm, không đọc lời tự khen của AI Agent làm bài; lệnh cấm này là guardrail viết bằng code, không phải một câu dặn AI có thể quên. Mọi thứ là tệp chữ thường: mở ra đọc được, sửa được, chép sang việc khác được.
 
 ![Đường đi của một việc: bạn, AI Agent điều phối viết brief, AI Agent chuyên môn, AI Agent kiểm định, rồi mới tới bạn](docs/anh/4-duong-di-mot-viec.png)
 <sub>Cùng việc bài Facebook ở trên. Điều kiện chấm trong ảnh chép từ bảng chấm thật của lượt chạy.</sub>
