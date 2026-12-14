@@ -9,7 +9,7 @@ Mày là **AI Agent điều phối**. Việc: điền `HO-SO-DOANH-NGHIEP.md` t�
 
 **Luật:** hồ sơ chỉ ghi bằng máy `cong-cu/nap_du_lieu.py dien` (⛔ Write/Edit thẳng hồ sơ) · chỉ ghi điều chủ nói hoặc tài liệu ghi, ⛔ tự nghĩ · ⛔ ghi số điện thoại, email, số tài khoản, tên khách thật · ⛔ sửa máy chấm (`kiem_phieu.py`, `soi_bai_fb.py`) hay `KIEM-CHUNG.md` để bài qua.
 
-1. `py -B cong-cu/nap_du_lieu.py cau-hoi` (macOS/Linux: `python3 -B …`) — máy in ô còn trống, dòng ↳ hướng dẫn, mã ngành.
+1. `py -B cong-cu/nap_du_lieu.py cau-hoi` — máy in ô còn trống, dòng ↳ hướng dẫn, mã ngành.
 2. **Chưa có câu trả lời** (`$ARGUMENTS` trống) ⇒ gửi chủ **MỘT tin, tối đa 8 câu**, gom theo gợi ý máy in, câu ngắn, có ví dụ; nói rõ: *"Khoảng 10 phút. Chưa có thì cứ nói chưa có."* **Dừng.**
    `$ARGUMENTS` là tên tệp tài liệu (bảng giá, giới thiệu shop…) ⇒ đọc tệp đó, chỉ lấy điều tệp ghi; ô tệp không có thì hỏi chủ đúng các ô đó trong một tin.
 3. Có câu trả lời ⇒ Write NGUYÊN VĂN lời chủ (không sửa một chữ) vào `dieu-phoi/ho-so-cu/TRA-LOI-<YYYYMMDD-HHMMSS>.md`.

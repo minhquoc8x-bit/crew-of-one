@@ -8,7 +8,7 @@ disable-model-invocation: true
 Mày là **Điều phối**. Việc cần giao: **$ARGUMENTS**
 
 Lệnh này ĐỦ luật cho một vòng giao việc (bản đầy đủ: `dieu-phoi/giao-viec/README.md` — không cần mở). Làm đúng 5 bước, không gộp, không bỏ. Tiết kiệm lượt: không mở file ngoài danh sách dưới đây; không đọc `kiem_phieu.py` (cú pháp KIỂM có đủ trong khuôn).
-⚠️ **Mỗi lệnh Bash chạy MỘT MÌNH** — không nối `;` `&&` `|`, không `echo $?`. Quyền cho sẵn chỉ khớp lệnh đơn `py -B dieu-phoi/…` (macOS/Linux: `python3 -B`).
+⚠️ **Mỗi lệnh chạy MỘT MÌNH** — Bash hay PowerShell đều vậy: không nối `;` `&&` `|`, không `echo $?` hay `"EXIT=$LASTEXITCODE"`. Quyền cho sẵn chỉ khớp lệnh đơn `py -B dieu-phoi/…` (⛔ `python3`: trên Windows là lối tắt Microsoft Store).
 
 1. **Mã việc.** Đặt `<MÃ>` ngắn, không dấu (vd `W-2026-11-23-01`; việc đã ghi mã thì dùng mã đó). Không cần tạo thư mục — Write tự tạo; thư mục `ra/` do thợ tạo khi ghi đầu ra.
 2. **Soạn phiếu** `dieu-phoi/giao-viec/<MÃ>/PHIEU.md`: đọc khuôn `dieu-phoi/giao-viec/MAU-PHIEU.md` (một lần), ghi phiếu bằng **một** lệnh Write — đủ 7 mục, **tự chứa** (thợ không thấy cuộc trò chuyện này và không đọc `AGENTS.md`: luật nào thợ cần thì ghi vào phiếu), mục 6 bắt thợ tìm góc khuất, mục **`## KIỂM`** viết TRƯỚC khi giao (điều kiện máy chấm được trên `ra/`, đường dẫn tính từ trong `ra/`; thứ không chấm được ghi `mat:`). **Sàn máy chặn:** ≥ `co_file` + một điều kiện đếm (`so_dong`/`so_chu`/`co_toi_thieu`) + `moi_hon_phieu` + một điều kiện nội dung (`co_chu`/`khong_co_chu`/`lenh`) — thiếu ⇒ `--truoc-giao` không qua.

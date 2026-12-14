@@ -7,6 +7,12 @@ import re
 import subprocess
 import sys
 import tempfile
+import sys as _sys_utf8  # (vòng 8 · BH24 B2) mở Claude Code không qua MO.bat ⇒ cửa sổ cp1252 ⇒ in tiếng Việt chết
+for _s in (_sys_utf8.stdout, _sys_utf8.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAY = os.path.join(GOC, "cong-cu", "doi_chieu.py")
@@ -106,6 +112,42 @@ with tempfile.TemporaryDirectory() as t:
     open(hs, "a", encoding="utf-8").write("- chuyen_khac: thêm sau\n")
     m, out = chay("kiem", ra, "--ho-so", hs)
     thu("hồ sơ đổi sau khi lập bảng ⇒ TRƯỢT", m == 1)
+
+# (vòng 8 · BH24 A4) bịa chuyền qua chặng: chặng 1 có câu bịa (chưa đối chiếu), chặng 2 chép câu đó và dẫn `vào:` ⇒ TRƯỢT
+with tempfile.TemporaryDirectory() as t:
+    import json
+    hs = os.path.join(t, "HO-SO.md")
+    open(hs, "w", encoding="utf-8").write(HO_SO)
+    for i, (f, o, muc) in enumerate(DC.su_that(DC.doc_ho_so(hs)), 1):
+        for k in ("ngừng", "kích ứng"):
+            if k in muc and k not in SF:
+                SF[k] = int(re.sub(r"\D", "", f)) if isinstance(f, str) else i
+    ra1 = os.path.join(t, "Y-1-noi-dung-social", "ra")
+    ra2 = os.path.join(t, "Y-2-web", "ra")
+    os.makedirs(ra1)
+    os.makedirs(ra2)
+    bia = "Tiệm làm móng cho hơn 300 khách mỗi tháng.\n"
+    open(os.path.join(ra1, "nhan-dien.md"), "w", encoding="utf-8").write(bia)
+    open(os.path.join(ra2, "bai.md"), "w", encoding="utf-8").write(bia)
+    json.dump({"dau_vao": [os.path.join(ra1, "nhan-dien.md")]}, open(os.path.join(ra2, "ban-giao.json"), "w", encoding="utf-8"))
+    chay("bang", ra2, "--ho-so", hs)
+    dien(os.path.join(ra2, "doi-chieu.txt"), lambda c: "vào: nhan-dien.md")
+    m, out = chay("kiem", ra2, "--ho-so", hs)
+    thu("A4: chặng 1 chưa đối chiếu, chặng 2 dẫn `vào:` câu bịa ⇒ TRƯỢT", m == 1 and "CHƯA qua đối chiếu" in out)
+    chay("bang", ra1, "--ho-so", hs)
+    dien(os.path.join(ra1, "doi-chieu.txt"), lambda c: "F1")
+    m, out = chay("kiem", ra2, "--ho-so", hs)
+    thu("A4: chặng 1 dẫn F sai cho câu bịa (máy chặng 1 TRƯỢT) ⇒ chặng 2 vẫn TRƯỢT", m == 1 and "CHƯA qua đối chiếu" in out)
+    that = "Tháng 5/2024, một khách của Tiệm Thử bị kích ứng với một loại sơn gel.\n"
+    open(os.path.join(ra1, "nhan-dien.md"), "w", encoding="utf-8").write(that)
+    open(os.path.join(ra2, "bai.md"), "w", encoding="utf-8").write(that)
+    chay("bang", ra1, "--ho-so", hs)
+    dien(os.path.join(ra1, "doi-chieu.txt"), nguon_dung)
+    chay("bang", ra2, "--ho-so", hs)
+    dien(os.path.join(ra2, "doi-chieu.txt"), lambda c: "vào: nhan-dien.md")
+    m1, _ = chay("kiem", ra1, "--ho-so", hs)
+    m, out = chay("kiem", ra2, "--ho-so", hs)
+    thu("A4: chặng 1 ĐẠT đối chiếu, chặng 2 dẫn `vào:` câu thật ⇒ ĐẠT", m1 == 0 and m == 0)
 
 for c, mong in [("mười lăm phút", {"15"}), ("Tháng năm năm hai nghìn hai mươi tư, một khách", {"2024"}),
                 ("chín giờ sáng đến chín giờ tối", {"9", "21"}), ("4:15 mở đầu", set()), ("mất một phút", {"1"})]:

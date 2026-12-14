@@ -28,7 +28,7 @@ Tên kỹ thuật (`tho`, `nghiem-thu`, `PHIEU.md`, `/giao-viec`) chỉ viết t
 `/mo-phien <việc>` (Điều phối) · `/nap-phong <phòng>` · `/giao-viec <việc>` (phiếu → agent `tho` → agent `nghiem-thu`). Windows mở bằng `MO.bat`. Chi tiết: `dieu-phoi/TRA-CUU.md` mục 1.
 
 ## 2. Đọc gì — đúng thứ tự, KHÔNG quét cả thư mục
-0. `py -B dieu-phoi/bang-dieu-khien/sinh_bang.py --chi-md` (macOS/Linux: `python3`) rồi đọc `dieu-phoi/BANG-DIEU-KHIEN.md`. Dòng "⬜ chưa có" = khuôn trống, không phải lỗi. Làm với một phòng ⇒ thêm `phong/<phòng>/NAP-PHONG.md`.
+0. `py -B dieu-phoi/bang-dieu-khien/sinh_bang.py --chi-md` rồi đọc `dieu-phoi/BANG-DIEU-KHIEN.md`. Dòng "⬜ chưa có" = khuôn trống, không phải lỗi. Làm với một phòng ⇒ thêm `phong/<phòng>/NAP-PHONG.md`.
 1. File này. 2. `phong/AGENTS.md` (luật nền mọi phòng) — khi làm việc của phòng. 3. `phong/<phòng>/AGENTS.md` — khi hồ sơ nạp trỏ tới. 4. `phong/<phòng>/so.md` phần đầu. 5. `dieu-phoi/so-chung.md`. 6. `dieu-phoi/SO-SONG.csv` — chỉ khi đụng con số sống.
 
 ## 3. Phân vai trong MỘT tài khoản
@@ -46,7 +46,7 @@ Tên kỹ thuật (`tho`, `nghiem-thu`, `PHIEU.md`, `/giao-viec`) chỉ viết t
 4. **MỘT PHIÊN GHI TẠI MỘT THỜI ĐIỂM** — hai phiên cùng ghi một file thì bản sau đè, không cảnh báo.
 
 ## 4. Máy và file tạm
-Windows dùng **`py`** (⛔ `python`); macOS/Linux `python3`. File tạm ghi `_tam\` trong gốc, ⛔ rải ra ngoài. Dọn rác, công cụ dùng lại: TRA-CUU mục 4.
+Windows dùng **`py`** (⛔ `python`), ⛔ `python3` (trên Windows là lối tắt Microsoft Store, báo "Python was not found"). Mỗi lệnh chạy MỘT MÌNH, Bash hay PowerShell (⛔ nối `;` `&&` `|`, ⛔ `"EXIT=$LASTEXITCODE"`): lệnh nối lệch mẫu quyền cho sẵn ⇒ chủ bị hỏi. File tạm ghi `_tam\` trong gốc, ⛔ rải ra ngoài. Dọn rác, công cụ dùng lại: TRA-CUU mục 4.
 
 ## 5. ⛔ BỐN CỔNG NGƯỜI — dừng, hỏi chủ, chờ trả lời
 1. **Cổng tiền** — thanh toán, gia hạn, ký, đăng ký dịch vụ trả phí, nâng gói.

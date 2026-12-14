@@ -23,6 +23,7 @@
 | Điều phối | gõ `/mo-phien <việc hôm nay>` — vai + cách điều hành: `dieu-phoi/mo-phien-dieu-phoi.md` |
 | Làm với một phòng | `/nap-phong <phòng>` |
 | Giao việc + nghiệm thu | `/giao-viec <việc>` — phiếu → agent con `tho` → agent con `nghiem-thu` |
+| Việc lớn nhiều phòng (chỉ Bản Trọn bộ có lệnh này) | `/quy-trinh <nguyên văn lời chủ>` — máy chọn đúng quy trình liên phòng, khớp hai việc thì hỏi lại chủ |
 | Claude in Chrome | **tuỳ chọn** (`MO.bat --chrome`). Không có thì bước đó làm tay — cách làm ghi ở chỗ dùng |
 
 Lệnh và agent con nằm ở `.claude/skills/`, `.claude/agents/`, quyền ở `.claude/settings.json`. Không cần Claude app, Project, Cowork, máy ảo, tác vụ định kỳ.
@@ -61,7 +62,7 @@ Mẫu: `MODEL: inherit · EFFORT: medium — <lý do một câu>`. Agent con m�
 
 ## 4. Máy và file tạm
 
-- **Python:** Windows dùng **`py`** (không dùng `python` — có thể là bản khác, cài gói vào bản này chạy bản kia là `ModuleNotFoundError`). macOS/Linux: `python3`.
+- **Python:** Windows dùng **`py`** (không dùng `python` — có thể là bản khác, cài gói vào bản này chạy bản kia là `ModuleNotFoundError`). ⛔ `python3`: trên Windows là lối tắt Microsoft Store, báo "Python was not found".
 - **Không rải file tạm ra ngoài khung:** mọi file làm việc, bản thử, `node_modules`, bản render ghi trong gốc khung. File tạm: **`_tam\`**; đồ thử: **`_tam\thu-nghiem\<việc>\`**. `MO.bat` đặt `TEMP`, `TMP`, `npm_config_cache`, `PIP_CACHE_DIR` vào `_tam\` cho cả phiên; mở `claude` trần thì `%TEMP%` nằm ở ổ hệ thống ⇒ ghi thẳng `_tam\`.
 - Cái **không tránh được** ngoài khung: dữ liệu của chính Claude Code (`%USERPROFILE%\.claude`), trình duyệt Playwright, hồ sơ Chrome — để nguyên.
 - **Dọn rác trong lúc làm:** `__pycache__` (chạy `py -B`) · một kết quả một file · công cụ **dùng một lần** ⇒ chuyển vào `_tam\_to_delete\<việc>-<ngày>\` cho chủ xoá; công cụ **có thể giúp lần sau** ⇒ GIỮ trong `cong-cu/` của việc, có `README.md`, thêm một dòng vào sổ chỉ mục công cụ của phòng. Phân vân ⇒ giữ. Khối báo về có dòng **"Rác: đã dọn … / còn để lại … vì …"**.
@@ -103,7 +104,7 @@ Có **một người**: chủ, làm cùng một hệ AI nhiều phòng ban.
 
 ### 2. Đọc gì — theo đúng thứ tự, KHÔNG quét cả thư mục
 
-0. 🧭 **Chạy `py -B dieu-phoi/bang-dieu-khien/sinh_bang.py` (macOS/Linux: `python3 …`) rồi đọc `dieu-phoi/BANG-DIEU-KHIEN.md`** — số sống (`dieu-phoi/SO-SONG.csv`), việc chờ chủ, đầu ra chưa nghiệm thu, hiện trạng từng phòng. Script sinh, ⛔ không ai sửa tay. Dòng "⬜ chưa có" = khuôn trống/tuỳ chọn, không phải lỗi.
+0. 🧭 **Chạy `py -B dieu-phoi/bang-dieu-khien/sinh_bang.py` rồi đọc `dieu-phoi/BANG-DIEU-KHIEN.md`** — số sống (`dieu-phoi/SO-SONG.csv`), việc chờ chủ, đầu ra chưa nghiệm thu, hiện trạng từng phòng. Script sinh, ⛔ không ai sửa tay. Dòng "⬜ chưa có" = khuôn trống/tuỳ chọn, không phải lỗi.
    ➕ **Làm việc với một phòng** ⇒ đọc thêm `phong/<phòng>/NAP-PHONG.md` (hồ sơ nạp, đủ để làm việc ngay không cần lục sổ). Chỉ mở sổ/AGENTS phòng khi hồ sơ trỏ tới, hồ sơ còn khuôn trống, hoặc bảng báo "hồ sơ cũ hơn sổ".
 1. **File này.**
 2. `phong/AGENTS.md` — luật nền mọi phòng (cổng người · nghiệm thu · ghi sổ 8b).

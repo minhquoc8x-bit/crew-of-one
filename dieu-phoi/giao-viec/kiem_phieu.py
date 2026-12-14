@@ -20,6 +20,8 @@ Cú pháp mục KIỂM — mỗi dòng một điều kiện, đường dẫn tí
     - co_toi_thieu: <tệp> = 200           cỡ tệp ≥ N byte
     - moi_hon_phieu: <tệp>                tệp sửa SAU lúc phiếu được ghi (chặn đầu ra cũ nằm sẵn)
     - lenh: <lệnh>                        chạy lệnh ở gốc khung; mã thoát 0 = đạt (chỉ dùng máy kiểm có sẵn)
+                                          (vòng 8) CHỈ dạng `py -B <máy .py có sẵn trong khung> <tham số>`, không qua
+                                          shell, không nối lệnh; máy trong thư mục phiếu / _tam => HỎNG
                                           (BH10) chữ {ra} trong lệnh = thư mục đầu ra của phiếu
                                           (BH11) lệnh mở đầu `py` / `py -3` / `python` / `python3` => máy chạy bằng
                                           CHÍNH Python đang chạy kiem_phieu.py (máy không có lệnh `py` vẫn kiểm được)
@@ -424,6 +426,60 @@ def doi_py(lenh):
     return exe + lenh[m.end():]
 
 
+# ── KHOÁ DÒNG `lenh:` (vòng 8 · BH24 A2) ────────────────────────────────────────────────────────────────────────
+# Trước vòng 8 dòng `lenh:` chạy qua shell trên Windows: ai sửa được PHIEU.md (hay một KIEM-CHUNG) là chạy được BẤT KỲ lệnh
+# nào qua kiem_phieu.py — mà kiem_phieu.py được cho sẵn quyền. Vòng 8 cho sẵn quyền sửa tệp trong dieu-phoi/giao-viec/
+# (BH24: 95 lần hỏi Edit/Write / một lượt Dựng thương hiệu) nên khoá ở đây trước:
+#   chỉ `py|python|python3 [-3[.x]] -B <máy .py có thật trong gốc khung> <tham số…>`, tách thành danh sách, KHÔNG qua shell.
+#   Máy không được nằm trong thư mục phiếu (dieu-phoi/giao-viec/<việc>/…), _tam, node_modules, .git — chỗ AI ghi được.
+#   {ra} thay theo TỪNG tham số (đường dẫn có dấu cách, dấu nháy vẫn đúng một tham số).
+# Dùng chung: chay_quy_trinh.py (máy chuẩn bị, LENH.txt của thợ mô phỏng). quyen.py đòi có KHOA_LENH mới cho sẵn sửa tệp.
+KHOA_LENH = "py -B <máy .py có sẵn trong khung> <tham số> — không shell, không nối lệnh"
+RE_PY_DAU = re.compile(r"^(?:py|python3?)(?:\.exe)?$", re.I)
+THU_MUC_CAM_MAY = ("_tam/", "node_modules/", ".git/")
+DAU_RA_CHO = "\x00RA\x00"
+
+
+def lenh_an_toan(lenh, goc, dau_ra=None):
+    """Dòng lệnh -> (argv, "") hoặc (None, lý do). Không chạy gì."""
+    try:
+        tok = shlex.split(lenh.replace("{ra}", DAU_RA_CHO))
+    except ValueError as e:
+        return None, f"không tách được lệnh ({e})"
+    noi = [t for t in tok if t in (";", "&", "&&", "|", "||", ">", ">>", "<", "2>", "2>&1")]
+    if noi:
+        return None, f"lệnh có ký tự nối / chuyển hướng `{noi[0]}` — mỗi dòng lenh chạy đúng MỘT máy"
+    if not tok or not RE_PY_DAU.match(tok[0]):
+        return None, "lệnh không mở đầu bằng `py` / `python` / `python3`"
+    i = 1
+    if i < len(tok) and re.fullmatch(r"-[23](?:\.\d+)?", tok[i]):
+        i += 1
+    if i >= len(tok) or tok[i] != "-B":
+        return None, "thiếu `-B` ngay sau `py` (dạng duy nhất được chạy: `py -B <máy>.py …`)"
+    i += 1
+    if i >= len(tok) or not tok[i].lower().endswith(".py") or DAU_RA_CHO in tok[i]:
+        return None, "sau `py -B` phải là đường dẫn một máy `.py` (⛔ `-c`, `-m`, tệp trong đầu ra)"
+    may = tok[i].replace("\\", "/")
+    if os.path.isabs(may) or re.match(r"^[A-Za-z]:", may):
+        return None, f"`{may}`: đường dẫn máy phải tính từ gốc khung, không tuyệt đối"
+    goc = os.path.abspath(goc)
+    p = os.path.normpath(os.path.join(goc, may))
+    r = os.path.relpath(p, goc).replace(os.sep, "/")
+    if r.startswith("../") or r == "..":
+        return None, f"`{may}`: nằm ngoài gốc khung"
+    if not os.path.isfile(p):
+        return None, f"`{r}`: không có máy này trong khung"
+    if any(r.startswith(x) or ("/" + x) in r for x in THU_MUC_CAM_MAY):
+        return None, f"`{r}`: máy nằm ở thư mục tạm / thư viện ngoài"
+    if r.startswith("dieu-phoi/giao-viec/") and "/" in r[len("dieu-phoi/giao-viec/"):]:
+        return None, f"`{r}`: máy nằm trong thư mục brief giao việc (chỗ AI Agent ghi được) — chỉ chạy máy của khung"
+    thay = (dau_ra or "")
+    if any(DAU_RA_CHO in t for t in tok[i + 1:]) and dau_ra is None:
+        return None, "lệnh có {ra} mà không có thư mục đầu ra"
+    return [sys.executable or ("py" if os.name == "nt" else "python3"), "-B", r] + \
+        [t.replace(DAU_RA_CHO, thay) for t in tok[i + 1:]], ""
+
+
 # Chuẩn hoá chữ trước khi so chuỗi (vòng 5, DA-CHOT mục 25 — sửa chung, không luật ngành):
 # NFC (chữ gõ kiểu tổ hợp/Mac) · dấu cách không ngắt và dấu cách hẹp → dấu cách · bỏ ký tự vô hình · gộp mọi khoảng
 # trắng kể cả xuống dòng thành một dấu cách. Bài chép từ Messenger/Word nhìn y hệt mà trước đây lọt khong_co_chu.
@@ -689,11 +745,13 @@ def kiem_mot(loai, gia_tri, dau_ra, goc, moc_phieu):
     if loai == "mat":
         return "CẦN MẮT", gia_tri
     if loai == "lenh":
-        if "{ra}" in gia_tri:            # (BH10) {ra} = thư mục đầu ra của phiếu — để máy kiểm của phòng soi đúng chỗ
-            gia_tri = gia_tri.replace("{ra}", '"%s"' % dau_ra if os.name == "nt" else shlex.quote(dau_ra))
-        gia_tri = doi_py(gia_tri)
+        # (BH10) {ra} = thư mục đầu ra của phiếu · (BH11) chạy bằng chính Python đang chạy máy này
+        # (vòng 8 · BH24 A2) chỉ `py -B <máy khung>.py …`, không qua shell — xem KHOA_LENH
+        argv, ly_do = lenh_an_toan(gia_tri, goc, dau_ra)
+        if argv is None:
+            return "HỎNG", f"dòng lenh bị khoá: {ly_do} — chỉ chạy được {KHOA_LENH}"
         try:
-            r = subprocess.run(gia_tri if os.name == "nt" else shlex.split(gia_tri), cwd=goc, shell=(os.name == "nt"),
+            r = subprocess.run(argv, cwd=goc, shell=False,
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         except Exception as e:  # noqa: BLE001
             return "HỎNG", f"không chạy được lệnh: {e}"

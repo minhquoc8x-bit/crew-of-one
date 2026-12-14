@@ -14,9 +14,15 @@ Máy làm gì:
      ⛔ Luật rộng hơn một tệp (`py *`, `py -B *`, `Bash`, `PowerShell` trơn, ký tự đại diện giữa đường dẫn).
   3. Máy gọi mạng (urllib.request, http.client, requests, socket) phải được xếp tay ở bảng MANG dưới đây — có lý do; máy gọi
      dịch vụ TRẢ TIỀN hay đẩy gì lên mạng ⇒ KHÔNG cho sẵn (để Claude Code hỏi: cổng người số 1 "tiền").
-  4. KHÔNG cho sẵn sửa tệp (Edit/Write). Lý do: `kiem_phieu.py` (đã được cho sẵn từ trước) chạy dòng `lenh:` viết trong
-     PHIEU.md — trên Windows qua shell. Nếu AI vừa được sửa PHIEU.md không cần hỏi, vừa được chạy kiem_phieu không cần hỏi,
-     thì AI chạy được BẤT KỲ lệnh nào mà người mua không thấy. Sửa tệp vẫn hỏi (người mua có thể chọn "cho phép cả phiên").
+  4. Sửa tệp cho sẵn: CHỈ trong `dieu-phoi/giao-viec/**` (phiếu + đầu ra thợ — BH24: 95 lần hỏi Edit/Write một lượt Dựng
+     thương hiệu), và chỉ khi ba khoá cùng có (thiếu một ⇒ KIỂM báo lỗi):
+       a. `kiem_phieu.py` có KHOA_LENH: dòng `lenh:` chỉ chạy `py -B <máy .py có sẵn trong khung>`, không qua shell, máy
+          không nằm trong thư mục phiếu (trước vòng 8: AI sửa PHIEU.md + gọi kiem_phieu = chạy được BẤT KỲ lệnh nào);
+          `chay_quy_trinh.py` (máy chuẩn bị, LENH.txt thợ mô phỏng) dùng cùng khoá đó;
+       b. mục `ask` của settings giữ HỎI khi ghi tệp Python vào đó (`*.py` `*.pyw` `*.pyc` `*.pyd`): kiem_phieu.py nằm ngay
+          trong dieu-phoi/giao-viec/, Python nạp module cùng thư mục với máy TRƯỚC thư viện chuẩn — một `json.py` AI ghi vào
+          đó sẽ chạy mỗi lần gọi kiem_phieu. (Claude Code: deny > ask > allow.)
+       c. không luật Edit/Write nào khác.
   5. Giữ nguyên: mọi luật khác người làm khung tự viết, cả mục `deny`, `hooks`, `blockReadsOutsideWorkingDirectories`.
 
 Chạy ở gốc khung (Windows `py -B`, macOS/Linux `python3 -B`):
@@ -59,8 +65,9 @@ MANG = {
     "phong/khach-hang/cong-cu/kiem_kho_link.py": (True, "chỉ mở link trong KHO-LINK của chính shop để xem còn sống, không gửi gì"),
     "phong/video/cong-cu/kiem_khoa_gemini.py": (True, "một lệnh chỉ-đọc liệt kê model, không tốn hạn mức sinh chữ (đầu tệp); khoá đi trong header, máy che khoá khi in"),
 }
-# Sửa tệp cho sẵn: KHÔNG (xem mục 4 đầu tệp). Luật Edit/Write trong allow ⇒ KIỂM báo lỗi.
-SUA_CHO_SAN = []
+# Sửa tệp cho sẵn: chỉ thư mục phiếu, kèm 2 khoá (mục 4 đầu tệp). Luật Edit/Write khác trong allow ⇒ KIỂM báo lỗi.
+SUA_CHO_SAN = ["Edit(./dieu-phoi/giao-viec/**)", "Write(./dieu-phoi/giao-viec/**)"]
+HOI_BAT_BUOC = [f"{cc}(./dieu-phoi/giao-viec/**/*.{d})" for cc in ("Edit", "Write") for d in ("py", "pyw", "pyc", "pyd")]
 DENY_BAT_BUOC = ["Read(./**/.env)", "Read(./**/*.env)", "Read(./**/*.key)", "Read(./**/*.pem)"]
 HOOK_BAT_BUOC = ("chan_loi_khai.py", "chan_bao_xong.py")
 
@@ -182,6 +189,23 @@ def chay_thang(allow, deny, cong_cu, lenh):
 
 
 # ---------------------------------------------------------------- kiểm
+def khoa_lenh_loi(goc):
+    """Khoá (a) mục 4: kiem_phieu.py chạy dòng `lenh:` không qua shell, qua lenh_an_toan; chay_quy_trinh.py dùng cùng khoá."""
+    loi = []
+    kp = os.path.join(goc, "dieu-phoi", "giao-viec", "kiem_phieu.py")
+    if not os.path.isfile(kp):
+        return loi
+    s = open(kp, encoding="utf-8").read()
+    if "KHOA_LENH" not in s or "def lenh_an_toan" not in s or "shell=(os.name" in s or "shell=True" in s:
+        loi.append("cho sẵn sửa tệp trong giao-viec mà kiem_phieu.py chưa khoá dòng `lenh:` (KHOA_LENH, không shell)")
+    cq = os.path.join(goc, "dieu-phoi", "quy-trinh", "chay_quy_trinh.py")
+    if os.path.isfile(cq):
+        s = open(cq, encoding="utf-8").read()
+        if "KP.lenh_an_toan" not in s or "shell=True" in s:
+            loi.append("cho sẵn sửa tệp trong giao-viec mà chay_quy_trinh.py chưa dùng khoá lệnh của kiem_phieu (LENH.txt)")
+    return loi
+
+
 def kiem(goc, p_set, in_chi_tiet=True):
     loi = []
     try:
@@ -216,7 +240,17 @@ def kiem(goc, p_set, in_chi_tiet=True):
             elif re.match(r"^(py|python3?)( -B)?( \*)?$", mau.strip()):
                 loi.append(f"luật cho mọi lệnh Python: `{x}`")
         if cc in ("Edit", "Write", "MultiEdit", "NotebookEdit") and x not in SUA_CHO_SAN:
-            loi.append(f"luật cho sẵn sửa tệp `{x}` — kiem_phieu chạy lệnh ghi trong PHIEU.md, sửa tệp phải còn hỏi")
+            loi.append(f"luật cho sẵn sửa tệp `{x}` — chỉ được cho sẵn đúng {', '.join(SUA_CHO_SAN)} (mục 4 đầu tệp)")
+    # 2b. sửa tệp cho sẵn ⇒ phải đủ khoá (mục 4 đầu tệp)
+    if any(x in allow for x in SUA_CHO_SAN):
+        ask = per.get("ask") or []
+        thieu_hoi = [x for x in HOI_BAT_BUOC if x not in ask]
+        if thieu_hoi:
+            loi.append(f"cho sẵn sửa tệp trong giao-viec mà `ask` thiếu `{thieu_hoi[0]}` (ghi tệp Python vào đó phải còn hỏi)")
+        for x in HOI_BAT_BUOC:
+            if x in allow:
+                loi.append(f"`{x}` nằm trong allow — phải ở `ask`")
+        loi += khoa_lenh_loi(goc)
     # 3. guardrail còn nguyên
     for x in DENY_BAT_BUOC:
         if x not in deny:
@@ -285,6 +319,8 @@ def main(argv=None):
             return 1
         cu = d["permissions"].get("allow") or []
         d["permissions"]["allow"] = allow_moi(cu, cho)
+        hoi_cu = d["permissions"].get("ask") or []
+        d["permissions"]["ask"] = [x for x in hoi_cu if x not in HOI_BAT_BUOC] + HOI_BAT_BUOC
         with open(p_set, "w", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
         print(f"Đã ghi {rel(p_set, goc)}: allow {len(cu)} → {len(d['permissions']['allow'])} luật ({len(cho)} máy × 4 + luật tay giữ nguyên).")

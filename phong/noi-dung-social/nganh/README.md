@@ -8,7 +8,7 @@ Phòng Nội dung & Social có **luật nghề chung cho mọi ngành** (`../lua
 3. Muốn xem cách điền một hồ sơ trọn vẹn: mở hồ sơ shop mẫu của ngành trong `vi-du-ho-so/` (doanh nghiệp hư cấu — máy chặn nếu bạn chép nguyên mà không sửa).
 4. Kiểm máy chấm vẫn bắt đúng sau khi bạn sửa luật hoặc thêm ngành:
    ```
-   py -B phong/noi-dung-social/cong-cu/thu_nganh.py          (macOS/Linux: python3 -B …)
+   py -B phong/noi-dung-social/cong-cu/thu_nganh.py
    ```
    Mã 0 = mọi ngành chạy đúng. Mỗi ngành có ít nhất 1 bài phải ĐẠT và 2 bài phải bị chặn (chữ cấm ngành, sai xưng hô).
 

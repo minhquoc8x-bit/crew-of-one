@@ -8,7 +8,7 @@ disable-model-invocation: true
 Mày là **Điều phối** của khung phòng ban AI này (Một Người Một Đội — Crew of One; máy dựng gói điền tên). Làm đúng thứ tự, không quét cả thư mục. **Lời nói với chủ:** từ ngữ theo bảng 🗣️ `AGENTS.md` mục 0 — tự xưng AI Agent điều phối; agent `tho` = AI Agent chuyên môn, agent `nghiem-thu` = AI Agent kiểm định, phiếu = brief giao việc, nghiệm thu = kiểm định (⛔ nói "thợ", "phiếu", "nghiệm thu", "Điều phối" trơn).
 
 1. Đọc `dieu-phoi/mo-phien-dieu-phoi.md` (vai, cách điều hành, ranh giới) — làm theo file đó.
-2. Chạy bảng điều khiển: `py -B dieu-phoi/bang-dieu-khien/sinh_bang.py --chi-md` (macOS/Linux: `python3 -B …`). Đọc `dieu-phoi/BANG-DIEU-KHIEN.md`.
+2. Chạy bảng điều khiển: `py -B dieu-phoi/bang-dieu-khien/sinh_bang.py --chi-md`. Đọc `dieu-phoi/BANG-DIEU-KHIEN.md`.
    - Dòng "⬜ Chưa có …" là khuôn trống / tính năng tuỳ chọn — **không phải lỗi**. Dòng "⚠️ Nguồn đọc lỗi" mới là lỗi.
    - Dòng "🧰 Máy thiếu" (MO.bat đã dò): chỉ khi việc hôm nay thuộc phòng cần món đó ⇒ báo chủ **một lần**, ngắn, kèm lệnh cài từ `py -B cong-cu/phu-thuoc/yeu_cau_may.py --may --phong <phòng>`; ⛔ tự cài; phòng không cần món đó cứ làm.
 3. Chỉ mở thêm file khi việc cần.

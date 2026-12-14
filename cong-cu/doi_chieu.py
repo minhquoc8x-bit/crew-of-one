@@ -14,7 +14,8 @@ Cách ở đây: BẢNG SỰ THẬT + ĐỌC CHÉO TỪNG CÂU.
      `BỊA` (hồ sơ không có ⇒ phải xoá câu rồi chạy lại `bang`).
   3. `kiem <ra>`  máy kiểm, TRƯỢT khi: thiếu bảng · câu kể chưa có dòng · ô nguồn trống · còn câu BỊA · số F không có ·
                   nguồn F không chung chữ nào với câu · câu có SỐ mà sự thật được dẫn không có số đó · `chung` mà câu có tên shop
-                  hay con số · `vào:` mà câu không có ≥ 60% chữ riêng trong tệp đó · hồ sơ đổi sau khi lập bảng.
+                  hay con số · `vào:` mà câu không có ≥ 60% chữ riêng trong tệp đó · `vào:` một đầu vào mà chính nó chưa qua `kiem`
+                  (vòng 8 · BH24 A4: bịa ở chặng 1 không được hợp thức hoá ở chặng sau) · hồ sơ đổi sau khi lập bảng.
 Máy KHÔNG đọc nghĩa: câu dẫn đúng F mà nói ngược F ("chỉ nhận khách đặt trước" → "nhận cả khách vãng lai") thì người đọc
 chéo phải bắt — máy chỉ bảo đảm KHÔNG câu nào lọt qua mà không ai đối chiếu, và cái gì đối chiếu được bằng máy (số, chữ) thì máy làm.
 Không có luật ngành nào ở đây: mọi chữ so đều lấy từ hồ sơ của shop (DA-CHOT 24–25); `tu-chung.txt` là chữ thường gặp chung.
@@ -28,6 +29,12 @@ import os
 import re
 import sys
 import unicodedata
+import sys as _sys_utf8  # (vòng 8 · BH24 B2) mở Claude Code không qua MO.bat ⇒ cửa sổ cp1252 ⇒ in tiếng Việt chết
+for _s in (_sys_utf8.stdout, _sys_utf8.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GOC = os.path.dirname(HERE)
@@ -424,6 +431,33 @@ def bo_dau(s):
     return "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
 
 
+_KQ_VAO = {}   # (vòng 8 · BH24 A4) kết quả kiem() của từng thư mục đầu vào — một lần mỗi thư mục, chặn vòng lặp
+
+
+def ra_cua(p_vao):
+    """Thư mục đầu ra (chặng trước) chứa tệp đầu vào: thư mục gần nhất có doi-chieu.txt, hoặc tên `ra`. Không có ⇒ None."""
+    d = os.path.dirname(os.path.abspath(p_vao))
+    for _ in range(4):                       # tệp nằm sâu tối đa 3 cấp trong ra/ (vd ra/anh/x.png)
+        if os.path.isfile(os.path.join(d, TEN_BANG)) or os.path.basename(d) == "ra":
+            return d
+        if os.path.dirname(d) == d:
+            break
+        d = os.path.dirname(d)
+    return None
+
+
+def kiem_vao(up, hs):
+    """0 = đầu vào đã qua đối chiếu (hoặc không có câu kể) · 1 = chưa. Im lặng."""
+    k = os.path.normcase(os.path.abspath(up))
+    if k not in _KQ_VAO:
+        _KQ_VAO[k] = 1                       # đang kiểm (vòng lặp vào: ⇒ coi là chưa đạt)
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            _KQ_VAO[k] = kiem(up, hs)
+    return _KQ_VAO[k]
+
+
 def kiem(ra, hs):
     o = doc_ho_so(hs)
     ds = su_that(o)
@@ -490,6 +524,12 @@ def kiem(ra, hs):
             vso = so_trong(open(p_vao, encoding="utf-8", errors="replace").read())
             for x in so - vso:
                 loi.append("%s — số «%s» không có trong %s" % (ten, x, os.path.basename(p_vao)))
+            # (vòng 8 · BH24 A4) bịa chuyền qua chặng: `vào:` chỉ hợp lệ khi chính đầu vào đó đã qua đối chiếu với hồ sơ
+            up = ra_cua(p_vao)
+            if up and os.path.abspath(up) != os.path.abspath(ra) and kiem_vao(up, hs) != 0:
+                loi.append("%s — dẫn `vào: %s` nhưng đầu vào đó CHƯA qua đối chiếu sự thật (`py -B cong-cu/doi_chieu.py kiem %s`"
+                           " TRƯỢT) ⇒ câu chưa có gốc trong hồ sơ: dẫn F của hồ sơ, hoặc xoá câu"
+                           % (ten, os.path.basename(p_vao), os.path.relpath(up, GOC).replace(os.sep, "/")))
             continue
         ids = re.findall(r"\bf\s*(\d+)\b", n)
         if not ids:

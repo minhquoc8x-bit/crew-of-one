@@ -2,6 +2,12 @@
 """Ca thử kiem_ke_hoach.py — phần đối lịch với hồ sơ (vòng 6, lỗi #8: giờ 19:00, nhịp, mùa).
 Chạy: py -B thu_kiem_ke_hoach.py   (mã 0 = mọi ca đạt)"""
 import io, os, sys, tempfile, contextlib
+import sys as _sys_utf8  # (vòng 8 · BH24 B2) mở Claude Code không qua MO.bat ⇒ cửa sổ cp1252 ⇒ in tiếng Việt chết
+for _s in (_sys_utf8.stdout, _sys_utf8.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kiem_ke_hoach as K

@@ -1,11 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python3 -B dieu-phoi/bang-dieu-khien/sinh_bang.py *)",
-      "Bash(python3 -B dieu-phoi/nap-phong/kiem_nap_phong.py *)",
-      "Bash(python3 -B dieu-phoi/giao-viec/kiem_phieu.py *)",
-      "Bash(python3 -B cong-cu/quet_khoa.py *)",
-      "Bash(python3 -B dieu-phoi/giao-viec/ghi_nhat_ky.py *)",
       "Bash(py -B cong-cu/doi_chieu.py)",
       "Bash(py -B cong-cu/doi_chieu.py *)",
       "PowerShell(py -B cong-cu/doi_chieu.py)",
@@ -89,7 +84,9 @@
       "Bash(py -B phong/van-phong/dong_goi.py)",
       "Bash(py -B phong/van-phong/dong_goi.py *)",
       "PowerShell(py -B phong/van-phong/dong_goi.py)",
-      "PowerShell(py -B phong/van-phong/dong_goi.py *)"
+      "PowerShell(py -B phong/van-phong/dong_goi.py *)",
+      "Edit(./dieu-phoi/giao-viec/**)",
+      "Write(./dieu-phoi/giao-viec/**)"
     ],
     "deny": [
       "Read(./**/.env)",
@@ -119,7 +116,21 @@
       "Agent(claude)",
       "Agent(web-fetch)"
     ],
-    "blockReadsOutsideWorkingDirectories": true
+    "blockReadsOutsideWorkingDirectories": true,
+    "ask": [
+      "Edit(./dieu-phoi/giao-viec/**/*.py)",
+      "Edit(./dieu-phoi/giao-viec/**/*.pyw)",
+      "Edit(./dieu-phoi/giao-viec/**/*.pyc)",
+      "Edit(./dieu-phoi/giao-viec/**/*.pyd)",
+      "Write(./dieu-phoi/giao-viec/**/*.py)",
+      "Write(./dieu-phoi/giao-viec/**/*.pyw)",
+      "Write(./dieu-phoi/giao-viec/**/*.pyc)",
+      "Write(./dieu-phoi/giao-viec/**/*.pyd)"
+    ]
+  },
+  "env": {
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
   },
   "hooks": {
     "PreToolUse": [

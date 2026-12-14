@@ -1,6 +1,6 @@
 # Lỗi hay gặp và cách sửa
 
-> 14/12/2026. Gom từ các lần chạy thử trên máy Windows (26–28/11/2026), các vòng thử 1–6 và câu người mua hỏi thật.
+> 14/12/2026 (vòng 8: thêm L21–L22). Gom từ các lần chạy thử trên máy Windows (26–28/11/2026), các vòng thử 1–6 và câu người mua hỏi thật.
 > Bản Miễn phí không có `HUONG-DAN.md`: chỗ trỏ tới nó, xem `README.md`. Mỗi lỗi có **mã Lxx** — `KIEM-MAY.bat` in đúng mã này cạnh dòng ❌ / ⚠️.
 
 **Kẹt mà không biết lỗi gì:** bấm đúp `KIEM-MAY.bat` ở thư mục này. Nó kiểm 13 thứ trong vài giây, không cài gì, không sửa gì,
@@ -30,6 +30,8 @@ Cột "Ai sửa": **bạn** = bạn tự làm theo dòng cách sửa · **ngư�
 | L18 | `/khoi-tao` báo **"LUẬT ĐÃ BỊ SỬA khi chưa gật"** | Có tệp luật bị sửa tay sau lần chụp | Trả tệp luật về như cũ; điều dặn riêng viết vào `CLAUDE.local.md` (`HUONG-DAN.md` mục 9). Luật chỉ đổi qua `/khoi-tao gật`. (Bản Trọn bộ) | bạn |
 | L19 | AI "không chịu dừng", báo còn thiếu sổ / báo cáo trước khi xong lượt | Hàng rào Stop của khung: việc chưa ghi sổ thì chưa được báo xong (tối đa 3 lần nhắc rồi cho dừng kèm cảnh báo) | Không phải lỗi. Để AI ghi nốt. Bị nhắc mãi một chỗ: dán nguyên văn dòng nhắc vào `/mo-phien`. | bạn |
 | L20 | Chữ tiếng Việt trong cửa sổ đen thành dấu `?` hoặc ô vuông | Cửa sổ dòng lệnh cũ không dùng bảng mã UTF-8 | `MO.bat` và `KIEM-MAY.bat` đã tự bật UTF-8. Vẫn lỗi: mở bằng **Windows Terminal** (có sẵn trên Windows 11). | bạn |
+| L21 | Chạy tự động (`claude -p …`, lịch chạy) trên thư mục vừa giải nén: **thoát ngay** hoặc hỏi quyền cả những máy khung đã cho sẵn | Claude Code chưa **tin (trust)** thư mục này: thư mục chưa tin thì bỏ qua quyền cho sẵn trong `.claude\settings.json`, mà chế độ tự động không hiện hộp hỏi | Mở thư mục một lần bằng `MO.bat` (hoặc `claude` thường), chọn **Yes, I trust this folder**. Xong mới chạy tự động. | bạn |
+| L22 | Trong **Git Bash**, chạy `claude -p "/usage"` (hoặc đưa lệnh `/…` làm tham số cho `claude`) thì Claude nhận `C:/Program Files/Git/usage` | Git Bash tự đổi tham số bắt đầu bằng `/` thành đường dẫn Windows trước khi chuyển cho chương trình | Chạy từ cmd / PowerShell / Windows Terminal, hoặc mở `claude` trước rồi gõ `/usage` bên trong. Phải dùng Git Bash thì đặt trước lệnh: `MSYS_NO_PATHCONV=1 claude -p "/usage"`. | bạn |
 
 Kẹt chỗ khác: gõ `/mo-phien` rồi dán **nguyên văn** dòng lỗi. Vì sao luật khắt khe ở từng chỗ: sổ bài học vận hành `AN-LE.md` (Bản Trọn bộ).
 
@@ -38,8 +40,10 @@ Kẹt chỗ khác: gõ `/mo-phien` rồi dán **nguyên văn** dòng lỗi. Vì 
 Khung cho sẵn quyền cho **đúng những máy kiểm của khung** (lệnh `py -B <máy>.py` mà tài liệu khung bảo AI gõ) — chạy thẳng, không
 hỏi. Những thứ dưới đây **vẫn hỏi, cố ý**, vì mỗi cái là một cửa bạn nên thấy:
 
-- **Sửa / tạo tệp.** Chọn "Yes, allow all edits during this session" để khỏi hỏi lại trong phiên đó. Khung không cho sẵn: máy kiểm
-  brief giao việc chạy lệnh ghi trong brief, nếu AI vừa được sửa brief vừa được chạy máy kiểm mà không hỏi thì AI chạy được bất kỳ lệnh gì.
+- **Sửa / tạo tệp ngoài thư mục giao việc.** Chọn "Yes, allow all edits during this session" để khỏi hỏi lại trong phiên đó.
+  Trong `dieu-phoi\giao-viec\` (brief giao việc + đầu ra của AI Agent chuyên môn) khung cho sẵn sửa/tạo tệp, **trừ tệp Python** (`.py` `.pyw` `.pyc` `.pyd`
+  vẫn hỏi). Được vậy vì máy kiểm brief chỉ chạy dòng `lenh` dạng `py -B <máy có sẵn của khung>.py …`: brief không gọi được lệnh lạ,
+  cũng không gọi được tệp Python vừa viết trong thư mục giao việc.
 - **Lệnh lạ** ngoài máy của khung (cài phần mềm, `npm`, `git`, lệnh nối `&&`, …).
 - **Gọi mạng / dịch vụ tốn tiền / đăng bài** — 4 điểm phê duyệt của bạn (`HUONG-DAN.md` mục 3).
 

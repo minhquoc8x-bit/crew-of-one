@@ -67,7 +67,12 @@ def thu_kiem(tam):
         ca(f"quyen.kiem bắt được: {ten}", loi2)
 
     hong("luật rộng Bash(py *)", lambda d: d["permissions"]["allow"].append("Bash(py *)"))
-    hong("luật cho sửa tệp sẵn (Edit)", lambda d: d["permissions"]["allow"].append("Edit(dieu-phoi/giao-viec/**)"))
+    hong("luật cho sửa tệp sẵn ngoài thư mục phiếu (Edit)", lambda d: d["permissions"]["allow"].append("Edit(./phong/**)"))
+    hong("luật cho sửa cả gốc (Write)", lambda d: d["permissions"]["allow"].append("Write(./**)"))
+    # vòng 8 · BH24 A2: cho sẵn sửa tệp trong giao-viec ⇒ ghi tệp Python vào đó phải còn hỏi
+    hong("cho sẵn sửa giao-viec mà mất ask *.py", lambda d: d["permissions"].__setitem__(
+        "ask", [x for x in d["permissions"].get("ask", []) if not x.endswith("*.py)")]))
+    hong("luật ask *.py chuyển sang allow", lambda d: d["permissions"]["allow"].append("Write(./dieu-phoi/giao-viec/**/*.py)"))
     hong("mất luật cấm đọc .env", lambda d: d["permissions"].__setitem__(
         "deny", [x for x in d["permissions"]["deny"] if ".env" not in x]))
 
