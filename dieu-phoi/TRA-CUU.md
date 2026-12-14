@@ -119,7 +119,7 @@ Có **một người**: chủ, làm cùng một hệ AI nhiều phòng ban.
 | Làm | Đọc luật · chia việc · soạn phiếu · viết chữ cho người đọc · soi góc khuất · quyết việc của máy · **ghi sổ** | Làm đúng **một phiếu**: script, file, nhiều file, chạy lệnh · tự kiểm bằng máy · báo về | Chỉ nhận **phiếu + thư mục đầu ra** · chạy `kiem_phieu.py` · trả ĐẠT / KHÔNG ĐẠT + bằng chứng |
 | ⛔ Không | Tự làm việc chuyên môn dài của phòng thay thợ · nghiệm thu bằng lời khai | **Ghi sổ** · quyết hướng · viết chữ bán hàng ra ngoài | Đọc lời khai thợ (`BAO-CAO*`, `NOP-BAI.csv`) · ghi file |
 
-Người dùng muốn mở **phiên thợ riêng** thay agent con: mở thêm `MO.bat`, gõ *"Đọc và làm đúng dieu-phoi/giao-viec/<MÃ>/PHIEU.md"*. Luật thợ áp nguyên.
+Người dùng muốn mở **phiên thợ riêng** thay agent con: mở thêm `MO.bat --tho` (đúng chữ `--tho`), gõ *"Đọc và làm đúng dieu-phoi/giao-viec/<MÃ>/PHIEU.md"*. Luật thợ áp nguyên.
 
 #### 🔴 LUẬT MỘT CÂY BÚT
 > **Chỉ Điều phối ghi vào `phong/*/so.md`, `phong/*/NAP-PHONG.md`, `dieu-phoi/so-chung.md`, `dieu-phoi/SO-SONG.csv`.**

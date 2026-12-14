@@ -4,7 +4,7 @@ MODEL: tuỳ gói · EFFORT: high — chạy SAU KHI đầu `KE-HOACH.md` tuần
 
 ## 0. Đầu vào
 - `phong/noi-dung-social/xay-kenh/<YYYY-Www>/KE-HOACH.md` — chỉ làm bài trạng thái `kế hoạch` khi kế hoạch đã có "Điều phối soát: ĐẠT". Chưa có ⇒ dừng, báo.
-- `HO-SO-DOANH-NGHIEP.md` · `luat-noi-dung.md` · văn phong (skill `viet-nhu-nguoi` nếu có tệp, không thì `luat-viet-rut-gon.md`) · `AGENTS.md` mục 4 (ảnh).
+- `HO-SO-DOANH-NGHIEP.md` · `luat-noi-dung.md` · văn phong (skill `viet-co-hon` nếu có tệp, không thì `luat-viet-rut-gon.md`) · `AGENTS.md` mục 4 (ảnh).
 - Video trong kế hoạch: phòng Video dựng (phiếu riêng của phòng đó). Phiếu này chỉ viết caption/hashtag cho video và gom vào gói đăng.
 
 ## 1. VIỆC

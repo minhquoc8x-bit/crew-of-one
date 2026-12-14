@@ -17,10 +17,11 @@
 ## 2. Phiếu mỗi bài phải có
 ```
 · Phòng: noi-dung-social            ← máy tự cộng KIỂM CHUNG + hồ sơ
-ĐỌC: luat-noi-dung.md · HO-SO-DOANH-NGHIEP.md · .claude/skills/viet-nhu-nguoi/SKILL.md
+ĐỌC: luat-noi-dung.md · HO-SO-DOANH-NGHIEP.md · .claude/skills/viet-co-hon/SKILL.md
      (không có tệp skill ⇒ phong/noi-dung-social/luat-viet-rut-gon.md)
 Loại bài (A/B/C) · kênh · chủ đề · NGUYÊN LIỆU chép nguyên văn từ hồ sơ (chuyện_n / câu hỏi / sản phẩm)
 Đầu ra: ra/bai-fb-<n>.md (80–200 chữ) + một dòng "Ảnh nên tìm: …" (mô tả, không link nếu chưa có)
+       + một dòng khai ảnh: <!-- ảnh: ai --> / <!-- ảnh: chụp thật --> / <!-- ảnh: không --> (ảnh AI ⇒ câu nhãn ô nhan_ai trong thân bài)
 ⛔ chi tiết không có trong nguyên liệu · ⛔ ghi file ngoài ra/
 ```
 
@@ -36,4 +37,9 @@ Máy: `kiem_phieu.py` từng phiếu + `py -B phong/noi-dung-social/cong-cu/soi_
 
 ## 4. Giao cho chủ
 Tệp tuần `bai-cho-dang/YYYY-Www.md` — **một tuần một tệp**, mỗi bài một khối `### Bài N · <loại> · <chủ đề>` + `**Đăng:** ngày giờ đề xuất` + `**Văn:** [x]` + văn. Cổng gác soi tệp này (`soi_bai_fb.py` cắt văn theo dấu mốc `**Văn:**`).
+
+**Khuôn bắt buộc** (vòng 4 · máy `cong-cu/soi_khuon_tuan.py` chặn, chạy trong KIEM-CHUNG):
+- Văn bắt đầu ở **dòng dưới** `**Văn:** [x]`. Sau ô tick chỉ được ghi `Điều phối duyệt` / `chủ duyệt` / `chưa viết` (từ vòng 5 cổng gác vẫn soi chữ viết cùng dòng, nhưng máy khuôn chặn).
+- Viết xong phải đổi `[ ]` thành `[x]`. Ô trống mà dưới có văn ⇒ cổng gác vẫn soi và chặn `chua-tick-co-van`.
+- Trong văn **không** có dòng bắt đầu bằng `>`, `|` hay `<!--` (chúng vẫn lên Facebook nên cổng gác soi cả các dòng này; máy khuôn chặn). Ngoại lệ duy nhất: dòng `> **Khuyến cáo:** …` và dòng khai ảnh `<!-- ảnh: … -->`.
 ⛔ Đẻ tệp tên khác ("bản nháp", "báo cáo") cho cùng tuần: văn nằm chỗ không ai mở. Nhắn chủ ba dòng: tuần nào · mấy bài · bài nào chưa có ảnh.

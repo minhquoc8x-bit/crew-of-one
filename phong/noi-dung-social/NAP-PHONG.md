@@ -33,6 +33,7 @@
 7. Bài mạng xã hội 80–200 chữ, một bài một tệp `bai-fb-<n>.md`; ≤ 60% bài có link trong một đợt (Facebook) (nguồn: phong/noi-dung-social/KIEM-CHUNG.md).
 8. Không còn chữ `{{...}}` nào sót trong đầu ra, kể cả `{{THUONG_HIEU}}` (BH7b) · phiếu chép nguyên dòng ô hồ sơ thợ cần (nguồn: dieu-phoi/giao-viec/kiem_phieu.py).
 9. Ảnh: không mặt người cạnh chữ ám chỉ khách, không logo/màn hình đơn vị khác, bài giới thiệu sản phẩm dùng ảnh thật của chính sản phẩm (nguồn: phong/noi-dung-social/AGENTS.md mục 4).
+10. Bài xong phải qua **thang điểm 100**: ≥ 85 và 0 lỗi chặn, tối đa 3 vòng sửa; vòng 3 chưa qua ⇒ không giao bài, báo chủ thật là chưa xong (máy `cong-cu/cham_diem_bai.py`, KIỂM CHUNG tự chạy) (nguồn: phong/noi-dung-social/thang-diem-bai.md).
 
 ## 5. 🔧 Cách làm việc + công cụ
 **Giao một bài (`/giao-viec`)** — phiếu tự chứa, mẫu mục ĐỌC TRƯỚC và KIỂM (nguồn: phong/noi-dung-social/AGENTS.md mục 5):

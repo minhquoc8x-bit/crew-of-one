@@ -33,5 +33,24 @@
     "Đồ gia dụng": 2055000,
     "Thực phẩm khô": 1860000
   },
-  "doanh_thu_tong_2_thang": 8655000
+  "doanh_thu_tong_2_thang": 8655000,
+  "don_san": {
+    "lai_tung_don": {
+      "D001": 61990,
+      "D002": 118980,
+      "D003": 16250,
+      "D004": -43000,
+      "D005": -7110,
+      "D006": 80070
+    },
+    "tong_lai": 227180,
+    "don_lo": [
+      "D004",
+      "D005"
+    ],
+    "doanh_thu": 970000,
+    "lai_truoc_quang_cao": 315180,
+    "roas_hoa_von": 3.08,
+    "ghi_chu": "tỷ lệ phí là GIẢ ĐỊNH của bài tập; đơn hoàn: doanh thu, giá vốn, phí sàn, voucher = 0, shop vẫn chịu ship + quảng cáo"
+  }
 }

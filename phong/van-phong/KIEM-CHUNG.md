@@ -33,4 +33,5 @@
 - khong_co_chu: **/tra-loi.md ~ chào bạn @nguon: phong/van-phong/AGENTS.md:40 (xưng tôi – anh/chị)
 - mat: người dùng có dán số/tên thật trong đề ⇒ grep từng số/tên đó trong mọi file đầu ra = 0 (phiếu ghi số cụ thể vào mục KIỂM dạng khong_co_chu) @nguon: phong/van-phong/AGENTS.md:13
 - mat: file Excel mẫu ⇒ tính lại công thức thật trên dữ liệu giả, so đáp án (`vi-du/dap-an.json`); không tính lại được ⇒ ghi "công thức CHƯA KIỂM" @nguon: phong/van-phong/AGENTS.md:19
+- mat: việc f (lãi từng đơn) ⇒ không công thức nào gõ cứng tỷ lệ phí sàn (mọi phí trỏ sheet THAM_SO có ngày kiểm); tính lại trên `vi-du/don-san.csv` ra đúng khoá `don_san` của `dap-an.json` (tổng lãi, đơn lỗ, ROAS hoà vốn) @nguon: skill/tro-ly-van-phong/viec-f-lai-tung-don.md
 - mat: văn bản không bịa người, số, quyết định, hạn ngoài ghi chú người dùng @nguon: phong/van-phong/AGENTS.md:33

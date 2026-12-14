@@ -1,7 +1,7 @@
 # HỒ SƠ DOANH NGHIỆP — một tệp cho mọi phòng
 
 > **Tệp này là chỗ DUY NHẤT ghi thông tin riêng của doanh nghiệp** (khung 1.4a · BH9). Luật các phòng (`phong/**`) chỉ có luật nghề, dùng cho mọi ngành. Chữ `{{THUONG_HIEU}}`, `{{CHU}}`, `{{TEN_MIEN}}` trong luật = ô `thuong_hieu`, `chu`, `ten_mien` dưới đây.
-> **Ai điền:** Bản Trọn bộ — lệnh `/khoi-tao` (Onboarding Agent hỏi bạn một lượt rồi điền bằng máy). Bản Miễn phí — **không có lệnh `/khoi-tao`**, chính bạn điền: thay từng `{{...}}` bằng thông tin thật, theo dòng `↳` ngay dưới. Mẫu đã điền: `vi-du-ho-so/ho-so-tiem-banh.md` (chép mẫu thì phải sửa hết thành thật và xoá ô `la_ho_so_mau` — máy chặn hồ sơ còn là mẫu).
+> **Ai điền:** Bản Trọn bộ — lệnh `/khoi-tao` (Onboarding Agent hỏi bạn một lượt rồi điền bằng máy). Bản Miễn phí — lệnh `/nap-du-lieu` (AI Agent điều phối hỏi một lượt rồi điền bằng máy `cong-cu/nap_du_lieu.py`), hoặc chính bạn điền: thay từng `{{...}}` bằng thông tin thật, theo dòng `↳` ngay dưới. Cả hai bản: điền xong, **bước đồng bộ máy chấm** `phong/noi-dung-social/cong-cu/dong_bo_nganh.py <mã ngành> --ghi` chỉnh hai ô `chu_cam_nganh`, `cau_bat_buoc` theo luật ngành và ghi lại đã đổi gì ở `DONG-BO-MAY-CHAM.md`. Mẫu đã điền: `vi-du-ho-so/ho-so-tiem-banh.md` (chép mẫu thì phải sửa hết thành thật và xoá ô `la_ho_so_mau` — máy chặn hồ sơ còn là mẫu).
 > **Máy đọc tệp này:** mỗi ô là một dòng `- khoá: giá trị` — giữ nguyên chữ `khoá` bên trái dấu `:`, chỉ sửa phần bên phải. Danh sách nhiều mục ngăn bằng ` · `. Kiểm: `py -B phong/noi-dung-social/cong-cu/ho_so.py` (macOS/Linux: `python3 -B`).
 > **Ô chung** (mục 1–6, 8) — mọi phòng dùng hồ sơ đều đòi. **Ô riêng một phòng** nằm ở mục `## 7.x Riêng phòng `<phòng>`` — máy chỉ đòi khi giao việc cho đúng phòng đó.
 > Còn ô `{{...}}` chưa điền ⇒ máy kiểm định (`dieu-phoi/giao-viec/kiem_phieu.py`) báo **TRƯỢT "hồ sơ chưa điền"** cho mọi việc của phòng dùng hồ sơ, và bài nào còn sót chữ `{{...}}` cũng TRƯỢT — kể cả `{{THUONG_HIEU}}` (bài mang chữ khuôn không đăng được).
@@ -25,6 +25,8 @@
   ↳ Ai mua, họ đang khổ chuyện gì (bằng lời của họ, không phải lời marketing).
 - khong_lam: {{KHONG_LAM}}
   ↳ Thứ bạn KHÔNG nhận / không bán. Dùng để bài dám nói "không" — một dấu hiệu người thật.
+- nhan_dien: chưa có
+  ↳ Nhận diện thương hiệu, một dòng: `màu #RRGGBB · chữ <tên phông> · logo <đường dẫn ảnh trong khung>` (vd `màu #C8553D · chữ Be Vietnam Pro · logo chưa có`). Mã màu lấy đúng mã trên logo/biển (hỏi người làm logo, hoặc dùng công cụ hút màu); có màu phụ thì `màu #C8553D, phụ #2B2D42`. Phòng Web và ảnh bìa/thumbnail dùng đúng mã này — máy `cong-cu/nhan_dien.py so` đo. Chưa biết mã ⇒ `chưa có` (⛔ ghi màu bằng chữ "đỏ cam": máy không so được).
 
 ## 2. Giọng nói với khách
 - tu_xung: {{TU_XUNG}}
@@ -35,6 +37,8 @@
   ↳ Cách xưng/gọi KHÔNG dùng (máy chặn), ngăn bằng ` · `. Ví dụ: `chúng tôi · quý khách`. Không cấm gì thì ghi `không`.
 - chu_cam_rieng: {{CHU_CAM_RIENG}}
   ↳ Chữ riêng của doanh nghiệp không được xuất hiện trong bài (máy chặn), ngăn bằng ` · `. Ví dụ: tên sản phẩm đã ngừng bán, lời hứa không giữ được ("giao trong 1 giờ"). Không có thì ghi `không`.
+- vi_du_giong: chưa có
+  ↳ Hai câu NÊN viết và hai câu KHÔNG NÊN viết, chép từ bài thật của bạn, ngăn bằng ` · `, ghi rõ `nên:` / `không nên:`. Người viết bài đọc ô này trước khi viết. Chưa có thì để `chưa có`. (ý lấy từ ai-business-skills, MIT — xem NGUON-BEN-THU-BA.md)
 
 ## 3. Bán
 - cho_de_gia: {{CHO_DE_GIA}}
@@ -43,12 +47,22 @@
   ↳ Khách đọc xong thì làm gì: "nhắn Zalo", "gọi hotline trên Page", "đặt trên web"… (chỉ ghi cách, không ghi số).
 - kenh_dang: {{KENH_DANG}}
   ↳ Kênh đang đăng, ngăn bằng ` · `: Facebook Page · TikTok · Zalo OA · Instagram · YouTube…
+- loi_tu_choi_hay_gap: chưa có
+  ↳ Ba câu khách hay nói khi chưa mua ("để em hỏi chồng", "bên kia rẻ hơn"…) và tiệm trả lời thế nào, mỗi câu một cặp `khách: … → tiệm: …`, ngăn bằng ` · `. Bài viết dựa vào đây để trả lời trước nỗi lo của khách. Chưa có thì để `chưa có`. (ý lấy từ ai-business-skills, MIT — xem NGUON-BEN-THU-BA.md)
+- gia_gach: không
+  ↳ Bạn có từng bán thật ở giá cao hơn rồi mới giảm không? `không` ⇒ máy chặn chữ "giá gốc", "giá gạch" trong bài. Có thì ghi `có: <giá cũ> bán thật từ <ngày>`. (mục 6a `luat-noi-dung.md`)
 
 ## 4. Luật ngành
 - luat_quang_cao_rieng: {{LUAT_QUANG_CAO_RIENG}}
   ↳ Ngành bạn có luật quảng cáo riêng không? Ghi `không`, hoặc `có: <ngành> — <điều phải làm> (nguồn: <văn bản>, tra <ngày>)`. Y tế/nha khoa/thẩm mỹ, thuốc, thực phẩm bảo vệ sức khoẻ, mỹ phẩm, đồ uống có cồn, sữa cho trẻ nhỏ, tài chính/ngân hàng/bảo hiểm, giáo dục, bất động sản ⇒ gần như chắc chắn **có** — đọc `phong/noi-dung-social/luat-noi-dung.md` mục 6 trước khi điền.
 - chu_cam_nganh: {{CHU_CAM_NGANH}}
   ↳ Chữ ngành bạn KHÔNG được dùng theo luật quảng cáo ngành (máy chặn), ngăn bằng ` · ` — lấy ở cột "chữ cấm" của bảng `luat-noi-dung.md` mục 6. Ngành không có luật riêng ⇒ `không`.
+- cau_bat_buoc: {{CAU_BAT_BUOC}}
+  ↳ Câu luật ngành bắt mọi quảng cáo PHẢI CÓ (vd câu khuyến cáo của thực phẩm bảo vệ sức khoẻ), chép nguyên văn từ dòng `cau_bat_buoc` của tệp `phong/noi-dung-social/nganh/<mã>.md`, nhiều câu ngăn bằng ` · `. Ngành không có ⇒ `không`. Điền xong chạy bước đồng bộ máy chấm: `py -B phong/noi-dung-social/cong-cu/dong_bo_nganh.py <mã> --ghi` — máy điền hai ô dưới và ghi lại đã đổi gì vào `DONG-BO-MAY-CHAM.md`.
+- khuyen_cao: không
+  ↳ MÁY ĐIỀN (bước đồng bộ ở trên) — đừng sửa tay. Chữ của KHỐI KHUYẾN CÁO: mỗi bài cần câu luật thì dán nguyên dòng `> **Khuyến cáo:** <ô này>` (bài mạng xã hội) hoặc `<p class="khuyen-cao"><strong>Khuyến cáo:</strong> <ô này></p>` (trang web). Câu luật đứng trong khối thì chữ cấm ngành trong câu (vd "chữa bệnh") không bị chặn oan; viết chữ đó ở chỗ khác trong bài ⇒ máy chặn. In sẵn dòng: `py -B phong/noi-dung-social/cong-cu/soi_khuyen_cao.py --dong`.
+- khuyen_cao_khi: không
+  ↳ MÁY ĐIỀN — bài nào phải mang khối: `mọi bài`, hoặc danh sách chữ (bài có một chữ đó mới phải mang). `không` = ngành không có câu bắt buộc.
 
 ## 5. Bằng chứng thật
 - da_co_khach_tra_tien: {{DA_CO_KHACH_TRA_TIEN}}
@@ -64,6 +78,10 @@
 ## 7.1 Riêng phòng `noi-dung-social`
 - nhip_dang: {{NHIP_DANG}}
   ↳ Mấy bài một tuần bạn theo kịp lâu dài. Ít mà đều hơn nhiều mà đứt.
+- mua_vu: chưa có
+  ↳ Hàng theo mùa và tháng có hàng, ngăn ` · ` (vd `chôm chôm tháng 5–8 · vải tháng 5–6`), hoặc `chưa có`. Lịch đăng chỉ chào bán hàng theo mùa trong các tháng ghi ở đây; `chưa có` thì lịch phải ghi rõ bài đó cần chủ xem mùa.
+- nhan_ai: Ảnh minh hoạ tạo bằng AI
+  ↳ Câu nhãn ghi vào bài khi bài dùng ảnh/video do AI tạo (Luật Trí tuệ nhân tạo 134/2025, Điều 11). Đổi chữ được, nhưng phải rõ là do AI tạo.
 
 ## 7.2 Riêng phòng `web` (Bản Trọn bộ — Bản Miễn phí không có phòng này, để nguyên)
 - vai_web: tự làm

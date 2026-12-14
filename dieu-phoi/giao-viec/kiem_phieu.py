@@ -86,8 +86,31 @@ import re
 import shlex
 import subprocess
 import sys
+import unicodedata
 
 LOI_KHAI = re.compile(r"(?i)^(BAO-CAO|TIEN-DO|NOP-BAI)")
+# (vòng 7, Duet A X8) Trong `giao-viec/<MÃ>/ra/` chỉ tên TRẦN là lời khai — `bao-cao-doanh-thu.md` chủ đặt là bài thật.
+# Cùng luật với .claude/hooks/chan_loi_khai.py (TRONG_RA, TEN_TRAN).
+_TRONG_RA = re.compile(r"(?i)(?:^|/)giao-viec/[^/]+/ra/")
+_TEN_TRAN = re.compile(r"(?i)^(?:bao[-_ ]?cao|tien[-_ ]?do|nop[-_ ]?bai)(?:\.[a-z0-9]+)?$")
+
+
+def _khong_dau(s):
+    s = unicodedata.normalize("NFD", s or "").replace("đ", "d").replace("Đ", "D")
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+def la_loi_khai_tep(p):
+    """Tệp p (đường dẫn) là lời khai của thợ? Xét cả tên nguyên văn lẫn realpath (liên kết mềm)."""
+    for x in {p, os.path.realpath(p)}:
+        x = _khong_dau(x).replace(os.sep, "/").replace("\\", "/")
+        ten = x.rsplit("/", 1)[-1]
+        if not LOI_KHAI.match(ten):
+            continue
+        if _TRONG_RA.search(x) and ".." not in x.split("/") and not _TEN_TRAN.match(ten):
+            continue
+        return True
+    return False
 RE_DONG = re.compile(r"^\s*[-*]\s*([a-z_]+)\s*:\s*(.+?)\s*$")
 RE_NGUON = re.compile(r"\s+@nguon:\s*(.*)$")
 RE_PHONG = re.compile(r"(?im)(?:^|·)\s*[-*]?\s*\**Phòng\**\s*:\s*\**`?([a-z0-9][a-z0-9-]*)`?")
@@ -377,7 +400,7 @@ def mo_mau(mau, dau_ra):
     mau = bo_ra(mau.strip().strip("`").replace(chr(92), "/"), dau_ra)
     ra = []
     for p in sorted(_glob.glob(os.path.join(dau_ra, mau), recursive=True)):
-        if os.path.isfile(p) and not LOI_KHAI.match(os.path.basename(p)):
+        if os.path.isfile(p) and not la_loi_khai_tep(os.path.abspath(p)):
             ra.append(os.path.relpath(p, dau_ra).replace(os.sep, "/"))
     return ra
 
@@ -401,13 +424,267 @@ def doi_py(lenh):
     return exe + lenh[m.end():]
 
 
+# Chuẩn hoá chữ trước khi so chuỗi (vòng 5, DA-CHOT mục 25 — sửa chung, không luật ngành):
+# NFC (chữ gõ kiểu tổ hợp/Mac) · dấu cách không ngắt và dấu cách hẹp → dấu cách · bỏ ký tự vô hình · gộp mọi khoảng
+# trắng kể cả xuống dòng thành một dấu cách. Bài chép từ Messenger/Word nhìn y hệt mà trước đây lọt khong_co_chu.
+KHOANG_LA = {ord(x): " " for x in "\u00a0\u2007\u202f\u2002\u2003\u2009\u200a\u3000"}
+KHOANG_LA.update({ord(x): None for x in "\u200b\u200c\u200d\u2060\ufeff\u00ad"})
+
+
+def chuan_chu(s):
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s or "").translate(KHOANG_LA)).lower()
+
+
+# ── Bản SO CHỮ CẤM (vòng 5 kênh 1, DA-CHOT mục 25 — lỗi chung, KHÔNG luật ngành) ─────────────────────────────────
+# Một chỗ dùng chung cho kiem_phieu (khong_co_chu), soi_bai_fb, soi_khuyen_cao. Chỉ dùng để SO; không sửa tệp nào.
+# Phá thử Duet A vòng 5 (8-pha-thu-vong-4.md) cho thấy bài nhìn y hệt mà lọt: chữ "font đẹp" 𝐠𝐢𝐚̉𝐦 (NFKC), chữ Kirin
+# trông như Latin, in đậm cắt giữa cụm **giảm** cân, gạch dưới giảm_cân, emoji chen giữa, hashtag viết liền
+# #giảmcân, dấu đặt kiểu cũ/mới (hoá/hóa, uỷ/ủy). Không cái nào cần biết ngành ⇒ sửa chung ở đây.
+# Chữ Kirin/Hy Lạp trông y hệt Latin (bảng tay, chỉ những chữ dễ nhầm). Chỉ đổi khi SO; chữ gốc giữ nguyên.
+DONG_DANG = str.maketrans({
+    "а": "a", "в": "b", "е": "e", "ё": "e", "к": "k", "м": "m", "н": "h", "о": "o", "р": "p", "с": "c", "т": "t",
+    "у": "y", "х": "x", "і": "i", "ї": "i", "ј": "j", "ѕ": "s", "һ": "h", "ԁ": "d", "ԛ": "q", "ԝ": "w", "ɡ": "g",
+    "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P", "С": "C", "Т": "T", "У": "Y",
+    "Х": "X", "І": "I", "Ј": "J", "Ѕ": "S",
+    "α": "a", "ε": "e", "ι": "i", "κ": "k", "ν": "v", "ο": "o", "ρ": "p", "τ": "t", "υ": "u", "χ": "x", "γ": "y",
+    "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I", "Κ": "K", "Μ": "M", "Ν": "N", "Ο": "O", "Ρ": "P",
+    "Τ": "T", "Υ": "Y", "Χ": "X",
+})
+VO_HINH = {ord(x): None for x in "\u200b\u200c\u200d\u2060\ufeff\u00ad\ufe0e\ufe0f\u180e\u034f"}
+# Dấu thanh đặt kiểu cũ (hoá, thuỷ) hay kiểu mới (hóa, thủy): đưa về MỘT kiểu (dấu trên nguyên âm sau) trước khi so.
+_DAU = "\u0300\u0301\u0303\u0309\u0323"
+RE_DAU_KIEU = re.compile(r"(o)([" + _DAU + r"])([ae])(?![" + _DAU + r"])|(u)([" + _DAU + r"])(y)(?![" + _DAU + r"])")
+RE_GIUA_CHU = re.compile(r"(?<=[^\W\d_])[._\-/·•|+](?=[^\W\d_])")
+RE_HASHTAG = re.compile(r"#([^\s#]+)")
+
+
+def _dau_mot_kieu(s):
+    # NFD để tách dấu thanh; chỉ ba vần hay gõ hai kiểu: oa, oe, uy — 'o'+dấu+'a' ⇒ 'oa'+dấu (hòa→hoà, tòan→toàn),
+    # 'u'+dấu+'y' ⇒ 'uy'+dấu (thủy→thuỷ, qúy→quý). Vần khác (của, mùa, được) không đụng.
+    d = unicodedata.normalize("NFD", s)
+    d = RE_DAU_KIEU.sub(lambda m: (m.group(1) + m.group(3) + m.group(2)) if m.group(1)
+                        else (m.group(4) + m.group(6) + m.group(5)), d)
+    return unicodedata.normalize("NFC", d)
+
+
+def ban_so(s, giu_md=False):
+    """Chữ -> bản để SO chữ cấm: NFKC (chữ font đẹp, toàn khổ) · chữ đồng dạng Kirin/Hy Lạp · bỏ ký tự vô hình ·
+    chữ thường · dấu thanh một kiểu · bỏ in đậm/nghiêng Markdown (* ~ `) · _ - / . giữa hai chữ cái thành dấu cách ·
+    bỏ emoji/ký hiệu (Unicode loại S, trừ tiền tệ và toán) · gộp mọi khoảng trắng.
+    giu_md=True: giữ * ~ ` _ (dùng khi chính chữ cấm có các ký tự đó, vd '5*')."""
+    s = unicodedata.normalize("NFKC", s or "").translate(DONG_DANG)
+    s = unicodedata.normalize("NFC", s).translate(KHOANG_LA).translate(VO_HINH).lower()
+    s = _dau_mot_kieu(s)
+    if not giu_md:
+        s = re.sub(r"[*~`]+", "", s).replace("_", " ")
+        s = RE_GIUA_CHU.sub(" ", s)
+    s = "".join(" " if unicodedata.category(c) in ("So", "Sk", "Cs", "Co") and c not in "`" else c for c in s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def ban_so_cap(van):
+    """Bản so của một bài, tính một lần: (bỏ Markdown, giữ Markdown). Đưa vào co_chu_cam(…, da_so=True)."""
+    return ban_so(van), ban_so(van, giu_md=True)
+
+
+def co_chu_cam(van, chu, da_so=False):
+    """Bài có chữ cấm không (so trên ban_so). Thêm: chữ ≥ 2 tiếng viết liền trong hashtag (#giảmcân).
+    da_so=True: `van` là ban_so_cap(bài) (gọi nhiều lần trên một bài cho nhanh)."""
+    v_bo, v_giu = van if da_so else ban_so_cap(van)
+    md = bool(re.search(r"[*~`_]", chu or ""))
+    v, c = (v_giu, ban_so(chu, giu_md=True)) if md else (v_bo, ban_so(chu))
+    if not c:
+        return False
+    if c[-1:].isdigit():
+        # vòng 7: cụm cấm tận cùng bằng chữ số ("là số 1", "top 1") không khớp khi số còn kéo dài ("là số 12", "top 10").
+        # Đầu cụm là số ("1tr") thì giữ so chuỗi con: "11tr" vẫn phải khớp "1tr".
+        if re.search(re.escape(c) + r"(?![\d.,]\d)(?!\d)", v):
+            return True
+    elif c in v:
+        return True
+    if " " in c:
+        lien = c.replace(" ", "")
+        return any(lien in h for h in RE_HASHTAG.findall(v))
+    return False
+
+
+# ── CÂU PHỦ ĐỊNH / CÂU TỪ CHỐI / CÂU KHUYÊN HỎI BÁC SĨ (vòng 6 kênh 1 — lỗi lặp #9, #5, #10 của 18 ngành) ─────────
+# Lỗi CHUNG, không luật ngành (DA-CHOT 24–25): máy so chuỗi con nên câu thật thà "không bán bình sữa", "không phải cổ vật",
+# "ai đang bị tiểu đường thì hỏi bác sĩ", chuyện nghề "khách xin độ pô, tiệm từ chối" bị chặn như câu quảng cáo; ô
+# khong_lam chứa chữ cấm ngành thì web bị đòi viết nguyên văn (--co) mà lại cấm (--cam) ⇒ kẹt.
+# Cách sửa: chữ cấm nằm trong một trong ba khung sau ⇒ KHÔNG chặn, mà đưa NGƯỜI DUYỆT đọc (CẦN MẮT / [XEM]):
+#   1. phủ định + động từ từ chối:  không/chưa/chẳng/chả/ko/đừng (+ hề) + bán/nhận/làm/kèm/phải/giúp/cam kết… (+ ≤ 4 chữ)
+#      + chữ cấm, trong CÙNG một vế câu (dấu . ! ? ; : , xuống dòng, "nhưng/mà/chỉ/thì/nên/vì/để/còn" là hết vế);
+#      liệt kê "A và B" / "A hoặc B" sau động từ vẫn còn phủ định (mỗi mục ≤ 4 chữ).
+#      "không" + chữ cấm trần (không độc hại, không đau, không chì) là KHẲNG ĐỊNH ⇒ vẫn chặn — trừ khi chính chủ đã ghi
+#      "không <chữ đó>" trong ô khong_lam của hồ sơ (vd spa: "không căng chỉ"; sửa xe: "không độ pô").
+#      Chữ cấm tự bắt đầu bằng chữ phủ định ("không cần cccd", "không độc hại") ⇒ luôn chặn.
+#   2. cảnh giác: tránh / phân biệt / nhận biết / cảnh giác (với) + ≤ 6 chữ + chữ cấm, cùng vế.
+#   3. chuyển sang chuyên môn / từ chối: trong câu có mở đầu điều kiện (nếu/ai/người/khi/muốn/đang/lỡ/trường hợp) TRƯỚC chữ
+#      cấm và lời khuyên "hỏi (ý kiến) bác sĩ/dược sĩ", "tới/đến/gặp bác sĩ|phòng khám|bệnh viện|cơ sở y tế" SAU nó
+#      (≤ 14 chữ, không có không/khỏi/chẳng/chưa cần ngay trước lời khuyên); hoặc câu đó / câu ngay sau có "từ chối",
+#      "trái phép", "trái luật", "vi phạm" (chuyện nghề: khách xin làm việc cấm, tiệm từ chối).
+# Hashtag viết liền, chữ bị xuống dòng giữa cụm, chữ cấm không thuộc ba khung ⇒ chặn như cũ. Ba khung chỉ hạ TRƯỢT xuống
+# CẦN MẮT: người duyệt vẫn đọc câu đó (bài thật thà qua máy, kẻ lách bằng câu phủ định vẫn gặp mắt người).
+PHU_DINH = {"không", "chưa", "chẳng", "chả", "ko", "đừng", "chớ"}
+CANH_GIAC = {"tránh", "phân biệt", "nhận biết", "cảnh giác"}
+DONG_TU_CHOI = {
+    "bán", "nhận", "làm", "kèm", "phải", "giúp", "hứa", "tiêm", "nhập", "gửi", "giao", "gọi", "ghi", "đăng", "nói", "tặng",
+    "dùng", "được", "mở", "đổi", "có chứng nhận", "có giấy", "cam kết", "quảng cáo", "tư vấn", "cung cấp", "phục vụ",
+    "tổ chức", "sử dụng", "hỗ trợ", "kinh doanh", "bày bán", "nhận làm", "xếp hạng", "chứng nhận", "khẳng định",
+    "dám nói", "dám nhận", "là",
+}
+TU_DEM = {"là", "hàng", "bản", "đồ", "loại", "sản", "phẩm", "dịch", "vụ", "món", "các", "những", "cái", "chiếc", "gói",
+          "kiểu", "thêm", "cả", "nào", "chuẩn", "việc", "theo", "về", "khách", "cho", "ai", "gì", "xếp", "hạng", "chứng",
+          "nhận", "giấy", "hề", "ra", "đơn", "lô", "sẵn", "trực", "tiếp", "online", "tại", "tiệm", "shop", "quán", "mình"}
+NOI_LIET_KE = {"và", "hoặc", "hay", "với", "cùng"}
+HET_VE = {"nhưng", "mà", "chỉ", "thì", "nên", "vì", "để", "còn", "song", "tuy", "rồi", "lại", "vẫn"}
+MO_DIEU_KIEN = ("nếu", "ai", "người", "khi", "muốn", "đang", "lỡ", "trường hợp", "những ai", "bạn nào", "bé nào", "ai đang")
+RE_CHUYEN_MON = re.compile(r"(?:(?:hỏi|xin)(?: ý kiến)?(?: của)? (?:bác sĩ|dược sĩ|thầy thuốc|chuyên gia y tế)"
+                           r"|(?:tới|đến|gặp|khám ở|khám tại|đưa [^.!?;]{0,20}(?:tới|đến)) (?:bác sĩ|phòng khám|bệnh viện|"
+                           r"cơ sở y tế|trạm y tế|thú y))")
+RE_KHONG_CAN = re.compile(r"(?:không|khỏi|chẳng|chả|chưa|ko)(?: cần| phải)?(?: đi)? ?$")
+RE_TU_CHOI_CAU = re.compile(r"từ chối|trái phép|trái luật|vi phạm|không được phép")
+RE_TU = re.compile(r"[^\W_]+|[.,;:!?…\n]")
+RE_CAU = re.compile(r"[.!?;\n]")
+
+
+def _ban_so_dong(s):
+    """ban_so từng dòng, giữ xuống dòng (ranh giới vế câu)."""
+    return "\n".join(ban_so(x) for x in (s or "").splitlines())
+
+
+def _bat_dau(tu, tap):
+    """tu (list chữ) bắt đầu bằng một mục của tap (mục 1–3 chữ) -> số chữ khớp, 0 nếu không."""
+    for n in (3, 2, 1):
+        if len(tu) >= n and " ".join(tu[:n]) in tap:
+            return n
+    return 0
+
+
+def _ve_truoc(truoc):
+    """Chữ của vế câu ngay trước chỗ khớp (cắt ở dấu câu và chữ hết vế)."""
+    tu = RE_TU.findall(truoc)
+    ra = []
+    for t in reversed(tu):
+        if t in ".,;:!?…\n" or t in HET_VE:
+            break
+        ra.append(t)
+    return list(reversed(ra))
+
+
+def _mien_phu_dinh(ve, c_tu, khong_lam_so):
+    """Khung 1 + 2. ve = chữ của vế trước chỗ khớp; c_tu = chữ của chữ cấm."""
+    vt = None
+    for i in range(len(ve) - 1, -1, -1):
+        if ve[i] in PHU_DINH or ve[i] in CANH_GIAC or " ".join(ve[i:i + 2]) in CANH_GIAC:
+            vt = i
+            break
+    if vt is None:
+        return False
+    canh = ve[vt] not in PHU_DINH
+    giua = ve[vt + (2 if " ".join(ve[vt:vt + 2]) in CANH_GIAC else 1):]
+    if canh:
+        return len(giua) <= 6
+    if giua[:1] == ["hề"]:
+        giua = giua[1:]
+    if len(giua) > 9:
+        return False
+    if not giua:
+        if _bat_dau(c_tu, DONG_TU_CHOI):
+            return True
+        # "không căng chỉ" — khẳng định hay từ chối? chỉ chủ biết: chủ ghi "không <chữ>" trong ô khong_lam ⇒ từ chối
+        return any(re.search(r"(?:^|\s)(?:không|chưa|chẳng|ko) (?:\S+ ){0,2}" + re.escape(" ".join(c_tu)), k) for k in khong_lam_so)
+    n = _bat_dau(giua, DONG_TU_CHOI)
+    if not n:
+        return False
+    muc = [[]]
+    for t in giua[n:]:
+        if t in NOI_LIET_KE:
+            muc.append([])
+        else:
+            muc[-1].append(t)
+    if len(muc[0]) > 4 or any(len(m) > 4 or _bat_dau(m, DONG_TU_CHOI - {"là"}) for m in muc[1:]):
+        return False
+    return True
+
+
+def _mien_chuyen_mon(cau_truoc, cau_sau, cau_ke):
+    """Khung 3: câu khuyên hỏi bác sĩ / câu từ chối (chuyện nghề)."""
+    if RE_TU_CHOI_CAU.search(cau_truoc + " " + cau_sau) or RE_TU_CHOI_CAU.search(cau_ke):
+        return True
+    tu_truoc = " " + " ".join(RE_TU.findall(cau_truoc)) + " "
+    if not any((" " + m + " ") in tu_truoc for m in MO_DIEU_KIEN):
+        return False
+    sau = " ".join(t for t in RE_TU.findall(cau_sau) if t not in ".,;:!?…")
+    m = RE_CHUYEN_MON.search(sau)
+    if not m or len(sau[:m.start()].split()) > 14:
+        return False
+    return not RE_KHONG_CAN.search(sau[:m.start()].rstrip())
+
+
+def phan_loai_chu_cam(van, chu, khong_lam=()):
+    """-> None (không có) · 'cam' (chặn) · 'xem' (mọi chỗ khớp nằm trong câu phủ định/từ chối/khuyên hỏi bác sĩ ⇒ người duyệt
+    đọc, máy không chặn). Chỗ khớp đi qua co_chu_cam (bản so chung) trước; khong_lam = các mục ô khong_lam của hồ sơ."""
+    if not co_chu_cam(van, chu):
+        return None
+    c = ban_so(chu)
+    if not c or re.search(r"[*~`_]", chu or ""):
+        return "cam"
+    c_tu = RE_TU.findall(c)
+    if not c_tu or c_tu[0] in PHU_DINH:
+        return "cam"
+    phang = ban_so(van)
+    dong = _ban_so_dong(van)
+    # chữ cấm chỉ khớp ở bản gộp dòng (bị xuống dòng giữa cụm) hoặc trong hashtag viết liền ⇒ chặn
+    if phang.count(c) != dong.count(c) or (" " in c and any(c.replace(" ", "") in h for h in RE_HASHTAG.findall(phang))):
+        return "cam"
+    kl = [ban_so(x) for x in khong_lam]
+    mau = re.compile(r"(?<![^\W_])" + re.escape(c) + r"(?![^\W_])")
+    vi_tri = [m.start() for m in mau.finditer(dong)]
+    if len(vi_tri) != dong.count(c):   # khớp giữa chữ (vd 'trị bệnh' trong 'điều trị bệnh'): chuỗi con ⇒ xét như chỗ khớp thường
+        vi_tri = [m.start() for m in re.finditer(re.escape(c), dong)]
+    for v in vi_tri:
+        truoc, sau = dong[:v], dong[v + len(c):]
+        dau = max(truoc.rfind(x) for x in ".!?;\n")
+        cau_truoc = truoc[dau + 1:]
+        m = RE_CAU.search(sau)
+        cau_sau = sau[:m.start()] if m else sau
+        ke = sau[m.end():] if m else ""
+        m2 = RE_CAU.search(ke)
+        cau_ke = ke[:m2.start()] if m2 else ke
+        if _mien_phu_dinh(_ve_truoc(truoc), c_tu, kl) or _mien_chuyen_mon(cau_truoc, cau_sau, cau_ke):
+            continue
+        return "cam"
+    return "xem"
+
+
+RE_THE_KHOI = re.compile(r"(?is)<\s*(?:br|/p|/li|/h[1-6]|/div|/td|/th|/tr|/section|/article|/header|/footer|/blockquote|/dd|/dt|/figcaption|/button|/a|/option)\b[^>]*>")
+
+
+def chu_html(s):
+    """HTML -> chữ người đọc thấy, giữ ranh giới khối (thẻ khối, <br> ⇒ xuống dòng; thẻ khác ⇒ dấu cách; bỏ script/style)."""
+    import html as _h
+    s = re.sub(r"(?is)<(script|style|template|noscript)\b.*?</\1\s*>", " ", s or "")
+    s = re.sub(r"(?s)<!--.*?-->", " ", s)
+    s = RE_THE_KHOI.sub("\n", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return _h.unescape(s)
+
+
+def khong_lam_ho_so(o):
+    """Ô khong_lam của hồ sơ (dict) -> list mục (rỗng nếu không có)."""
+    return ds_o((o or {}).get("khong_lam"))
+
+
 def kiem_mot(loai, gia_tri, dau_ra, goc, moc_phieu):
     """-> (kết quả 'ĐẠT'|'TRƯỢT'|'CẦN MẮT'|'HỎNG', bằng chứng)"""
     def duong(t):
         t = bo_ra(t.strip().strip("`").replace("\\", "/"), dau_ra)
-        if LOI_KHAI.match(os.path.basename(t)):
+        p = os.path.normpath(os.path.abspath(os.path.join(dau_ra, t)))
+        if la_loi_khai_tep(p):
             return None
-        return os.path.normpath(os.path.join(dau_ra, t))
+        return p
 
     if loai == "mat":
         return "CẦN MẮT", gia_tri
@@ -463,9 +740,18 @@ def kiem_mot(loai, gia_tri, dau_ra, goc, moc_phieu):
         ok = {"=": k == n, ">=": k >= n, "<=": k <= n}[phep]
         return ("ĐẠT" if ok else "TRƯỢT"), f"{rel}: {k} chữ (cần {phep} {n})"
     if loai in ("co_chu", "khong_co_chu"):
-        thay = chuoi.lower() in van.lower()
-        ok = thay if loai == "co_chu" else not thay
-        return ("ĐẠT" if ok else "TRƯỢT"), f"{rel}: {'có' if thay else 'không có'} chuỗi '{chuoi}'"
+        # co_chu: so trên bản chuẩn (NFKC, bỏ in đậm…) · khong_co_chu: thêm hashtag viết liền (vòng 5 kênh 1)
+        if loai == "co_chu":
+            thay = ban_so(chuoi) in ban_so(van)
+            return ("ĐẠT" if thay else "TRƯỢT"), f"{rel}: {'có' if thay else 'không có'} chuỗi '{chuoi}'"
+        # vòng 6 kênh 1: chữ cấm chỉ nằm trong câu phủ định / từ chối / khuyên hỏi bác sĩ ⇒ CẦN MẮT (người duyệt đọc), không TRƯỢT
+        kl = khong_lam_ho_so(doc_ho_so(os.path.join(goc, HO_SO))) if os.path.isfile(os.path.join(goc, HO_SO)) else []
+        van_doc = chu_html(van) if p.lower().endswith((".html", ".htm")) else van
+        lop = phan_loai_chu_cam(van_doc, chuoi, kl) or (phan_loai_chu_cam(van, chuoi, kl) if van_doc != van else None)
+        if lop == "xem":
+            return "CẦN MẮT", (f"{rel}: có '{chuoi}' nhưng chỉ trong câu phủ định / từ chối / khuyên hỏi bác sĩ — người duyệt đọc "
+                               "lại câu đó (máy không chặn câu thật thà, cũng không tự tha câu lách)")
+        return ("TRƯỢT" if lop else "ĐẠT"), f"{rel}: {'có' if lop else 'không có'} chuỗi '{chuoi}'"
     if loai == "khong_co_khuon":
         sot = sorted({"{{%s}}" % t for t in RE_KHUON.findall(van) if t not in KHUON_CHO_PHEP})
         return (("TRƯỢT", f"{rel}: còn chữ khuôn chưa điền {' '.join(sot)}") if sot

@@ -27,6 +27,7 @@ Người dùng là nhân viên văn phòng Việt Nam, thường dùng Claude g�
 | Email, công văn, biên bản họp | `viec-b-van-ban.md` + `mau-van-ban.md` |
 | Tóm tắt tài liệu / PDF dài | `viec-c-tom-tat.md` |
 | Làm slide | `viec-d-slide.md` |
+| Lãi từng đơn bán trên sàn (Shopee, TikTok Shop…), ROAS hoà vốn | `viec-f-lai-tung-don.md` + `cong-thuc.md` |
 | Lấy FORM từ file Excel | `rut-form.md` (máy `rut_form.ps1`) |
 
 ## Luật 3 — Tiết kiệm lượt chat

@@ -9,6 +9,7 @@ Chạy:  py -B tao_vi_du.py [--ra <thư mục xlsx>]
        .xlsx ghi ra <khung>/_tam/van-phong-vi-du/ (mặc định — file nhị phân không để trong khung: máy kiem_sach không đọc được);
        .csv + dap-an.json ghi cạnh script.
 Sinh:  cong-no-gia.xlsx · xuat-phan-mem-ke-toan.xlsx · form-bao-cao-tuan.xlsx · ban-hang-thang-10.csv · ban-hang-thang-11.csv
+       · don-san.csv (việc f, vòng 2)
        dap-an.json (đáp án tính bằng Python, để máy so với kết quả công thức Excel)
 Bẫy cố ý (văn phòng VN hay gặp): ngày lưu dạng chữ dd/mm/yyyy · số dạng chữ "1.000.000" · khoảng trắng thừa ·
 dòng cộng chen giữa bảng · tiêu đề 2 tầng + ô gộp · tên có dấu dựng sẵn (NFC) lẫn tổ hợp (NFD) · CSV UTF-8 không BOM ·
@@ -222,6 +223,48 @@ def tao_csv():
     return tong
 
 
+# ---------- 5. Đơn sàn TMĐT (việc f — lãi từng đơn) — vòng 2, Việc 3 ----------
+# Ý lấy từ minhnv0807/ai-business-skills (MIT, Copyright (c) 2025 Over Powers Agency), skill `76-van-hanh-san-tmdt` bước 1:
+# lãi từng đơn = doanh thu − giá vốn − từng khoản phí sàn (mỗi phí một cột có tên, KHÔNG gõ cứng %) − ship shop chịu
+# − voucher shop − quảng cáo; ROAS hoà vốn = 1 ÷ biên lãi trước quảng cáo. Viết lại cho MNMD; ghi công NGUON-BEN-THU-BA.md.
+# Tỷ lệ phí dưới đây là GIẢ ĐỊNH để dựng bài tập — không phải biểu phí thật của sàn nào.
+# Bẫy: giá bán dạng chữ "189.000" · trạng thái có khoảng trắng thừa · đơn hoàn (shop vẫn mất ship + quảng cáo) · đơn lỗ vì voucher.
+DON = [  # mã đơn, sàn, ngày, trạng thái, mặt hàng, SL, giá bán, giá vốn, phí sàn %, phí thanh toán %, ship shop chịu, voucher shop, QC phân bổ
+    ("D001", "Sàn A", "02/11/2026", "Đã giao", "Bình giữ nhiệt", 1, 189000, 95000, 6, 3, 0, 0, 15000),
+    ("D002", "Sàn A", "03/11/2026", "Đã giao", "Bình giữ nhiệt", 2, 189000, 95000, 6, 3, 0, 20000, 15000),
+    ("D003", "Sàn B", "04/11/2026", "Đã giao ", "Hộp cơm 3 ngăn", 1, 125000, 70000, 5, 2, 12000, 0, 18000),
+    ("D004", "Sàn B", "05/11/2026", "Hoàn", "Hộp cơm 3 ngăn", 1, 125000, 70000, 5, 2, 25000, 0, 18000),
+    ("D005", "Sàn A", "07/11/2026", "Đã giao", "Túi giữ nhiệt", 1, 79000, 52000, 6, 3, 0, 15000, 12000),
+    ("D006", "Sàn B", "09/11/2026", "Đã giao", "Bình giữ nhiệt", 1, 199000, 95000, 5, 2, 0, 0, 10000),
+]
+SO_CHU_DON = {"D002", "D006"}   # giá bán lưu dạng chữ có dấu chấm
+
+
+def tao_don_san():
+    p = os.path.join(D, "don-san.csv")
+    with open(p, "w", encoding="utf-8", newline="") as f:  # cùng kiểu CSV xuất từ trang người bán: UTF-8 không BOM
+        w = csv.writer(f)
+        w.writerow(["Mã đơn", "Sàn", "Ngày", "Trạng thái", "Mặt hàng", "Số lượng", "Giá bán", "Giá vốn",
+                    "Phí sàn (%)", "Phí thanh toán (%)", "Ship shop chịu", "Voucher shop", "Quảng cáo phân bổ"])
+        for d in DON:
+            r = list(d)
+            if d[0] in SO_CHU_DON:
+                r[6] = so_cham(d[6])
+            w.writerow(r)
+    lai, tong_dt, tong_truoc_qc = {}, 0, 0
+    for ma, _, _, tt, _, sl, gia, von, ps, ptt, ship, vc, qc in DON:
+        hoan = tt.strip() == "Hoàn"
+        dt = 0 if hoan else sl * gia
+        truoc_qc = dt - (0 if hoan else sl * von) - dt * (ps + ptt) / 100 - ship - vc
+        lai[ma] = round(truoc_qc - qc)
+        tong_dt += dt
+        tong_truoc_qc += truoc_qc
+    return {"lai_tung_don": lai, "tong_lai": sum(lai.values()), "don_lo": sorted(k for k, v in lai.items() if v < 0),
+            "doanh_thu": tong_dt, "lai_truoc_quang_cao": round(tong_truoc_qc),
+            "roas_hoa_von": round(tong_dt / tong_truoc_qc, 2),
+            "ghi_chu": "tỷ lệ phí là GIẢ ĐỊNH của bài tập; đơn hoàn: doanh thu, giá vốn, phí sàn, voucher = 0, shop vẫn chịu ship + quảng cáo"}
+
+
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
@@ -233,6 +276,7 @@ if __name__ == "__main__":
     tao_form_tuan()
     da["doanh_thu_theo_nhom_2_thang"] = tao_csv()
     da["doanh_thu_tong_2_thang"] = sum(da["doanh_thu_theo_nhom_2_thang"].values())
+    da["don_san"] = tao_don_san()
     with open(os.path.join(D, "dap-an.json"), "w", encoding="utf-8") as f:
         json.dump(da, f, ensure_ascii=False, indent=2)
     print(json.dumps(da, ensure_ascii=False, indent=2))

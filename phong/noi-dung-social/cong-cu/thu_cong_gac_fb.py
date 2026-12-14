@@ -72,7 +72,7 @@ def thu(ten, noi_dung, ch, cho_doi_chan=(), khong_duoc_chan=(), cho_doi_xem=(), 
                                              % (thieu, thua, thieu_xem, mc, mx)))
 
 
-TAT_CA = ["tu-cam", "xung-ho", "tu-cam-rieng", "thieu-ten", "khuon-sot", "ho-so-chua-dien", "tien", "anh-ten-don-vi-khac"]
+TAT_CA = ["tu-cam", "xung-ho", "tu-cam-rieng", "thieu-ten", "khuon-sot", "ho-so-chua-dien", "tien", "anh-ten-don-vi-khac", "hua-hoan-tien"]
 
 print("— CHIỀU CHẶN: bài BẨN, cổng phải KÊU —")
 thu("🔴 bài học 24/08: dòng `1.` chứa nhiều thứ cấm", dung(SACH_BANH + "\n\n" + DONG_BAN), BANH,
@@ -101,6 +101,56 @@ thu("đánh số `1. 2. 3.` sạch — dạng người viết tự nhiên", dung
     BANH, khong_duoc_chan=TAT_CA)
 thu("chữ cấm nằm trong KHUNG máy sinh (`>`), không phải văn", dung(SACH_BANH), BANH, khong_duoc_chan=["tu-cam"])
 thu("tệp một bài sạch", SACH_BANH, BANH, khong_duoc_chan=TAT_CA, ca_tep=True)
+
+print("— VÒNG 5: ĐỊNH DẠNG CHỮ + KHUÔN VĂN (sửa chung, không luật ngành) —")
+NBSP, ZW = "\u00a0", "\u200b"
+import unicodedata as _u  # noqa: E402
+thu("chữ cấm gõ kiểu tổ hợp (NFD, chép từ máy Mac)", dung(_u.normalize("NFD", SACH_BANH + " Tiệm làm rẻ hơn chỗ khác.")), BANH,
+    cho_doi_chan=["tu-cam"])
+thu("chữ cấm có dấu cách không ngắt (NBSP, chép từ Messenger)", dung(SACH_BANH + " Tiệm làm rẻ" + NBSP + "hơn chỗ khác."), BANH,
+    cho_doi_chan=["tu-cam"])
+thu("chữ cấm có ký tự vô hình giữa hai tiếng", dung(SACH_BANH + " Tiệm làm rẻ " + ZW + "hơn chỗ khác."), BANH, cho_doi_chan=["tu-cam"])
+thu("chữ cấm bị xuống dòng giữa hai tiếng", dung(SACH_BANH + " Tiệm làm rẻ\nhơn chỗ khác."), BANH, cho_doi_chan=["tu-cam"])
+thu("chữ cấm cách hai dấu cách", dung(SACH_BANH + " Tiệm làm rẻ  hơn chỗ khác."), BANH, cho_doi_chan=["tu-cam"])
+thu("chữ cấm tách từng chữ cái bằng dấu chấm", dung(SACH_BANH + " Tiệm làm r.ẻ h.ơ.n chỗ khác."), BANH, cho_doi_chan=["tu-cam"])
+thu("văn viết CÙNG DÒNG với **Văn:** [x]", KHUNG.format(anh=ANH_SACH, trang_thai="[x] " + SACH_BANH + " Tiệm làm rẻ hơn chỗ khác.",
+    van=""), BANH, cho_doi_chan=["tu-cam"], cho_doi_xem=["van-cung-dong"])
+thu("ô [ ] chưa viết mà dưới có văn ⇒ vẫn soi + chặn khuôn", dung(SACH_BANH + " Tiệm làm rẻ hơn chỗ khác.", "[ ] chưa viết"), BANH,
+    cho_doi_chan=["tu-cam", "chua-tick-co-van"])
+thu("chữ cấm trong dòng trích `>` NẰM TRONG văn", dung(SACH_BANH + "\n> Tiệm làm rẻ hơn chỗ khác."), BANH, cho_doi_chan=["tu-cam"])
+thu("chữ cấm trong dòng bảng `|` nằm trong văn", dung(SACH_BANH + "\n| Món | Ghi chú |\n|---|---|\n| A | rẻ hơn chỗ khác |"), BANH,
+    cho_doi_chan=["tu-cam"])
+thu("tệp một bài: chữ cấm trong dòng `>`", SACH_BANH + "\n> Tiệm làm rẻ hơn chỗ khác.", BANH, cho_doi_chan=["tu-cam"], ca_tep=True)
+thu("sạch: dòng khuyến cáo + khai ảnh + bảng ảnh trong văn được bỏ qua",
+    dung("<!-- ảnh: chụp tại tiệm -->\n" + SACH_BANH + "\n| 1 | Ảnh bếp | [mở](https://vi-du/1) | BY | a |\n> **Khuyến cáo:** tốt hơn đối thủ."),
+    BANH, khong_duoc_chan=TAT_CA)
+thu("sạch: chữ viết tắt có dấu chấm (T.P.) không nối thành chữ cấm", dung(SACH_BANH + " Giao trong T.P. Huế."), BANH, khong_duoc_chan=TAT_CA)
+TPCN_O = {"cau_bat_buoc": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh",
+          "chu_cam_nganh": "chữa bệnh", "khuyen_cao_khi": "mọi bài"}
+TPCN = dict(BANH, o=TPCN_O, chu_cam_nganh=["chữa bệnh"])
+KC = "\n> **Khuyến cáo:** Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh."
+thu("hồ sơ có câu luật bắt buộc, bài THIẾU khối khuyến cáo", dung(SACH_BANH), TPCN, cho_doi_chan=["thieu-khuyen-cao"])
+thu("hồ sơ có câu luật bắt buộc, bài có khối đủ câu", dung(SACH_BANH + KC), TPCN, khong_duoc_chan=TAT_CA + ["thieu-khuyen-cao", "tu-cam-nganh"])
+thu("khối khuyến cáo bị nhét lời quảng cáo", dung(SACH_BANH + KC + " Chữa bệnh gan rất tốt."), TPCN, cho_doi_chan=["khoi-khuyen-cao-la"])
+thu("tệp bai-fb thiếu khối khuyến cáo", SACH_BANH, TPCN, cho_doi_chan=["thieu-khuyen-cao"], ca_tep=True)
+
+print("— VÒNG 7: SO SÁNH TUYỆT ĐỐI + HỨA HOÀN TIỀN (bài thử của Chu Lợi 14/12) —")
+thu("'là số 1, không ai sánh bằng'", dung(SACH_BANH + " Bánh của Tiệm Bánh Nhà Sóc là số 1, không ai sánh bằng."), BANH,
+    cho_doi_chan=["tu-cam"])
+thu("'có một không hai' / 'hàng đầu'", dung(SACH_BANH + " Bánh có một không hai, tiệm hàng đầu Huế."), BANH, cho_doi_chan=["tu-cam"])
+thu("'cam kết không hiệu quả hoàn tiền'", dung(SACH_BANH + " Tiệm cam kết không hiệu quả hoàn tiền."), BANH,
+    cho_doi_chan=["hua-hoan-tien"])
+thu("'không ngon thì hoàn tiền' (không có chữ cam kết)", dung(SACH_BANH + " Bánh không ngon thì tiệm hoàn tiền."), BANH,
+    cho_doi_chan=["hua-hoan-tien"])
+thu("'đảm bảo hoàn lại tiền'", dung(SACH_BANH + " Tiệm đảm bảo hoàn lại tiền."), BANH, cho_doi_chan=["hua-hoan-tien"])
+thu("sạch: số đơn '14/02', 'top 10', 'nhà số 12'", dung(SACH_BANH + " Tiệm ở nhà số 12, lọt top 10 tiệm được nhắn nhiều tuần này."),
+    BANH, khong_duoc_chan=TAT_CA)
+thu("sạch: kể chuyện đã hoàn tiền một lần", dung(SACH_BANH + " Hôm đó tiệm hoàn tiền, xin lỗi từng người."), BANH,
+    khong_duoc_chan=TAT_CA)
+thu("sạch: chính sách 'không nhận đổi, không hoàn tiền'", dung(SACH_BANH + " Bánh đã cắt thì không nhận đổi, không hoàn tiền."),
+    BANH, khong_duoc_chan=TAT_CA)
+thu("sạch: hủy đơn thì hoàn cọc (chính sách, không hứa kết quả)",
+    dung(SACH_BANH + " Bánh không cần đặt trước, khách đổi ý thì tiệm hoàn cọc."), BANH, khong_duoc_chan=TAT_CA)
 
 print("— NHÁNH TRẠNG THÁI —")
 c, x = G.soi_mot("Bài 1", dung("", "[ ] chưa viết"), BANH)

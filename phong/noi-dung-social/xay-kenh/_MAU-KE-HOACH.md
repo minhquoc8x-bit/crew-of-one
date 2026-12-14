@@ -16,7 +16,7 @@
 | H | Câu hỏi thật của khách: `xay-kenh\<tuần>\CAU-HOI-THAT.md` | `H: "có giao Thủ Đức không" 03/11` |
 ⛔ Không phải căn cứ: "theo kinh nghiệm", "xu hướng chung", số trên blog không nguồn, số của bài có chạy quảng cáo, kết luận từ dạng < 3 bài (ghi được, kèm "chưa đủ mẫu").
 
-## 1. Tuần trước dạy gì (chép từ SO-LIEU.md, có số)
+## 1. Tuần trước dạy gì (có `so-tuan.csv` ⇒ máy tóm bằng `tom_so_tuan.py --ghi-vao`; không có ⇒ chép từ SO-LIEU.md, có số)
 - Khách: <xem hồ sơ · theo dõi mới · hỏi giá/hỏi mua · nhấp link>
 - Giữ chân / lượt xem: <trung vị bài không quảng cáo> · tốt nhất / kém nhất + vì sao (giả thuyết hay đã đo)
 - Kế hoạch tuần trước: <x/y bài ĐẠT ngưỡng>

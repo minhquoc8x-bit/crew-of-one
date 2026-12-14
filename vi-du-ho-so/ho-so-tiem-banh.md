@@ -16,21 +16,28 @@
 - san_pham_dich_vu: bánh kem sinh nhật đặt trước · bánh bông lan trứng muối · bánh mì hoa cúc · bánh su kem
 - khach_hang: người đi làm đặt bánh sinh nhật cho con hoặc đồng nghiệp, sợ nhất là bánh tới trễ hoặc chữ trên bánh viết sai
 - khong_lam: không nhận bánh kem tạo hình nhân vật 3D · không giao xa hơn 5 km vì bánh kem chảy · không bán bánh để qua đêm
+- nhan_dien: màu #C8553D · chữ Be Vietnam Pro · logo chưa có
 
 ## 2. Giọng nói với khách
 - tu_xung: Tiệm
 - goi_khach: bạn
 - xung_ho_cam: chúng tôi · quý khách
-- chu_cam_rieng: giao trong 1 giờ · không chất bảo quản 100%
+- chu_cam_rieng: giao trong 1 giờ · không chất bảo quản 100% · trong 1h · trong 1 tiếng · không chất bảo quản
+- vi_du_giong: nên: "Bánh kem dâu hôm nay hết lúc 4 giờ chiều, mai tiệm nướng lại từ 6 giờ sáng." · nên: "Tiệm chụp mặt bánh gửi bạn duyệt rồi mới giao." · không nên: "Siêu phẩm bánh kem đỉnh cao không thể bỏ lỡ!" · không nên: "Mỗi chiếc bánh là cả một bầu trời yêu thương."
 
 ## 3. Bán
 - cho_de_gia: không đăng giá trên bài — giá đọc ở bảng giá trên Page, bài không ghi số tiền
 - kenh_chot_don: nhắn tin Page hoặc Zalo của tiệm, đặt trước ít nhất 1 ngày
 - kenh_dang: Facebook Page · Zalo OA
+- loi_tu_choi_hay_gap: khách: "Để mai mình đặt" → tiệm: bánh kem cần đặt trước ít nhất 1 ngày, đặt hôm nay là kịp mai · khách: "Bánh có ngọt quá không?" → tiệm: ít đường được, ghi chú khi đặt · khách: "Giao xa có bị chảy không?" → tiệm: chỉ giao bánh kem trong bán kính tiệm giao được, su kem chỉ bán tại tiệm
+- gia_gach: không
 
 ## 4. Luật ngành
 - luat_quang_cao_rieng: không — bánh tươi là thực phẩm thường, không phải thực phẩm bảo vệ sức khoẻ; chỉ không được gắn công dụng chữa bệnh hay "tốt cho người tiểu đường"
-- chu_cam_nganh: chữa bệnh · tiểu đường
+- chu_cam_nganh: chữa bệnh · tiểu đường · đái tháo đường · mỡ máu · huyết áp · đường huyết · chua benh · tieu duong · dai thao duong · mo mau · huyet ap · duong huyet
+- cau_bat_buoc: không
+- khuyen_cao: không
+- khuyen_cao_khi: không
 
 ## 5. Bằng chứng thật
 - da_co_khach_tra_tien: có
@@ -43,6 +50,7 @@
 
 ## 7.1 Riêng phòng `noi-dung-social`
 - nhip_dang: 3 bài một tuần
+- nhan_ai: Ảnh minh hoạ tạo bằng AI
 
 ## 7.2 Riêng phòng `web`
 - vai_web: tự làm

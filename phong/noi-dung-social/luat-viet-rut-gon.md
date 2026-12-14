@@ -1,5 +1,5 @@
 # LUẬT VIẾT — BẢN RÚT GỌN
-> Dùng khi KHÔNG có skill `viet-nhu-nguoi` (gói miễn phí). Có skill (`.claude/skills/viet-nhu-nguoi/SKILL.md`) thì đọc skill, bỏ qua tệp này.
+> Dùng khi KHÔNG có skill `viet-co-hon` (gói miễn phí). Có skill (`.claude/skills/viet-co-hon/SKILL.md`) thì đọc skill, bỏ qua tệp này.
 > Đi cùng: `luat-noi-dung.md` (luật nghề) + `HO-SO-DOANH-NGHIEP.md` (thông tin doanh nghiệp). Mọi ngành dùng chung.
 
 ## 1. Gốc của mọi bài

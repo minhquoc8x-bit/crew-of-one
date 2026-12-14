@@ -50,7 +50,9 @@ Tự tìm điểm mù của chính việc này (chỗ có thể sai mà máy ki�
 · mat: <thứ máy không chấm>      in "CẦN MẮT", Điều phối tự nhìn
 <tệp> được là mẫu (`*.md`, `**/*.md`) — mọi file khớp phải đạt. Phiếu ghi `· Phòng: <phòng>` ⇒ máy tự cộng `phong/<phòng>/KIEM-CHUNG.md`.
 🔴 Tên đầu ra = đúng mẫu ở dòng **`> Quy ước tên:`** đầu `phong/<phòng>/KIEM-CHUNG.md` (vd bài Facebook `bai-fb-1.md` khớp `bai-fb-*.md`, web `index.html` khớp `*.html`, kế hoạch SEO `ke-hoach-thang-12.md` khớp `ke-hoach*.md`) — ghi tên đó ở mục VIỆC và ở `co_file`. Không `co_file` nào khớp ⇒ `--truoc-giao` TRƯỢT; đầu ra không tệp nào khớp ⇒ máy nghiệm thu TRƯỢT dòng "quy ước tên". Việc thật sự ra loại tệp phòng chưa có quy ước ⇒ thêm dòng `- ngoai_quy_uoc: <lý do>` (máy in KHÔNG ÁP kèm lý do).
-⚠️ Đầu ra KHÔNG đặt tên bắt đầu bằng `BAO-CAO`, `TIEN-DO`, `NOP-BAI` — đó là lời khai, máy và nghiem-thu không đọc.
+⚠️ Đầu ra KHÔNG đặt tên trần `BAO-CAO.md`, `TIEN-DO.md`, `NOP-BAI.*` — đó là lời khai, máy và nghiem-thu không đọc. Tên mô tả việc chủ đặt như `bao-cao-doanh-thu.md` trong `ra/` là bài làm, máy chấm bình thường (vòng 7). Ngoài `ra/`, mọi tên bắt đầu bằng ba chữ đó vẫn là lời khai.
+🔴 Tên tệp đầu ra ⛔ bắt đầu bằng `bao-cao` / `tien-do` / `nop-bai` (có dấu hay không, hoa hay thường) — máy chấm và guardrail coi đó là lời khai của AI Agent chuyên môn, không bao giờ chấm được (máy in `HỎNG … là báo cáo tự khai`). Báo cáo doanh thu ⇒ `doanh-thu-<tháng>.md`.
+
 🔴 SÀN (máy chặn — thiếu nhóm nào là dòng "sàn" TRƯỢT, cả lúc --truoc-giao): ≥ một `co_file` · một điều kiện ĐẾM (`so_dong` / `so_chu` / `co_toi_thieu`) · một `moi_hon_phieu` · một điều kiện NỘI DUNG (`co_chu` / `khong_co_chu` / `lenh`). Điều kiện chung của phòng KHÔNG tính vào sàn. `mat:` không thay được dòng máy nào.
 ⚠️ Ghi xong phiếu ⇒ `py -B dieu-phoi/giao-viec/kiem_phieu.py <phiếu> --truoc-giao` phải mã 0 rồi mới giao. Đã giao thì ⛔ sửa phiếu (bài sẽ cũ hơn phiếu ⇒ moi_hon_phieu TRƯỢT); phiếu sai ⇒ sửa rồi giao lại thợ từ đầu. -->
 - co_file: <tệp>

@@ -22,7 +22,7 @@ Cài độc lập: người dùng không cần đụng phần Claude Code của 
 2.4 **Máy rút FORM cho người dùng = PowerShell có sẵn** (`rut_form.ps1`, đọc .xlsx bằng giải nén), chạy được cả kiểu dán vào cửa sổ khi máy khoá file .ps1; .xls đời cũ ⇒ Save As .xlsx trước. — Lý do: ExecutionPolicy chặn chạy FILE .ps1, không chặn lệnh gõ/dán tay.
 2.5 **WPS, Google Sheets**: chỉ dùng hàm có ở cả ba (bảng `cong-thuc.md`); Power Query/VBA không có ⇒ đưa cách tay. — Lý do: WPS và Google Sheets rất phổ biến ở VN.
 
-## 3. Năm việc
+## 3. Sáu việc
 | Việc | Tệp skill | Đầu ra cho người dùng |
 |---|---|---|
 | (e) báo cáo theo form công ty/form riêng — **ưu tiên số 1** | `viec-e-bao-cao-form.md` | file mẫu NHAP / BAO_CAO / KIEM_TRA / HUONG_DAN, dán số thật ở máy |
@@ -30,6 +30,7 @@ Cài độc lập: người dùng không cần đụng phần Claude Code của 
 | (b) email, công văn, biên bản họp | `viec-b-van-ban.md`, `mau-van-ban.md` | văn bản có ô `[...]` điền ở máy |
 | (c) tóm tắt tài liệu/PDF dài | `viec-c-tom-tat.md` | tóm tắt (tài liệu gửi được) hoặc khung tự điền |
 | (d) slide | `viec-d-slide.md` | dàn ý → .pptx/outline, số liệu điền ở máy |
+| (f) lãi từng đơn sàn TMĐT, ROAS hoà vốn (vòng 2 — ý từ ai-business-skills, MIT) | `viec-f-lai-tung-don.md`, `cong-thuc.md` | sheet THAM_SO (phí có tên + ngày kiểm) + sheet DON có công thức lãi từng đơn |
 3.1 **(b) công văn: hỏi "mẫu công ty hay mẫu chuẩn"**; mẫu chuẩn theo Nghị định 30/2020/NĐ-CP (còn hiệu lực theo vcci.com.vn, luatminhkhue.vn — kiểm 24/11/2026). — Lý do: doanh nghiệp tư không bắt buộc theo NĐ 30 nhưng hay theo; mẫu công ty thắng mẫu chuẩn.
 3.2 **Không bịa** người dự họp, con số, quyết định, hạn không có trong ghi chú người dùng ⇒ ghi `[cần chốt ...]`. — Lý do: văn bản hành chính ký ra là chịu trách nhiệm.
 

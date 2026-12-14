@@ -1,7 +1,7 @@
 # 🗂️ Phòng Văn phòng — phòng mẫu cho nhân viên văn phòng Việt Nam
 
 **Chạy trên Claude.ai bằng skill, không qua Claude Code** — dùng được với Claude gói miễn phí.
-Năm việc: (e) báo cáo theo form công ty/form riêng · (a) Excel gộp, làm sạch, đối chiếu, báo cáo tuần/tháng · (b) email, công văn, biên bản họp · (c) tóm tắt tài liệu · (d) slide.
+Sáu việc: (e) báo cáo theo form công ty/form riêng · (a) Excel gộp, làm sạch, đối chiếu, báo cáo tuần/tháng · (b) email, công văn, biên bản họp · (c) tóm tắt tài liệu · (d) slide · (f) lãi từng đơn bán trên sàn TMĐT.
 Dữ liệu thật ở lại máy người dùng: AI chỉ thấy FORM (tên sheet, tiêu đề cột, dữ liệu bịa), viết công thức/file mẫu; người dùng tự dán số thật ở máy.
 
 | Bạn là | Đọc |

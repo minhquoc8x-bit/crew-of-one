@@ -8,12 +8,13 @@
 Phòng mẫu cho **nhân viên văn phòng Việt Nam**, nằm trong gói MIỄN PHÍ cạnh phòng mẫu Nội dung & Social (DA-CHOT mục 11, chủ chốt 23/11/2026).
 Khác mọi phòng khác của khung: phòng này **chạy trên Claude.ai bằng skill, không qua Claude Code** — người dùng chủ yếu dùng Claude gói miễn phí, gói đó không có Claude Code nhưng có tải skill riêng và tạo file bằng code (nguồn: phong/van-phong/AGENTS.md dòng 3–7).
 Sản phẩm của phòng là **một file zip skill** `tro-ly-van-phong.zip` + **một trang hướng dẫn** — người dùng chỉ dùng claude.ai tải zip lên là chạy, không cần đụng phần Claude Code của khung (nguồn: phong/van-phong/HUONG-DAN.md).
-Năm việc phòng giải quyết (nguồn: phong/van-phong/AGENTS.md mục 3):
+Sáu việc phòng giải quyết (nguồn: phong/van-phong/AGENTS.md mục 3):
 - (e) **báo cáo theo form công ty hoặc form riêng** — việc người dùng làm nhiều nhất, ưu tiên số 1;
 - (a) Excel: gộp, làm sạch, đối chiếu, báo cáo tuần/tháng;
 - (b) email, công văn, biên bản họp;
 - (c) tóm tắt tài liệu/PDF dài;
-- (d) làm slide.
+- (d) làm slide;
+- (f) lãi từng đơn bán trên sàn TMĐT + ROAS hoà vốn (vòng 2, 13/12/2026 — ý từ ai-business-skills, MIT; đã tính lại công thức bằng LibreOffice trên `vi-du/don-san.csv`, khớp `dap-an.json`).
 Nguyên tắc gốc: **dữ liệu nằm trên máy người dùng, không gửi lên AI**. AI chỉ thấy FORM (tên sheet, tiêu đề cột, kiểu dữ liệu, dữ liệu bịa); AI viết công thức/file mẫu; người dùng tự dán số thật ở máy (nguồn: phong/van-phong/AGENTS.md mục 1).
 
 ## 2. 🧭 Đang ở đâu (tính tới 24/11/2026)
@@ -82,7 +83,7 @@ Số sống (hạn mức, giá) không ghi ở đây — luật 8b.3. Số đo m
 ## 8. 🗂️ Bản đồ file
 ```
 phong/van-phong/
-├── AGENTS.md            luật phòng (cổng dữ liệu, đồ chạy ở máy, 5 việc, gói Free, chữ nghĩa)
+├── AGENTS.md            luật phòng (cổng dữ liệu, đồ chạy ở máy, 6 việc, gói Free, chữ nghĩa)
 ├── NAP-PHONG.md         hồ sơ nạp (file này)
 ├── KIEM-CHUNG.md        điều kiện máy chấm, tự cộng vào phiếu "· Phòng: van-phong"
 ├── HUONG-DAN.md         MỘT trang cho người dùng: bật tính năng, dán luật nền, tải zip, mở chat, bộ nhớ, mức bảo vệ
@@ -98,11 +99,12 @@ phong/van-phong/
 │   ├── mau-van-ban.md        khung công văn, biên bản, email, tờ trình
 │   ├── viec-c-tom-tat.md     (c) phân loại gửi được/không gửi, khung tóm tắt
 │   ├── viec-d-slide.md       (d) dàn ý → .pptx/outline
+│   ├── viec-f-lai-tung-don.md  (f) lãi từng đơn sàn TMĐT, ROAS hoà vốn (vòng 2)
 │   ├── cong-thuc.md          bảng công thức Excel 2016, dấu ;
 │   ├── rut-form.md           3 cách lấy FORM
 │   └── rut_form.ps1          máy rút FORM cho người dùng (PowerShell)
 └── vi-du/               FORM giả + dữ liệu giả + đáp án (không vào zip)
-    ├── tao_vi_du.py · dap-an.json
+    ├── tao_vi_du.py · dap-an.json · don-san.csv (việc f)
     └── ban-hang-thang-10.csv · ban-hang-thang-11.csv
     (3 file .xlsx giả do tao_vi_du.py sinh ra ở _tam/van-phong-vi-du/ — file nhị phân không để trong khung)
 ```

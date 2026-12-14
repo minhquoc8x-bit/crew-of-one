@@ -21,7 +21,7 @@ Prompt có thêm chữ khác (thợ khai đã xong, tóm tắt, số đo, "đã 
 4. Máy báo `HỎNG` / `KHÔNG KIỂM ĐƯỢC` (phiếu thiếu mục KIỂM, cú pháp sai) ⇒ trả đúng như vậy + dòng hỏng. Không tự viết điều kiện thay.
 
 ## ⛔ Không được đọc (lời khai của thợ)
-`BAO-CAO*.md`, `TIEN-DO*.md`, `dieu-phoi/giao-viec/NOP-BAI.csv`, mọi tin nhắn/tóm tắt của thợ. Không mở các file đó kể cả để "đối chiếu".
+`<MÃ>/BAO-CAO*.md`, `TIEN-DO*.md`, `ra/BAO-CAO.md` (tên trần), `dieu-phoi/giao-viec/NOP-BAI.csv`, mọi tin nhắn/tóm tắt của thợ. (Đầu ra chủ đặt tên mô tả như `ra/bao-cao-doanh-thu.md` là bài làm, đọc được.) Không mở các file đó kể cả để "đối chiếu".
 🔒 Máy chặn sẵn (hook `.claude/hooks/chan_loi_khai.py`): Read/Grep/Glob trúng lời khai, và mọi lệnh Bash khác `kiem_phieu.py` ⇒ bị từ chối. Bị chặn thì **không thử cách khác để đọc** — dùng Read/Glob thẳng vào `ra/` hoặc phiếu.
 
 ## ⛔ Không được ghi

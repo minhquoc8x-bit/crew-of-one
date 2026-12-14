@@ -186,7 +186,9 @@ def trang_thai_ho_so(goc):
     if not os.path.isfile(p):
         return "⚠️ không có HO-SO-DOANH-NGHIEP.md ở gốc"
     co_kt = os.path.isfile(os.path.join(goc, "phong", "khoi-tao", "cong-cu", "khoi_tao.py"))
-    cach = "chạy `/khoi-tao`" if co_kt else "điền tay `HO-SO-DOANH-NGHIEP.md` theo dòng ↳"
+    co_nd = os.path.isfile(os.path.join(goc, "cong-cu", "nap_du_lieu.py"))
+    cach = ("chạy `/khoi-tao`" if co_kt else "chạy `/nap-du-lieu` (hoặc điền tay theo dòng ↳)" if co_nd
+            else "điền tay `HO-SO-DOANH-NGHIEP.md` theo dòng ↳")
     try:
         sys.path.insert(0, os.path.join(goc, "dieu-phoi", "giao-viec"))
         import kiem_phieu as KP
@@ -198,6 +200,9 @@ def trang_thai_ho_so(goc):
         return f"⚠️ không đọc được ({e})"
     if thieu:
         return f"còn {len(thieu)} ô chưa điền ({', '.join(k for k, _ in thieu[:6])}{'…' if len(thieu) > 6 else ''}) ⇒ {cach} trước mọi việc khác"
+    if "cau_bat_buoc" not in o:   # Duet B vòng 2: hồ sơ bản cũ — máy chấm chưa đồng bộ theo ngành
+        return ("ĐỦ ô nhưng hồ sơ bản cũ thiếu ô `cau_bat_buoc` ⇒ chạy bước đồng bộ máy chấm "
+                "`py -B phong/noi-dung-social/cong-cu/dong_bo_nganh.py <mã ngành> --ghi` (chữ cấm chung có điều kiện đang không được kiểm)")
     if not co_kt:
         return "ĐỦ ô (chung + riêng phòng đang bật)"
     return ("ĐỦ ô (chung + riêng phòng đang bật) ⇒ ⛔ đề xuất `/khoi-tao` lại (sổ trống, số sống trống là bình thường với khung mới dùng); "
@@ -2230,7 +2235,13 @@ def main():
                     help=f"ép quét hết lưới phụ (Linux mặc định dừng sau {NGAN_SACH_QUET_LINUX} s, Windows luôn quét hết)")
     ap.add_argument("--ngan-sach-quet", type=float, default=None, metavar="GIAY",
                     help="đặt ngân sách lưới quét, kể cả trên Windows (dùng để thử)")
+    ap.add_argument("--so-do", action="store_true",
+                    help="(vòng 3 · G3) chỉ in sơ đồ hệ thống Mermaid: phòng đang bật (ô phong_tat) + quy trình chạy được — so_do.py")
     args = ap.parse_args()
+    if args.so_do:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import so_do
+        return so_do.main(["--md"] + (["--goc", args.goc] if args.goc else []))
 
     goc = args.goc or do_goc_mac_dinh()
     if not goc or not la_goc(goc):

@@ -1,0 +1,7 @@
+Mã đơn,Sàn,Ngày,Trạng thái,Mặt hàng,Số lượng,Giá bán,Giá vốn,Phí sàn (%),Phí thanh toán (%),Ship shop chịu,Voucher shop,Quảng cáo phân bổ
+D001,Sàn A,02/11/2026,Đã giao,Bình giữ nhiệt,1,189000,95000,6,3,0,0,15000
+D002,Sàn A,03/11/2026,Đã giao,Bình giữ nhiệt,2,189.000,95000,6,3,0,20000,15000
+D003,Sàn B,04/11/2026,Đã giao ,Hộp cơm 3 ngăn,1,125000,70000,5,2,12000,0,18000
+D004,Sàn B,05/11/2026,Hoàn,Hộp cơm 3 ngăn,1,125000,70000,5,2,25000,0,18000
+D005,Sàn A,07/11/2026,Đã giao,Túi giữ nhiệt,1,79000,52000,6,3,0,15000,12000
+D006,Sàn B,09/11/2026,Đã giao,Bình giữ nhiệt,1,199.000,95000,5,2,0,0,10000

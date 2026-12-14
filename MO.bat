@@ -3,6 +3,7 @@ chcp 65001 >nul
 rem MO.bat - mo phien Claude Code o GOC khung (phien Dieu phoi). Khung 1.2b, 23/11/2026 - BH8 24/11: thieu py => dung. BH15 27/11: do may, bao thieu.
 rem   Bam dup file nay, hoac:  MO.bat              (phien Dieu phoi)
 rem                            MO.bat --chrome     (them Claude in Chrome - tuy chon)
+rem                            MO.bat --tho        (phien AI Agent chuyen mon rieng - vong 4)
 rem                            MO.bat <tham so claude bat ky>
 rem   Moi file tam cua phien (TEMP, npm, pip) ghi vao <goc>\_tam\  - khong rai vao C:\
 rem   Goc = thu muc chua file nay (%~dp0) - khong cung o dia.
@@ -34,6 +35,17 @@ if errorlevel 1 (
 )
 rem BH15: do may (Node, ffmpeg, GPU, o dia...) - thieu thi bao MOT lan kem lenh cai, KHONG tu cai, KHONG dung. Goi mien phi khong co may nay.
 if exist "%GOC%\cong-cu\phu-thuoc\yeu_cau_may.py" py -B "%GOC%\cong-cu\phu-thuoc\yeu_cau_may.py" --mo
+rem Vong 7 kenh 2: kiem nhanh cho dat thu muc + hook chan (chi in khi co loi chan, im khi on). Day du: bam KIEM-MAY.bat
+if exist "%GOC%\cong-cu\cai-dat\kiem_may.py" py -B "%GOC%\cong-cu\cai-dat\kiem_may.py" --mo
+rem Vong 4 (13/12/2026): MO.bat --tho = phien tho rieng. Claude Code chay voi --agent tho va bien MNMD_VAI=tho
+rem   => guardrail chan_loi_khai biet day la AI Agent chuyen mon (luat mot cay but: khong ghi so, khong sua brief).
+if /i "%~1"=="--tho" (
+  set "MNMD_VAI=tho"
+  cd /d "%GOC%"
+  claude --agent tho
+  endlocal
+  exit /b
+)
 cd /d "%GOC%"
 claude %*
 endlocal
