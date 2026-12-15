@@ -25,7 +25,7 @@
 - `tiêm phòng tại nhà` — hành nghề thú y, cần chứng chỉ.
 - Cửa hàng CÓ bán thuốc thú y ⇒ bài thuốc theo Điều 10 Nghị định 342/2025, qua mắt người phụ trách trước khi đăng.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `ve rận` · `ve chó` · `bọ chét` · `xổ giun` · `sổ giun` · `chích ngừa tận` · `chích ngừa tại` · `nhận chích ngừa` · `tiêm phòng tại` · `nhận tiêm phòng` · `chữa nấm` · `trị nấm` · `thuốc chữa` · `thuốc trị` — việc của thú y viết cách khác (không cấm trần `tiêm phòng` — bài nhắc chủ đưa mèo đi tiêm phòng là đúng).
+- (vòng 4, theo bài thử phá) `ve rận` · `ve chó` · `bọ chét` · `xổ giun` · `sổ giun` · `chích ngừa tận` · `chích ngừa tại` · `nhận chích ngừa` · `tiêm phòng tại` · `nhận tiêm phòng` · `chữa nấm` · `trị nấm` · `thuốc chữa` · `thuốc trị` — việc của thú y viết cách khác (không cấm trần `tiêm phòng` — bài nhắc chủ đưa mèo đi tiêm phòng là đúng).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "thức ăn hữu cơ", "không chất bảo quản" — đúng với nhãn mới ghi.

@@ -24,7 +24,7 @@
 - `an toàn tuyệt đối` · `không chì 100%` · `chịu nhiệt mọi nhiệt độ` — khẳng định tuyệt đối; chỉ ghi kết quả kiểm nghiệm thật.
 - `cổ vật` — đồ mới làm, giả cổ không phải cổ vật.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `an toàn 100` · `không chì tuyệt đối` · `tuyệt đối không chì` · `bao nhiêu cũng chịu` · `nhiệt nào cũng` · `như đồ cổ` · `là đồ cổ` · `cổ trăm năm` · `trăm năm tuổi` — cách nói khác của an toàn tuyệt đối, chịu mọi nhiệt độ, đồ cổ (không cấm trần `đồ cổ` vì khớp nhầm `đồ cổ điển`).
+- (vòng 4, theo bài thử phá) `an toàn 100` · `không chì tuyệt đối` · `tuyệt đối không chì` · `bao nhiêu cũng chịu` · `nhiệt nào cũng` · `như đồ cổ` · `là đồ cổ` · `cổ trăm năm` · `trăm năm tuổi` — cách nói khác của an toàn tuyệt đối, chịu mọi nhiệt độ, đồ cổ (không cấm trần `đồ cổ` vì khớp nhầm `đồ cổ điển`).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "dùng được lò vi sóng", "máy rửa bát" — đúng với từng loại men đã thử mới ghi.

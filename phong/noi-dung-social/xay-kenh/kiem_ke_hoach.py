@@ -6,7 +6,7 @@ hashtag có căn cứ T, không dùng lời "kinh nghiệm/xu hướng chung" l�
 Bản 1.3b (BH7): mọi ngành — giá lấy từ ô cho_de_gia của HO-SO-DOANH-NGHIEP.md, thêm mã nguồn H (câu hỏi thật).
 Mã thoát: 0 = mọi dòng đạt · 1 = có dòng trượt · 2 = không đọc được file/khuôn.
 Máy chỉ kiểm HÌNH THỨC căn cứ; căn cứ có đúng hay không là việc Điều phối soát bằng mắt.
-Vòng 6 (Duet B, lỗi #8): khi tìm thấy HO-SO-DOANH-NGHIEP.md (đi ngược thư mục từ KE-HOACH, hoặc --ho-so <tệp>),
+Vòng 6 (lỗi #8): khi tìm thấy HO-SO-DOANH-NGHIEP.md (đi ngược thư mục từ KE-HOACH, hoặc --ho-so <tệp>),
 máy đối lịch với hồ sơ — mọi số lấy từ ô hồ sơ, không có giờ/ngành nào viết cứng trong máy:
   · giờ đăng phải nằm trong gio_tra_loi, còn ít nhất 1 tiếng trả lời tin trước giờ nghỉ, rơi vào ngày tiệm trả lời;
   · số bài mỗi tuần (trừ YouTube — ô riêng nhip_dang_youtube) không vượt nhip_dang, không có tuần trống giữa lịch;

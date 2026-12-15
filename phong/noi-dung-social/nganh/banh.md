@@ -23,7 +23,7 @@
 ## Chữ cấm (máy chặn) — vì sao
 - `chữa bệnh` · `tiểu đường` — gán công dụng y tế cho bánh.
 - Chữ cấm riêng của từng tiệm (lời hứa không giữ được, vd "giao trong 1 giờ") ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `đái tháo đường` · `mỡ máu` · `huyết áp` · `đường huyết` — tên bệnh/chỉ số máu khác ngoài `tiểu đường` — bài bánh gán công dụng cho người bệnh.
+- (vòng 4, theo bài thử phá) `đái tháo đường` · `mỡ máu` · `huyết áp` · `đường huyết` — tên bệnh/chỉ số máu khác ngoài `tiểu đường` — bài bánh gán công dụng cho người bệnh.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "ít đường", "ăn kiêng", "không béo" — chỉ ghi khi có công thức chứng minh; ⛔ kèm lời khuyên sức khoẻ.

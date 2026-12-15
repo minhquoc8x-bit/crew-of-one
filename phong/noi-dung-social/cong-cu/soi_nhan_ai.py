@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""soi_nhan_ai.py — bài có ảnh/video do AI tạo thì phải có nhãn đọc được (Duet B vòng 2, 13/12/2026).
+"""soi_nhan_ai.py — bài có ảnh/video do AI tạo thì phải có nhãn đọc được (vòng 2, 13/12/2026).
 
 Luật: Luật Trí tuệ nhân tạo 134/2025/QH15 Điều 11 khoản 3–4 (hiệu lực 01/03/2026) — bên đưa nội dung AI ra công chúng
 phải báo rõ; ảnh/video AI giống người thật phải gắn nhãn dễ nhận biết. Nghị định 142/2026/NĐ-CP Điều 18: nhãn hiện
 trước hoặc ngay khi người xem gặp nội dung, được ghi ở caption. Bảng: `phong/noi-dung-social/luat-noi-dung.md` mục 6.
 Ý lấy từ minhnv0807/ai-business-skills (giấy phép MIT, Copyright (c) 2025 Over Powers Agency) — danh sách LẤY của
-Duet A, món 1. Viết lại từ đầu cho MNMD, không chép mã của họ. Ghi công: NGUON-BEN-THU-BA.md.
+nghiên cứu đối thủ, món 1. Viết lại từ đầu cho MNMD, không chép mã của họ. Ghi công: NGUON-BEN-THU-BA.md.
 
 Quy ước trong tệp bài (bai-fb-*.md, carousel-*.md): một dòng khai ảnh, người viết ghi khi chọn ảnh:
   <!-- ảnh: ai -->          ảnh/video do AI tạo hoặc sửa thành cảnh khác ⇒ thân bài PHẢI có câu nhãn
@@ -21,7 +21,7 @@ Mã thoát: 0 = không bài nào khai ảnh AI mà thiếu nhãn · 1 = có bài
           (--khong-co-thi-bo-qua: không có bài ⇒ KHÔNG ÁP, mã 0). Không ghi tệp nào. Chỉ thư viện chuẩn.
 Máy KHÔNG nhìn ảnh: bài không khai, hoặc khai sai, là mục mắt của người duyệt (AGENTS.md mục 4).
 
-Vòng 4 (Duet B, theo bài thử phá của Duet A vòng 3 mục 0 món 6) — hai lỗ ĐỊNH DẠNG:
+Vòng 4 (theo bài thử phá vòng 3 mục 0 món 6) — hai lỗ ĐỊNH DẠNG:
   - dòng khai chỉ nhận ĐÚNG 3 giá trị (`ai` · `chụp thật` · `không`, có dấu hoặc không dấu). Giá trị khác
     (`AI tạo`, `ảnh AI`, `có`…) ⇒ CHẶN "khai lạ" — trước đây máy bỏ qua cả bài;
   - cụm nhãn đứng sau chữ phủ định ("không phải ảnh AI", "chẳng phải AI") KHÔNG tính là nhãn; bài khai `ai` mà

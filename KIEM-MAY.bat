@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-rem KIEM-MAY.bat - kiem may MOT lan truoc khi dung (Duet B vong 7 kenh 2, 14/12/2026).
+rem KIEM-MAY.bat - kiem may MOT lan truoc khi dung (vong 7 kenh 2, 14/12/2026).
 rem   Bam dup file nay. KHONG cai gi, KHONG sua gi (chi ghi _tam\kiem-may.txt). Moi cho hong kem cach sua + ma Lxx (xem LOI-HAY-GAP.md).
 rem   Buoc cuoi (tuy chon, hoi truoc): nho Claude Code chay mot viec nho that - ton ~1 luot nho cua goi Claude.
 setlocal

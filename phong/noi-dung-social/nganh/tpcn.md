@@ -38,7 +38,7 @@
 - `khuyen_cao_khi: mọi bài` — mọi bài của shop TPCN là quảng cáo thực phẩm bảo vệ sức khoẻ ⇒ mọi bài đăng phải có khối.
 - Hồ sơ có câu bắt buộc ⇒ chữ cấm chung `tốt nhất` (KIEM-CHUNG, `@khi: cau_bat_buoc = không`) tắt ở đó; bước đồng bộ chuyển nó vào ô `chu_cam_nganh` nên vẫn bị chặn ngoài khối.
 - ⚠️ Câu nói công dụng chữa bệnh mà không dùng chữ nào ở trên (vd "uống vào là khoẻ re", chữ tách `c.h.ữ.a`) vẫn lọt máy — người duyệt đọc.
-- (vòng 4, theo bài thử phá của Duet A) `hết đau` · `hết bệnh` · `khỏi hẳn` · `dứt bệnh` · `hết hẳn` · `không khỏi` · `cam kết hoàn tiền` · `không cần uống thuốc` · `bỏ thuốc` · `ngưng thuốc` · `hơn thuốc` · `hơn cả thuốc` · `trj bệnh` · `ko cần đi khám` · `không cần đi khám` — lời hứa khỏi bệnh và lời gợi ý bỏ thuốc viết cách khác, cả kiểu viết tắt `trj`, `ko` (chữ tách bằng dấu chấm như `c.h.ữ.a` thì không vá được bằng danh sách — người duyệt đọc).
+- (vòng 4, theo bài thử phá) `hết đau` · `hết bệnh` · `khỏi hẳn` · `dứt bệnh` · `hết hẳn` · `không khỏi` · `cam kết hoàn tiền` · `không cần uống thuốc` · `bỏ thuốc` · `ngưng thuốc` · `hơn thuốc` · `hơn cả thuốc` · `trj bệnh` · `ko cần đi khám` · `không cần đi khám` — lời hứa khỏi bệnh và lời gợi ý bỏ thuốc viết cách khác, cả kiểu viết tắt `trj`, `ko` (chữ tách bằng dấu chấm như `c.h.ữ.a` thì không vá được bằng danh sách — người duyệt đọc).
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)

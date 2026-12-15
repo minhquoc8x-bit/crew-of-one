@@ -185,7 +185,7 @@ def soi_mot(ten, than, cau_hinh=None, ca_tep=False):
                 chan.append((ma, "Chữ cấm %s: '%s'%s" % (nhom, t, "" if tc in thap_c else
                                                          " (viết tách từng chữ cái)" if tc in noi_c else " (viết biến dạng)")))
     # 3b. (vòng 7) Lời hứa hoàn tiền theo kết quả có chữ chen giữa — KIEM-CHUNG chỉ so cụm liền ("hiệu quả hoàn tiền"),
-    #     Chu Lợi lách bằng "cam kết không hiệu quả hoàn tiền" / "không hài lòng, tiệm hoàn tiền". Chuyện thật kể lại
+    #     bài thử phá lách bằng "cam kết không hiệu quả hoàn tiền" / "không hài lòng, tiệm hoàn tiền". Chuyện thật kể lại
     #     ("Gà Con hoàn tiền, xin lỗi") không có chữ hứa / chữ phủ định đặt điều kiện trong cùng câu ⇒ không chặn.
     for m in RE_HUA_HOAN.finditer(thap_c):
         if not RE_PHU_TRUOC_HOAN.search(thap_c[:m.end("hoan") - len(m.group("hoan"))]):

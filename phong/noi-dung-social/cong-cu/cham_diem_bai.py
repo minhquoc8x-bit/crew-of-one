@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""cham_diem_bai.py — thang điểm bài 100 điểm + cổng 3 vòng (Duet B, 12/12/2026).
+"""cham_diem_bai.py — thang điểm bài 100 điểm + cổng 3 vòng (12/12/2026).
 
 Nguồn ý: AgriciDaniel/claude-blog (github.com/AgriciDaniel/claude-blog, giấy phép MIT, xem 12/12/2026) — thang 100 điểm
 chia 5 nhóm, máy chấm trước rồi người mới xét, và vòng "sửa → chấm lại" tối đa 3 lần, hết 3 lần thì trả chẩn đoán
 chứ không giao bài nửa vời. Viết lại từ đầu cho MNMD, không chép mã hay chữ của họ. Tiêu chí lấy từ luật của chính
-khung: `phong/noi-dung-social/luat-viet-rut-gon.md` (mục 1, 3, 4, 7) và `phong/seo-geo/AGENTS.md`.
+khung: `phong/noi-dung-social/luat-viet-rut-gon.md` (mục 1, 3, 4, 7) và luật phòng SEO/GEO (Bản Trọn bộ).
 Thang + ngưỡng: `phong/noi-dung-social/thang-diem-bai.md`.
 
 Hai loại bài (máy nhận theo tên tệp):

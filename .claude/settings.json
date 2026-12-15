@@ -5,6 +5,10 @@
       "Bash(py -B cong-cu/doi_chieu.py *)",
       "PowerShell(py -B cong-cu/doi_chieu.py)",
       "PowerShell(py -B cong-cu/doi_chieu.py *)",
+      "Bash(py -B cong-cu/doi_vao_tam.py)",
+      "Bash(py -B cong-cu/doi_vao_tam.py *)",
+      "PowerShell(py -B cong-cu/doi_vao_tam.py)",
+      "PowerShell(py -B cong-cu/doi_vao_tam.py *)",
       "Bash(py -B cong-cu/nap_du_lieu.py)",
       "Bash(py -B cong-cu/nap_du_lieu.py *)",
       "PowerShell(py -B cong-cu/nap_du_lieu.py)",
@@ -160,7 +164,7 @@
               "-B",
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/chan_bao_xong.py"
             ],
-            "timeout": 60
+            "timeout": 120
           }
         ]
       }

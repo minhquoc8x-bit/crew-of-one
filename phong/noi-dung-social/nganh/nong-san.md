@@ -26,7 +26,7 @@
 - `không thuốc trừ sâu` — khẳng định khó chứng minh; ghi cách trồng thật thay vào.
 - `chữa bệnh` — gán công dụng y tế cho trái cây, đồ sấy.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `không phun thuốc` · `không xịt thuốc` · `sạch thuốc` · `vietgap` · `globalgap` · `0rganic` · `mỡ máu` · `huyết áp` · `đường huyết` — lời khẳng định sạch thuốc / chứng nhận chưa có giấy, và công dụng chữa bệnh của trái cây.
+- (vòng 4, theo bài thử phá) `không phun thuốc` · `không xịt thuốc` · `sạch thuốc` · `vietgap` · `globalgap` · `0rganic` · `mỡ máu` · `huyết áp` · `đường huyết` — lời khẳng định sạch thuốc / chứng nhận chưa có giấy, và công dụng chữa bệnh của trái cây.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "đặc sản", "chính gốc", "tận vườn" — đúng nơi trồng mới ghi; gom hàng vườn khác là sai sự thật.

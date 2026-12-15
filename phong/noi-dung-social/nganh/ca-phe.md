@@ -23,7 +23,7 @@
 ## Chữ cấm (máy chặn) — vì sao
 - `giảm cân` · `thải độc` · `đốt mỡ` · `chữa bệnh` — gán công dụng sức khoẻ cho cà phê.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `detox` · `thanh lọc` · `tan mỡ` · `giảm mỡ` · `xuống ký` · `eo thon` · `giảm-cân` — cách nói khác của giảm cân/thải độc (gạch nối `giảm-cân` ghi riêng vì máy so chuỗi).
+- (vòng 4, theo bài thử phá) `detox` · `thanh lọc` · `tan mỡ` · `giảm mỡ` · `xuống ký` · `eo thon` · `giảm-cân` — cách nói khác của giảm cân/thải độc (gạch nối `giảm-cân` ghi riêng vì máy so chuỗi).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "nguyên chất", "sạch", "không tẩm ướp" — đúng với cách rang thật mới ghi.

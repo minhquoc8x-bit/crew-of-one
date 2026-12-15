@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""chan_bao_xong.py — hook Stop "không ĐẠT thì không xong" (Duet B, 12/12/2026; vá vòng 4 13/12/2026).
+"""chan_bao_xong.py — hook Stop "không ĐẠT thì không xong" (12/12/2026; vá vòng 4 13/12/2026).
 
-Ý tưởng lấy từ kết quả Duet A (ket-qua/duet-a/1-doi-thu-ban-mien-phi.md, món 1), viết lại từ đầu,
+Ý tưởng lấy từ nghiên cứu đối thủ, món 1, viết lại từ đầu,
 không chép mã của ai.
 
 Khi phiên Điều phối sắp kết thúc lượt, hook này dò mọi phiếu `dieu-phoi/giao-viec/<MÃ>/PHIEU.md`.
@@ -35,8 +35,11 @@ import sys
 import time
 
 GIO_KIEM_LAI = 168       # phiếu có dòng ĐẠT + động tĩnh trong 7 ngày qua ⇒ chạy lại máy để đối chiếu
-TOI_DA_CHAY = 4          # chạy máy nghiệm thu tối đa ngần này lần mỗi lần dừng (hook có hạn giờ 60 giây)
-HAN_GIAY = 12            # hạn giờ cho mỗi lần chạy kiem_phieu.py
+TOI_DA_CHAY = 4          # chạy máy nghiệm thu tối đa ngần này lần mỗi lần dừng
+# (vòng 12 · BH26 G5) web cần 17,5 giây (kiem_web + khung chat) ⇒ 12 giây cũ không chấm kịp. Hạn mỗi lần 30 giây, cả lượt
+# tối đa TONG_GIAY (hook có hạn 120 giây trong settings.json); hết quỹ ⇒ phiếu còn lại báo "chưa kịp kiểm", không chạy dở.
+HAN_GIAY = 30            # hạn giờ cho mỗi lần chạy kiem_phieu.py
+TONG_GIAY = 100          # quỹ giờ chạy máy chấm cho cả một lần dừng
 LAN_CHAN_TOI_DA = 3      # chặn liên tiếp tối đa ngần này lần trong một phiên rồi cho dừng (kèm cảnh báo)
 RE_KET_LUAN = re.compile(r"·\s*(KHÔNG ĐẠT|ĐẠT)\s*\(\s*máy")
 RE_DONG_SO = re.compile(r"^\s*-\s*\d{4}-\d{2}-\d{2}\s*·")
@@ -101,7 +104,7 @@ def chay_kiem(goc, phieu, ra):
                            timeout=HAN_GIAY, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         return r.returncode, r.stdout.decode("utf-8", "replace")
     except subprocess.TimeoutExpired:
-        return 9, "quá hạn giờ"
+        return 9, f"chạy quá {HAN_GIAY} giây — tự chạy máy chấm rồi ghi nhật ký"
     except OSError as e:
         return 9, "không chạy được máy chấm (%s)" % e
 
@@ -111,8 +114,15 @@ def dong_cuoi(ra_may):
     return dong[0][:160]
 
 
-def danh_gia(goc, bay_gio):
+def dong_ghi_mau(ma, ket_qua):
+    """Lệnh ghi nhật ký đúng mẫu cho một phiếu — chép, điền chỗ <…> (ghi_nhat_ky.py có quyền cho sẵn; Edit sổ tay bị hook chặn)."""
+    return (f"`py -B dieu-phoi/giao-viec/ghi_nhat_ky.py \"- {time.strftime('%Y-%m-%d')} · {ma} <việc> · agent tho · {ket_qua} (máy: <số dòng máy in>) · → dieu-phoi/giao-viec/{ma}/BAO-CAO.md\"`")
+
+
+def danh_gia(goc, bay_gio, quy=None):
     """Trả danh sách dòng lỗi (rỗng = cho qua)."""
+    bat_dau = time.monotonic()
+    quy = TONG_GIAY if quy is None else quy
     dong_so = dong_nhat_ky(goc)
     can_chay = []   # (giờ sửa, mã, phiếu, ra, kiểu)
     loi = []
@@ -139,9 +149,11 @@ def danh_gia(goc, bay_gio):
         can_chay.append((moi, ma, p, thu_ra, "mo"))
     can_chay.sort(reverse=True)
     for i, (_, ma, phieu, thu_ra, kieu) in enumerate(can_chay):
-        if i >= TOI_DA_CHAY:
+        if i >= TOI_DA_CHAY or time.monotonic() - bat_dau + HAN_GIAY > quy:
             if kieu == "mo":
-                loi.append(f"- {ma}: còn mở, chưa kịp kiểm trong lượt này (quá {TOI_DA_CHAY} brief) — ghi nhật ký kết luận cho các brief cũ.")
+                loi.append(f"- {ma}: còn mở, chưa kịp kiểm trong lượt này (quá {TOI_DA_CHAY} brief hoặc hết {quy} giây) — "
+                           f"tự chạy `py -B dieu-phoi/giao-viec/kiem_phieu.py dieu-phoi/giao-viec/{ma}/PHIEU.md dieu-phoi/giao-viec/{ma}/ra` "
+                           f"rồi ghi nhật ký kết luận.")
             continue
         ma_thoat, ra_may = chay_kiem(goc, phieu, thu_ra)
         if kieu == "doi-chieu":
@@ -149,9 +161,10 @@ def danh_gia(goc, bay_gio):
                 loi.append(f"- {ma}: sổ ghi ĐẠT nhưng kiểm định tự động `kiem_phieu.py` chạy lại chưa ĐẠT (mã {ma_thoat}; "
                            f"{dong_cuoi(ra_may)}) — dòng ĐẠT không khớp máy. Sửa đầu ra cho đạt, hoặc ghi nhật ký KHÔNG ĐẠT có số.")
         elif ma_thoat == 0:
-            loi.append(f"- {ma}: kiểm định tự động ĐẠT nhưng chưa ghi nhật ký (bước 5 `/giao-viec`: `ghi_nhat_ky.py`).")
+            loi.append(f"- {ma}: kiểm định tự động ĐẠT nhưng chưa ghi nhật ký — một lệnh: {dong_ghi_mau(ma, 'ĐẠT')}.")
         else:
-            loi.append(f"- {ma}: kiểm định tự động `kiem_phieu.py` chưa ĐẠT (mã {ma_thoat}; {dong_cuoi(ra_may)}).")
+            loi.append(f"- {ma}: kiểm định tự động `kiem_phieu.py` chưa ĐẠT (mã {ma_thoat}; {dong_cuoi(ra_may)}). Không sửa kịp ⇒ "
+                       f"ghi KHÔNG ĐẠT: {dong_ghi_mau(ma, 'KHÔNG ĐẠT')}.")
     return loi
 
 

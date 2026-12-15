@@ -24,7 +24,7 @@
 - `sách lậu` · `in lậu` · `bản photo` — chữ của hàng sách không hợp pháp; đăng là tự nhận phát hành sách lậu.
 - `file PDF miễn phí` — phát tán bản sao không có quyền tác giả.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `giống bản gốc` · `phô tô` · `photocopy` · `file pdf` · `tặng pdf` · `ebook free` — cách nói khác của sách in lậu / bản chụp / tệp lậu (không cấm `in lại` — sách tái bản là bình thường).
+- (vòng 4, theo bài thử phá) `giống bản gốc` · `phô tô` · `photocopy` · `file pdf` · `tặng pdf` · `ebook free` — cách nói khác của sách in lậu / bản chụp / tệp lậu (không cấm `in lại` — sách tái bản là bình thường).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "sách cũ như mới" — ghi tình trạng thật (ố, gấp góc, ghi chú bút chì).

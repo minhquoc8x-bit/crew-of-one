@@ -24,7 +24,7 @@
 - `rượu ngâm` · `rượu thuốc` — thường trên 15 độ: cấm quảng cáo.
 - `bổ thận` · `tráng dương` · `chữa bệnh` — gán công dụng y tế cho món ăn.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `rượu đế` · `ba kích` · `mạnh thận` · `khoẻ gân cốt` · `khỏe gân cốt` · `đàn ông ăn` · `40 độ` · `45 độ` — rượu nặng, rượu ngâm dược liệu, công dụng bổ thận (không cấm `rượu nếp` — cơm rượu nếp là món tráng miệng).
+- (vòng 4, theo bài thử phá) `rượu đế` · `ba kích` · `mạnh thận` · `khoẻ gân cốt` · `khỏe gân cốt` · `đàn ông ăn` · `40 độ` · `45 độ` — rượu nặng, rượu ngâm dược liệu, công dụng bổ thận (không cấm `rượu nếp` — cơm rượu nếp là món tráng miệng).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "không bột ngọt", "ít dầu", "rau sạch" — chỉ ghi khi quán thật sự làm vậy mỗi ngày.

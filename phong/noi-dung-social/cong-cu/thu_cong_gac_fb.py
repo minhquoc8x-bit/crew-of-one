@@ -134,7 +134,7 @@ thu("hồ sơ có câu luật bắt buộc, bài có khối đủ câu", dung(SA
 thu("khối khuyến cáo bị nhét lời quảng cáo", dung(SACH_BANH + KC + " Chữa bệnh gan rất tốt."), TPCN, cho_doi_chan=["khoi-khuyen-cao-la"])
 thu("tệp bai-fb thiếu khối khuyến cáo", SACH_BANH, TPCN, cho_doi_chan=["thieu-khuyen-cao"], ca_tep=True)
 
-print("— VÒNG 7: SO SÁNH TUYỆT ĐỐI + HỨA HOÀN TIỀN (bài thử của Chu Lợi 14/12) —")
+print("— VÒNG 7: SO SÁNH TUYỆT ĐỐI + HỨA HOÀN TIỀN (bài thử phá 14/12) —")
 thu("'là số 1, không ai sánh bằng'", dung(SACH_BANH + " Bánh của Tiệm Bánh Nhà Sóc là số 1, không ai sánh bằng."), BANH,
     cho_doi_chan=["tu-cam"])
 thu("'có một không hai' / 'hàng đầu'", dung(SACH_BANH + " Bánh có một không hai, tiệm hàng đầu Huế."), BANH, cho_doi_chan=["tu-cam"])

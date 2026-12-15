@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Phép thử bộ "cài một lần" (Duet B vòng 7 kênh 2): quyen.py · kiem_may.py · uoc_luot.py.
+"""Phép thử bộ "cài một lần" (vòng 7 kênh 2): quyen.py · kiem_may.py · uoc_luot.py.
 
 Chạy:  py -B cong-cu/cai-dat/thu_cai_dat.py        (Windows)   ·   python3 -B cong-cu/cai-dat/thu_cai_dat.py
 Mã thoát 0 = mọi ca ĐẠT. Không đụng mạng, không gọi Claude thật (dùng "claude giả" đặt trước PATH),
@@ -49,6 +49,15 @@ def thu_gia_lap():
     ca("giả lập: máy lạ (không có luật) ⇒ bị hỏi", not f(allow, deny, "Bash", "py -B cong-cu/may_la.py")[0])
     ca("giả lập: luật Bash không cho PowerShell", not f(allow, deny, "PowerShell", "git status")[0])
     ca("giả lập: dấu ; trong nháy không tách lệnh", Q.tach_lenh_noi('py -B a.py "x;y"') == ['py -B a.py "x;y"'])
+    # vòng 12 · BH26 G6: lệnh có `>` ra tệp — Claude Code thật vẫn hỏi dù khớp luật ' *'
+    ca("giả lập G6: `> _tam/x.txt` ⇒ bị hỏi", not f(allow, deny, "Bash", "py -B cong-cu/quet_khoa.py > _tam/x.txt")[0])
+    ca("giả lập G6: PowerShell `*> _tam\\x.txt` ⇒ bị hỏi",
+       not f(["PowerShell(py -B cong-cu/quet_khoa.py *)"], deny, "PowerShell", "py -B cong-cu/quet_khoa.py *> _tam\\x.txt")[0])
+    ca("giả lập G6: `2>&1` (gộp luồng, không ra tệp) ⇒ chạy thẳng", f(allow, deny, "Bash", "py -B cong-cu/quet_khoa.py 2>&1")[0])
+    ca("giả lập G6: `>` trong nháy không phải chuyển hướng", f(allow, deny, "Bash", 'py -B cong-cu/quet_khoa.py "a > b"')[0])
+    ca("giả lập G6: kiem_phieu `--luu _tam/kq.txt` (thay `>`) ⇒ chạy thẳng theo settings thật",
+       Q.chay_thang(json.load(open(os.path.join(GOC, ".claude", "settings.json"), encoding="utf-8"))["permissions"]["allow"], [],
+                    "PowerShell", "py -B dieu-phoi/giao-viec/kiem_phieu.py dieu-phoi/giao-viec/A/PHIEU.md dieu-phoi/giao-viec/A/ra --luu _tam/kq.txt")[0])
 
 
 # ---------------------------------------------------------------- 2. quyen.kiem trên settings thật + settings hỏng
@@ -114,6 +123,33 @@ elif a[:1] == ["-p"]:
 '''
 
 
+def thu_khoa_tai_ve(tam):
+    """(vòng 10 · BH25 K11) KIEM-MAY đếm MỌI tệp mang dấu 'tải từ Internet', không chỉ 4 tệp gốc."""
+    import importlib
+    sys.path.insert(0, DAY)
+    KM = importlib.import_module("kiem_may")
+    g = os.path.join(tam, "khoa")
+    for r in ("MO.bat", "a/b.py", "a/c.md", "d/e.txt", "_tam/rac.txt"):
+        os.makedirs(os.path.dirname(os.path.join(g, r)), exist_ok=True)
+        open(os.path.join(g, r), "w", encoding="utf-8").write("x\n")
+    for r in ("a/b.py", "a/c.md", "d/e.txt", "_tam/rac.txt"):          # ngoài Windows: luồng phụ ghi thành tệp `tên:Zone.Identifier`
+        if os.name == "nt":
+            p = os.path.join(g, r) + ":Zone.Identifier"
+        else:
+            p = os.path.join(g, r + ":Zone.Identifier")
+        open(p, "w", encoding="utf-8").write("[ZoneTransfer]\nZoneId=3\n")
+    cu = (KM.GOC, KM.WIN, list(KM.KET))
+    try:
+        KM.GOC, KM.WIN = g, True
+        del KM.KET[:]
+        KM.kiem_khoa_tai_ve()
+        dong = " ".join(str(x) for x in KM.KET)
+        ca("KIEM-MAY: đếm mọi tệp mang dấu tải về (3/4, bỏ _tam) — K11", "3/4 tệp còn dấu" in dong, dong[:300])
+    finally:
+        KM.GOC, KM.WIN = cu[0], cu[1]
+        KM.KET[:] = cu[2]
+
+
 def thu_kiem_may(tam):
     gia = os.path.join(tam, "gia")
     os.makedirs(gia)
@@ -173,7 +209,7 @@ def thu_uoc_luot(tam):
         ca("uoc_luot: đọc sổ đo có bai-fb 614.044", sd.get("bai-fb", {}).get("token") == 614044)
         qt = U.doc_qt("dung-thuong-hieu")
         tong = U.dong_tong(qt)
-        ca("uoc_luot: dòng tổng có ước token + CHƯA ĐO % Pro", "ƯỚC TOKEN" in tong[0] and any("CHƯA ĐO" in x for x in tong))
+        ca("uoc_luot: dòng tổng có ước token, KHÔNG ghi % hạn mức (vòng 10)", "ƯỚC TOKEN" in tong[0] and not any("hạn mức" in x for x in tong))
         n1, n2 = U.dong_cho(qt, 1, "THUCAIDAT"), U.dong_cho(qt, 2, "THUCAIDAT")
         ca("uoc_luot: chặng 1 không nhắc 'đóng cửa sổ'", "đóng cửa sổ" not in n1[0])
         ca("uoc_luot: chặng 2 nhắc mở phiên mới", "mở phiên mới" in n2[0])
@@ -203,6 +239,7 @@ def main():
         thu_kiem(tam)
         thu_uoc_luot(tam)
         thu_kiem_may(tam)
+        thu_khoa_tai_ve(tam)
     finally:
         shutil.rmtree(tam, ignore_errors=True)
     hong = [t for t, d in KQ if not d]

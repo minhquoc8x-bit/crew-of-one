@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""thu_khuyen_cao.py — phép thử hai chiều cho `soi_khuyen_cao.py` (Duet B vòng 3 · 13/12/2026).
+"""thu_khuyen_cao.py — phép thử hai chiều cho `soi_khuyen_cao.py` (vòng 3 · 13/12/2026).
 
 Bài thử của ngành (`nganh/ca-thu/`) chạy qua `thu_nganh.py`. Máy này thử phần còn lại: trang web (.html),
 tệp bài tuần, hồ sơ cũ thiếu ô, hồ sơ không có câu bắt buộc, dòng in sẵn `--dong`. Mỗi ca chạy ĐÚNG lệnh mà

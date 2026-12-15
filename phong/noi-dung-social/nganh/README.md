@@ -40,7 +40,7 @@ Phòng Nội dung & Social có **luật nghề chung cho mọi ngành** (`../lua
 | Hoa · quà tặng | `hoa-qua-tang.md` | `vi-du-ho-so/ho-so-tiem-hoa-may.md` — Tiệm Hoa Nhà Mây | không có luật riêng — giỏ quà có rượu: rượu từ 15 độ cấm quảng cáo |
 
 ## Ngành ghép, chọn sai ngành (vòng 4)
-- Bốn ngành có luật quảng cáo chặt (`tpcn`, `me-be`, `my-pham`, `spa-nail-toc`) khai dòng `tu_khoa:` ở phần "Máy đọc" — chữ chủ shop hay dùng để nói mình bán gì. Máy nạp `cong-cu/nap_du_lieu.py` so lời chủ (và ô `nganh`, `san_pham_dich_vu`) với các dòng đó: lời chủ có chữ của một ngành luật chặt mà `nganh_ma` không phải ngành đó ⇒ **từ chối**, không ghi gì.
+- Bốn ngành có luật quảng cáo chặt (`tpcn`, `me-be`, `my-pham`, `spa-nail-toc`) khai dòng `tu_khoa:` ở phần "Máy đọc" — chữ chủ shop hay dùng để nói mình bán gì. Máy nạp hồ sơ của Bản Miễn phí (`/nap-du-lieu`) so lời chủ (và ô `nganh`, `san_pham_dich_vu`) với các dòng đó: lời chủ có chữ của một ngành luật chặt mà `nganh_ma` không phải ngành đó ⇒ **từ chối**, không ghi gì. Bản Trọn bộ nạp bằng `/khoi-tao` — `khoi_tao.py dien` so cùng các dòng đó (hồ sơ phải mang chữ cấm của ngành, hoặc ghi ngành đó + luật `có` rồi chạy bước đồng bộ).
 - Shop bán hai ngành (vd mỹ phẩm tự làm + spa): ghi `"nganh_ma": "<ngành chính> + <ngành phụ>"`. Máy đồng bộ máy chấm theo ngành chính, và chép chữ cấm của ngành phụ vào ô `chu_cam_rieng` (máy chấm soi ô này như chữ cấm). Ngành chính chọn ngành **có câu bắt buộc** nếu có; cả hai đều có câu bắt buộc ⇒ máy từ chối, người phụ trách pháp lý quyết.
 - Chủ nói rõ **không** bán thứ đó (vd "không bán thực phẩm chức năng") ⇒ ghi vào ô `khong_lam`; chữ có trong ô `khong_lam` không tính.
 

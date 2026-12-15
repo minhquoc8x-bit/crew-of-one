@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""so_do.py — SƠ ĐỒ HỆ THỐNG TỰ SINH (Duet B vòng 3 · G3): bản đồ phòng đang bật + quy trình chạy được, xuất Mermaid.
+"""so_do.py — SƠ ĐỒ HỆ THỐNG TỰ SINH (vòng 3 · G3): bản đồ phòng đang bật + quy trình chạy được, xuất Mermaid.
 
 Đọc từ khung THẬT, không vẽ tay:
   - phòng = thư mục `phong/<x>/` có AGENTS.md hoặc so.md (tên hiển thị lấy từ sinh_bang.TEN_PHONG);

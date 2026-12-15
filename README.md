@@ -187,6 +187,9 @@ Thật. Giấy phép MIT, không cần tài khoản, không thu thêm. Bạn ch�
 **Dùng Claude bản Free (không trả tiền) được không?**
 Phần chính cần Claude Code, tức gói Pro trở lên. Riêng phòng Văn phòng chạy bằng skill trên claude.ai, Claude cho dùng skill ở cả bản Free.
 
+**Claude Pro đã có Claude Code, có cả Claude Duet, cần bộ này làm gì?**
+Soát thư, nhắc lịch, làm việc trên điện thoại khi bạn vắng là việc của Claude Duet, không phải của bộ. Claude Code cho bạn đủ công cụ để tự dựng một đội AI; Bản Miễn phí là phần đội ấy dựng sẵn cho việc viết bài: luật quảng cáo theo ngành, máy chấm, AI Agent kiểm định riêng, guardrail không cho báo xong khi chưa chấm đạt. Bộ chạy trong Claude Code trên Windows, dùng chung hạn mức gói Pro với Claude, nên dùng song song được.
+
 **Có tốn hạn mức Pro không?**
 Tốn hơn một câu chat, vì AI đọc luật trước khi viết. So với tự giao việc rồi phải làm lại thì ít hơn 28% (một bài Facebook, model Sonnet, đo một lần). Phần nạp sẵn giảm 53% (trung vị 3 lần đo, model Haiku). Một gói Pro viết được bao nhiêu bài thì chưa đo. Trong Claude Code, gõ `/usage` để xem hạn mức còn lại, `/context` để xem cái gì đang chiếm chỗ.
 

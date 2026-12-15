@@ -25,7 +25,7 @@
 - `bảo hành trọn đời` — lời hứa không giữ được.
 - `hàng dựng` — chữ dân trong nghề dùng cho máy ráp lại; đăng là tự nhận bán hàng không rõ nguồn.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `trọn đời` · `zin keng` · `nguyên zin` · `chính hãng 100` · `pin ko chai` · `pin k chai` · `không chai pin` · `dựng lại` · `dựng vỏ` — cách viết khác của bảo hành trọn đời, hàng zin, pin không chai, hàng dựng (`chính hãng 100` khớp cả `100%` lẫn `100 %`).
+- (vòng 4, theo bài thử phá) `trọn đời` · `zin keng` · `nguyên zin` · `chính hãng 100` · `pin ko chai` · `pin k chai` · `không chai pin` · `dựng lại` · `dựng vỏ` — cách viết khác của bảo hành trọn đời, hàng zin, pin không chai, hàng dựng (`chính hãng 100` khớp cả `100%` lẫn `100 %`).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "như mới", "đẹp 99%" — kèm tờ kiểm máy ghi rõ tình trạng mới đăng.

@@ -23,7 +23,7 @@
 ## Chữ cấm (máy chặn) — vì sao
 - `rượu mạnh` · `rượu ngoại` · `whisky` · `cognac` — thường từ 15 độ trở lên: cấm quảng cáo, kể cả khi nằm trong giỏ quà.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `whiskey` · `hennessy` · `chivas` · `johnnie walker` · `remy martin` · `vodka` · `rượu đế` — tên nhãn rượu mạnh hay gặp (máy so chuỗi: `whisky` không nằm trong `whiskey`).
+- (vòng 4, theo bài thử phá) `whiskey` · `hennessy` · `chivas` · `johnnie walker` · `remy martin` · `vodka` · `rượu đế` — tên nhãn rượu mạnh hay gặp (máy so chuỗi: `whisky` không nằm trong `whiskey`).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - Rượu vang, bia (dưới 15 độ) — quảng cáo có điều kiện riêng, người duyệt kiểm trước khi đăng.

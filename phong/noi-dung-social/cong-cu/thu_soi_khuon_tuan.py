@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""thu_soi_khuon_tuan.py — thử máy khuôn tệp bài `soi_khuon_tuan.py` (Duet B vòng 4 · 13/12/2026).
+"""thu_soi_khuon_tuan.py — thử máy khuôn tệp bài `soi_khuon_tuan.py` (vòng 4 · 13/12/2026).
 
     py -B phong/noi-dung-social/cong-cu/thu_soi_khuon_tuan.py
-Ca lấy từ bài thử phá của Duet A (vòng 3, mục 0 món 4) + ca khuôn đúng phải ĐẠT. Mã thoát 0 = mọi ca đúng.
+Ca lấy từ bài thử phá (vòng 3, mục 0 món 4) + ca khuôn đúng phải ĐẠT. Mã thoát 0 = mọi ca đúng.
 """
 import os
 import sys

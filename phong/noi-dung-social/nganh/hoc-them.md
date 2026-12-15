@@ -23,7 +23,7 @@
 ## Chữ cấm (máy chặn) — vì sao
 - `cam kết đỗ` · `bao đậu` · `chắc chắn đỗ` · `đảm bảo điểm` — hứa kết quả không ai giữ được.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `cam kết đậu` · `bao đỗ` · `chắc đỗ` · `chắc đậu` · `100% học sinh` · `100% đỗ` · `hoàn học phí` · `không đỗ hoàn` — cách nói khác của cam kết đỗ, và lời hứa hoàn học phí theo kết quả thi.
+- (vòng 4, theo bài thử phá) `cam kết đậu` · `bao đỗ` · `chắc đỗ` · `chắc đậu` · `100% học sinh` · `100% đỗ` · `hoàn học phí` · `không đỗ hoàn` — cách nói khác của cam kết đỗ, và lời hứa hoàn học phí theo kết quả thi.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - Tên, ảnh, điểm số của học sinh — cần ba mẹ đồng ý; ⛔ đăng ảnh mặt học sinh.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""thu_tom_so_tuan.py — bài thử hai chiều cho tom_so_tuan.py (vòng đo social, Duet B vòng 3 · G6).
+"""thu_tom_so_tuan.py — bài thử hai chiều cho tom_so_tuan.py (vòng đo social, Vòng 3 · G6).
 
     py -B phong/noi-dung-social/xay-kenh/thu_tom_so_tuan.py
 Làm trong thư mục tạm. Mã thoát: 0 = mọi ca đạt · 1 = có ca trượt.

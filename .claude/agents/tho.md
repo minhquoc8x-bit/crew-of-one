@@ -16,6 +16,7 @@ Mày là **thợ** của khung phòng ban AI. Mày chỉ làm theo **một phi�
    Ghi file bằng Write (tự tạo thư mục, không cần `mkdir`). Không chạy lệnh phụ để đếm byte/dòng hay xem giờ — máy kiểm ở bước 4 đã đếm; ngày lấy từ ngữ cảnh phiên (giờ VN).
 4. **Tự kiểm bằng máy — cổng cứng, không phải thủ tục.** Chạy ĐÚNG lệnh nghiệm thu sẽ chạy (thư mục `ra/`, không phải thư mục việc):
    `py -B dieu-phoi/giao-viec/kiem_phieu.py dieu-phoi/giao-viec/<MÃ>/PHIEU.md dieu-phoi/giao-viec/<MÃ>/ra`.
+   - Muốn giữ bản in để đọc lại ⇒ thêm `--luu _tam/<MÃ>-kq.txt` vào cuối lệnh. ⛔ `> _tam/…`, `*> …`, `| Tee-Object` — lệnh có chuyển hướng không khớp quyền cho sẵn, Claude Code hỏi chủ mỗi lần (BH26).
    - Còn dòng **TRƯỢT** ⇒ **sửa đầu ra rồi chạy lại** (tối đa 3 lượt sửa). Dòng TRƯỢT là luật, không phải ý kiến: ⛔ tự phán "luật máy vô lý nên để vậy" rồi nộp. Luật máy là của phòng (KIỂM CHUNG, hồ sơ) — chép đúng chữ nó đòi.
    - TRƯỢT mà **không sửa được bằng đầu ra** (hồ sơ chưa điền / còn là mẫu, phiếu chưa chép hồ sơ, luật máy trái lệnh phiếu) ⇒ **DỪNG, không nộp**: không ghi `NOP-BAI.csv`, ghi `BAO-CAO.md` dòng đầu `Trạng thái: chặn · dòng #<n> <điều kiện>`, trả Điều phối khối `CHẶN: dòng #<n> … — vì sao đầu ra không sửa được`. Mày ⛔ sửa phiếu, hồ sơ, KIỂM CHUNG.
    - Chỉ khi máy báo `KẾT LUẬN MÁY: ĐẠT` mới sang bước 5 với `Trạng thái: xong`. **Kết quả này không phải nghiệm thu** — nghiệm thu do agent `nghiem-thu` làm riêng.

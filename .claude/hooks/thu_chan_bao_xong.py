@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""thu_chan_bao_xong.py — thử hook Stop `chan_bao_xong.py` trên một khung tạm (Duet B, 12/12/2026; thêm ca vòng 4 13/12/2026).
+"""thu_chan_bao_xong.py — thử hook Stop `chan_bao_xong.py` trên một khung tạm (12/12/2026; thêm ca vòng 4 13/12/2026).
 
     py -B .claude/hooks/thu_chan_bao_xong.py        (máy thử chạy được cả bằng python3 trên máy khác)
 
@@ -142,7 +142,7 @@ def main():
     thu("đạt mà chưa ghi nhật ký ⇒ chặn", 2, kp(bai=BAI_DAT), chua="chưa ghi nhật ký")
     thu("đạt, đã ghi nhật ký ĐẠT (máy) ⇒ cho qua", 0, kp(dong=D_DAT, bai=BAI_DAT))
     thu("trượt nhưng đã ghi nhật ký KHÔNG ĐẠT ⇒ cho qua", 0, kp(dong=D_KDAT, bai=BAI_TRUOT))
-    # vòng 4 — các lỗ Duet A món 9
+    # vòng 4 — các lỗ bài thử phá tìm ra (món 9)
     thu("X1 · dòng sổ chỉ nhắc mã (lúc giao việc, không kết luận) ⇒ vẫn chặn", 2,
         kp(dong="- 2026-12-12 · giao P01 cho agent tho · → dieu-phoi/giao-viec/P01/PHIEU.md", bai=BAI_TRUOT), chua="chưa ĐẠT")
     thu("X2 · dòng ĐẠT giả (máy chạy lại trượt) ⇒ chặn", 2, kp(dong=D_DAT, bai=BAI_TRUOT), chua="không khớp máy")
@@ -161,6 +161,28 @@ def main():
         except (OSError, NotImplementedError):
             pass
     thu("X7 · liên kết mềm hỏng trong ra/ ⇒ không làm hỏng hook, vẫn chặn", 2, lien_ket_hong)
+
+    # vòng 12 · BH26 G5: máy chấm chạy lâu (web 17,5 giây) vẫn chấm kịp; G7: lời chặn đưa sẵn lệnh ghi nhật ký
+    def cham_cham(tam):
+        dung_khung(tam)
+        them_phieu(tam, "P01", bai=BAI_DAT)
+        with open(os.path.join(tam, "dieu-phoi", "giao-viec", "kiem_phieu.py"), "w", encoding="utf-8") as f:
+            f.write("import time\ntime.sleep(19)\nprint('ĐẠT 4/4')\n")
+    thu("G5 · máy chấm chạy 19 giây ⇒ vẫn chấm xong (báo ĐẠT chưa ghi nhật ký, không 'quá hạn')", 2, cham_cham,
+        chua="chưa ghi nhật ký")
+    thu("G7 · đạt chưa ghi ⇒ lời chặn đưa sẵn lệnh `ghi_nhat_ky.py` đúng mẫu cho P01", 2, kp(bai=BAI_DAT),
+        chua='ghi_nhat_ky.py \"- ')
+    thu("G7b · trượt ⇒ lời chặn đưa sẵn lệnh ghi KHÔNG ĐẠT", 2, kp(bai=BAI_TRUOT), chua="KHÔNG ĐẠT (máy:")
+
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cbx", HOOK)
+    cbx = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cbx)
+    st = json.load(open(os.path.join(GOC_THAT, ".claude", "settings.json"), encoding="utf-8"))
+    han_hook = [h.get("timeout", 60) for m in st["hooks"]["Stop"] for h in m["hooks"] if "chan_bao_xong" in " ".join(h.get("args", []))]
+    ca.append(("G5b · hạn mỗi lần ≥ 18 giây, quỹ cả lượt + 10 giây ≤ hạn hook trong settings.json",
+               cbx.HAN_GIAY >= 18 and bool(han_hook) and cbx.TONG_GIAY + 10 <= min(han_hook) and cbx.HAN_GIAY <= cbx.TONG_GIAY,
+               "-", [f"HAN_GIAY={cbx.HAN_GIAY} TONG_GIAY={cbx.TONG_GIAY} hook={han_hook}"]))
 
     dat = sum(1 for c in ca if c[1])
     for ten, ok, ma, loi in ca:

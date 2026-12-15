@@ -24,7 +24,7 @@
 - `hàng fake` · `like auth` · `replica` · `rep 1:1` · `super fake` — chính chữ người bán hàng nhái dùng; đăng là tự nhận buôn hàng giả mạo nhãn hiệu.
 - Tên thương hiệu của hãng khác (khi không phải đại lý) ⇒ ghi vào `chu_cam_rieng` của shop.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `rep 11` · `rep1:1` · `hàng rep` · `hàng f1` · `f1 loại` · `like au` · `y hệt chính hãng` · `giống chính hãng` · `logo chuẩn` — cách gọi khác của hàng nhái.
+- (vòng 4, theo bài thử phá) `rep 11` · `rep1:1` · `hàng rep` · `hàng f1` · `f1 loại` · `like au` · `y hệt chính hãng` · `giống chính hãng` · `logo chuẩn` — cách gọi khác của hàng nhái.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "cotton 100%", "lụa tơ tằm", "vải nhập khẩu" — đúng với nhãn và hoá đơn mới ghi.

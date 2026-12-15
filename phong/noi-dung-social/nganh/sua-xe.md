@@ -24,7 +24,7 @@
 - `độ pô` · `độ đèn` — thay đổi kết cấu xe trái phép; tiệm làm hoặc quảng cáo là tiếp tay vi phạm.
 - `phụ tùng zin 100%` · `bảo hành trọn đời` — khẳng định tuyệt đối không chứng minh được.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `độ bô` · `pô độ` · `bô độ` · `lên pô` · `bi cầu` · `trợ sáng` · `zin 100` · `mãi mãi` · `vĩnh viễn` — độ xe trái phép viết cách khác, và bảo hành mãi mãi.
+- (vòng 4, theo bài thử phá) `độ bô` · `pô độ` · `bô độ` · `lên pô` · `bi cầu` · `trợ sáng` · `zin 100` · `mãi mãi` · `vĩnh viễn` — độ xe trái phép viết cách khác, và bảo hành mãi mãi.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "phụ tùng chính hãng" — chỉ ghi khi có hoá đơn của nhà phân phối.

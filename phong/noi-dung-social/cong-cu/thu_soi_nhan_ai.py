@@ -34,7 +34,7 @@ CA_NHAN = [  # (tên, văn, có lỗi?)
     ("khai AI, chữ 'hai tạo' không phải nhãn", "<!-- ảnh: ai -->\n" + THAN + " Bánh hai tạo hình.", True),
     ("khai chụp thật, không cần nhãn", "<!-- ảnh: chụp thật -->\n" + THAN, False),
     ("không khai — máy không đoán ảnh", THAN, False),
-    # vòng 4 — lỗ định dạng Duet A tìm ra (vòng 3, mục 0 món 6)
+    # vòng 4 — lỗ định dạng bài thử phá tìm ra (vòng 3, mục 0 món 6)
     ("khai lạ 'AI tạo' (ngoài 3 giá trị) ⇒ chặn", "<!-- ảnh: AI tạo -->\n" + THAN, True),
     ("khai AI, câu nhãn phủ định 'không phải ảnh AI' ⇒ chặn", "<!-- ảnh: ai -->\n" + THAN + " Ảnh thật, không phải ảnh AI đâu nha.", True),
     ("khai AI, phủ định chuyện khác + nhãn đúng ⇒ đạt", "<!-- ảnh: ai -->\n" + THAN + " Không phải người thật. Ảnh do AI tạo.", False),

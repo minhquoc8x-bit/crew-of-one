@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""soi_khuon_tuan.py — KHUÔN tệp bài: chữ nào lên Facebook thì phải nằm chỗ máy gác chữ đọc (Duet B vòng 4 · 13/12/2026).
+"""soi_khuon_tuan.py — KHUÔN tệp bài: chữ nào lên Facebook thì phải nằm chỗ máy gác chữ đọc (vòng 4 · 13/12/2026).
 
 Vì sao có máy này. Máy gác chữ `soi_bai_fb.py` chỉ đọc phần văn DƯỚI dòng `**Văn:**`, bỏ qua dòng mở đầu bằng `>` `|`
-`<!--` (đó là khung máy sinh: chú thích, bảng ảnh ứng viên). Bài thử phá của Duet A (vòng 3, mục 0 món 4) cho thấy ba cách
+`<!--` (đó là khung máy sinh: chú thích, bảng ảnh ứng viên). Bài thử phá (vòng 3, mục 0 món 4) cho thấy ba cách
 viết làm chữ cấm lọt máy gác mà vẫn lên Facebook:
   - văn viết CÙNG DÒNG với `**Văn:** [x] …`;
   - viết xong nhưng quên tick: `**Văn:** [ ] chưa viết` mà dưới vẫn có văn (máy gác coi là chưa viết, bỏ cả bài);

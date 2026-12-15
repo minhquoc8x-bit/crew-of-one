@@ -200,7 +200,7 @@ def trang_thai_ho_so(goc):
         return f"⚠️ không đọc được ({e})"
     if thieu:
         return f"còn {len(thieu)} ô chưa điền ({', '.join(k for k, _ in thieu[:6])}{'…' if len(thieu) > 6 else ''}) ⇒ {cach} trước mọi việc khác"
-    if "cau_bat_buoc" not in o:   # Duet B vòng 2: hồ sơ bản cũ — máy chấm chưa đồng bộ theo ngành
+    if "cau_bat_buoc" not in o:   # Vòng 2: hồ sơ bản cũ — máy chấm chưa đồng bộ theo ngành
         return ("ĐỦ ô nhưng hồ sơ bản cũ thiếu ô `cau_bat_buoc` ⇒ chạy bước đồng bộ máy chấm "
                 "`py -B phong/noi-dung-social/cong-cu/dong_bo_nganh.py <mã ngành> --ghi` (chữ cấm chung có điều kiện đang không được kiểm)")
     if not co_kt:

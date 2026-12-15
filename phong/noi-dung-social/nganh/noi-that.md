@@ -24,7 +24,7 @@
 - `gỗ nguyên khối` — gọi ván ghép, MDF là nguyên khối là sai chất liệu; xưởng đóng gỗ nguyên khối thật thì bỏ chữ này khỏi ô.
 - `chống mối mọt vĩnh viễn` · `bảo hành trọn đời` · `không độc hại 100%` — lời hứa tuyệt đối không giữ được.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `nguyên tấm` · `mối mọt không` · `không bao giờ mối` · `vĩnh viễn` · `không độc hại` · `an toàn tuyệt đối` — cách nói khác của gỗ nguyên khối, chống mối vĩnh viễn, không độc hại (bỏ số `100%` cho khớp mọi cách viết).
+- (vòng 4, theo bài thử phá) `nguyên tấm` · `mối mọt không` · `không bao giờ mối` · `vĩnh viễn` · `không độc hại` · `an toàn tuyệt đối` — cách nói khác của gỗ nguyên khối, chống mối vĩnh viễn, không độc hại (bỏ số `100%` cho khớp mọi cách viết).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "chống ẩm", "chống trầy" — đúng với loại ván, lớp phủ thật mới ghi.

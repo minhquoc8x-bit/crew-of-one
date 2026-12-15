@@ -20,16 +20,16 @@ set "PYTHONDONTWRITEBYTECODE=1"
 set "PYTHONUTF8=1"
 where claude >nul 2>nul
 if errorlevel 1 (
-  echo [LOI] Chua cai Claude Code - lenh "claude" khong co tren may.
-  echo       Cai theo huong dan: https://code.claude.com/docs  roi bam lai MO.bat
+  echo [LỖI] Chưa cài Claude Code - lệnh "claude" không có trên máy.
+  echo       Cài theo hướng dẫn: https://code.claude.com/docs  rồi bấm lại MO.bat
   pause
   exit /b 1
 )
 where py >nul 2>nul
 if errorlevel 1 (
-  echo [LOI] Khong thay lenh "py" ^(Python cho Windows^).
-  echo       Hook chan cua khung dong cua khi khong chay duoc: thieu "py" thi MOI cong cu cua Claude Code bi chan.
-  echo       Python ban Microsoft Store KHONG co "py". Cai Python tu https://www.python.org/downloads/ ^(tick "py launcher"^) roi bam lai MO.bat
+  echo [LỖI] Không thấy lệnh "py" ^(Python cho Windows^).
+  echo       Hook chặn của khung đóng cửa khi không chạy được: thiếu "py" thì MỌI công cụ của Claude Code bị chặn.
+  echo       Python bản Microsoft Store KHÔNG có "py". Cài Python từ https://www.python.org/downloads/ ^(tick "py launcher"^) rồi bấm lại MO.bat
   pause
   exit /b 1
 )

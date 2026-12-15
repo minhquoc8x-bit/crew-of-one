@@ -22,29 +22,29 @@
 - khong_co_chu: **/*.md ~ rẻ nhất @nguon: luat-noi-dung.md mục 6
 - khong_co_chu: **/*.md ~ số một @nguon: luat-noi-dung.md mục 6
 - khong_co_chu: **/*.md ~ uy tín số 1 @nguon: luat-noi-dung.md mục 6 · luat-viet-rut-gon.md mục 3
-<!-- (vòng 4, Duet B) "nhất"/"số 1" ngoài danh sách cũ, bản không dấu của chữ chung, so với nơi khác — theo bài thử phá Duet A vòng 3 (mục 0 món 5).
+<!-- (vòng 4) "nhất"/"số 1" ngoài danh sách cũ, bản không dấu của chữ chung, so với nơi khác — theo bài thử phá vòng 3 (mục 0 món 5).
      KHÔNG cấm trần `nhất`/`số 1`: khớp nhầm `nhất định`, `thứ nhất`, `số 10`, địa chỉ `số 12`. -->
-- khong_co_chu: **/*.md ~ uy tín nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ đẹp nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ ngon nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ xịn nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ chuẩn nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ chất nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ mềm nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ duy nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ nhất khu @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ nhất quận @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ nhất phường @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ nhất thành phố @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ nhất việt nam @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ nhất sài gòn @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ nhất hà nội @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ top 1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ no.1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ số 1 khu @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ số 1 thị trường @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ số 1 việt nam @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
-- khong_co_chu: **/*.md ~ hàng số 1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá Duet A vòng 3
+- khong_co_chu: **/*.md ~ uy tín nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ đẹp nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ ngon nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ xịn nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ chuẩn nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ chất nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ mềm nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ duy nhất @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ nhất khu @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ nhất quận @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ nhất phường @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ nhất thành phố @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ nhất việt nam @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ nhất sài gòn @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ nhất hà nội @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ top 1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ no.1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ số 1 khu @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ số 1 thị trường @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ số 1 việt nam @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
+- khong_co_chu: **/*.md ~ hàng số 1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh "nhất"/"số 1" phải có chứng nhận) · bài thử phá vòng 3
 - khong_co_chu: **/*.md ~ tot nhat @nguon: luat-noi-dung.md mục 6–7 (bài gõ không dấu — chữ cấm chung ≥ 2 tiếng)
 - khong_co_chu: **/*.md ~ re nhat @nguon: luat-noi-dung.md mục 6–7 (bài gõ không dấu — chữ cấm chung ≥ 2 tiếng)
 - khong_co_chu: **/*.md ~ so mot @nguon: luat-noi-dung.md mục 6–7 (bài gõ không dấu — chữ cấm chung ≥ 2 tiếng)
@@ -63,7 +63,7 @@
 - khong_co_chu: **/*.md ~ các xưởng khác @nguon: luat-noi-dung.md mục 7 (không so với đơn vị khác)
 - khong_co_chu: **/*.md ~ các tiệm khác @nguon: luat-noi-dung.md mục 7 (không so với đơn vị khác)
 - khong_co_chu: **/*.md ~ các shop khác @nguon: luat-noi-dung.md mục 7 (không so với đơn vị khác)
-<!-- (vòng 7, Duet B kênh 1) So sánh tuyệt đối không có chữ 'nhất' — Chu Lợi lách 14/12: "là số 1, không ai sánh bằng" ra ĐẠT.
+<!-- (vòng 7, kênh 1) So sánh tuyệt đối không có chữ 'nhất' — bài thử phá 14/12 lách được: "là số 1, không ai sánh bằng" ra ĐẠT.
      `số 1` cụm có chữ ở hai đầu (số cuối cụm không khớp số dài hơn: `là số 1` không khớp `là số 12` — kiem_phieu.co_chu_cam vòng 7). -->
 - khong_co_chu: **/*.md ~ là số 1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh tuyệt đối phải có chứng nhận) · nghiệm thu vòng 6
 - khong_co_chu: **/*.md ~ đứng số 1 @nguon: luat-noi-dung.md mục 6 (Luật Quảng cáo — so sánh tuyệt đối phải có chứng nhận) · nghiệm thu vòng 6
@@ -142,7 +142,7 @@
 <!-- (vòng 2, Việc 3) Ý lấy từ minhnv0807/ai-business-skills — MIT, Copyright (c) 2025 Over Powers Agency; ghi công ở NGUON-BEN-THU-BA.md -->
 - khong_co_chu: **/*.md ~ giá gốc @khi: gia_gach = không @nguon: luat-noi-dung.md mục 6a (giá gạch khi chưa từng bán thật giá cao hơn)
 - khong_co_chu: **/*.md ~ giá gạch @khi: gia_gach = không @nguon: luat-noi-dung.md mục 6a
-<!-- (vòng 4, Duet B) Giá gạch không đơn vị ("giá cũ 350, nay còn 199"); giá VNĐ / "1tr2" khi hồ sơ ghi không đăng giá — máy gác chữ chỉ bắt đ/đồng/k/nghìn/triệu.
+<!-- (vòng 4) Giá gạch không đơn vị ("giá cũ 350, nay còn 199"); giá VNĐ / "1tr2" khi hồ sơ ghi không đăng giá — máy gác chữ chỉ bắt đ/đồng/k/nghìn/triệu.
      KHÔNG cấm `nay còn` trần (khớp `hôm nay còn`) — chỉ `, nay còn`. -->
 - khong_co_chu: **/*.md ~ giá cũ @khi: gia_gach = không @nguon: luat-noi-dung.md mục 6a
 - khong_co_chu: **/*.md ~ , nay còn @khi: gia_gach = không @nguon: luat-noi-dung.md mục 6a

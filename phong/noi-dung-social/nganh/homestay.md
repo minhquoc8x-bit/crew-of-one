@@ -24,7 +24,7 @@
 - `chuẩn 5 sao` · `chuẩn 4 sao` — hạng sao chỉ ghi khi đã được xếp hạng; homestay có hạng thật thì ghi đúng hạng và bỏ chữ đó khỏi ô.
 - `không cần khai báo tạm trú` · `không cần giấy tờ` — mời khách lách quy định thông báo lưu trú.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `5*` · `4*` · `khách sạn 5 sao` · `tiêu chuẩn 5` · `không cần cccd` · `không cần căn cước` · `không cần cmnd` · `không cần khai báo` — tự xếp sao (kể cả ký hiệu `5*`) và lời mời bỏ khai báo lưu trú.
+- (vòng 4, theo bài thử phá) `5*` · `4*` · `khách sạn 5 sao` · `tiêu chuẩn 5` · `không cần cccd` · `không cần căn cước` · `không cần cmnd` · `không cần khai báo` — tự xếp sao (kể cả ký hiệu `5*`) và lời mời bỏ khai báo lưu trú.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "view săn mây", "gần trung tâm" — đúng thực tế mới ghi; ghi khoảng cách thật.

@@ -24,4 +24,5 @@ Lệnh này ĐỦ luật cho một vòng giao việc (bản đầy đủ: `dieu-
    - `ĐẠT` ⇒ tự mở file đầu ra để nhìn các mục `CẦN MẮT`, rồi ghi **một dòng** nhật ký bằng máy (chỉ Điều phối được chạy — hook chặn agent con):
      `py -B dieu-phoi/giao-viec/ghi_nhat_ky.py "- YYYY-MM-DD · <MÃ> <việc> · agent tho · ĐẠT (máy: đạt N/N; mắt: …) · → dieu-phoi/giao-viec/<MÃ>/BAO-CAO.md"`
      (việc thuộc một phòng: thêm `--so phong/<phòng>/so.md`).
+     ⛔ Edit sổ để thêm dòng nhật ký (hook chặn — mỗi Edit là một lần chủ bị hỏi quyền); ⛔ `kiem_phieu.py … > _tam/…` — cần giữ bản in thì thêm `--luu _tam/<MÃ>-kq.txt`; ⛔ viết máy chấm riêng trong `_tam/` (chủ bị hỏi quyền, máy không được kiểm).
    - Báo chủ ≤ 6 dòng: việc · kết quả kiểm định (máy) · việc đẻ ra. **Lời nói với chủ:** từ ngữ theo bảng 🗣️ `AGENTS.md` mục 0 — tự xưng AI Agent điều phối; agent `tho` = AI Agent chuyên môn, agent `nghiem-thu` = AI Agent kiểm định, phiếu = brief giao việc, nghiệm thu = kiểm định (⛔ nói "thợ", "phiếu", "nghiệm thu", "Điều phối" trơn).

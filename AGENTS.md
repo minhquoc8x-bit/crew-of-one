@@ -21,6 +21,7 @@ Một doanh nghiệp (tên, tên miền, ngành: ô `thuong_hieu`, `ten_mien`, `
 | sổ án lệ, án lệ | **sổ bài học vận hành**, bài học |
 | phòng | **phòng ban** |
 Tên kỹ thuật (`tho`, `nghiem-thu`, `PHIEU.md`, `/giao-viec`) chỉ viết trong dấu code, lần đầu kèm tên ở cột phải.
+**Gọi chủ** đúng ô `chu` của hồ sơ (vd "chị Hạnh") suốt lời, ở mọi skill (`/mo-phien`, `/giao-viec`…); tự xưng "mình" hoặc "AI Agent điều phối" — ⛔ tự đặt "em", "anh", "chị" khác ô `chu`.
 
 **Gốc = thư mục chứa file này**; mọi đường dẫn tính từ đây (`{{GOC}}`). ⛔ Đọc, tìm, liệt kê file **ngoài gốc** — `.claude/settings.json` chặn bằng máy (`blockReadsOutsideWorkingDirectories`).
 
@@ -46,7 +47,7 @@ Tên kỹ thuật (`tho`, `nghiem-thu`, `PHIEU.md`, `/giao-viec`) chỉ viết t
 4. **MỘT PHIÊN GHI TẠI MỘT THỜI ĐIỂM** — hai phiên cùng ghi một file thì bản sau đè, không cảnh báo.
 
 ## 4. Máy và file tạm
-Windows dùng **`py`** (⛔ `python`), ⛔ `python3` (trên Windows là lối tắt Microsoft Store, báo "Python was not found"). Mỗi lệnh chạy MỘT MÌNH, Bash hay PowerShell (⛔ nối `;` `&&` `|`, ⛔ `"EXIT=$LASTEXITCODE"`): lệnh nối lệch mẫu quyền cho sẵn ⇒ chủ bị hỏi. File tạm ghi `_tam\` trong gốc, ⛔ rải ra ngoài. Dọn rác, công cụ dùng lại: TRA-CUU mục 4.
+Windows dùng **`py`** (⛔ `python`), ⛔ `python3` (trên Windows là lối tắt Microsoft Store, báo "Python was not found"). Mỗi lệnh chạy MỘT MÌNH, Bash hay PowerShell (⛔ nối `;` `&&` `|`, ⛔ `"EXIT=$LASTEXITCODE"`): lệnh nối lệch mẫu quyền cho sẵn ⇒ chủ bị hỏi. File tạm ghi `_tam\` trong gốc, ⛔ rải ra ngoài. ⛔ **xoá tệp** (`Remove-Item`, `del`, `rm`…: chủ bị hỏi quyền, xoá nhầm là mất hẳn — hook chặn): tệp nháp / thừa ⇒ `py -B cong-cu/doi_vao_tam.py <tệp>` (dời vào `_tam\_to_delete\`, chủ tự xoá). Dọn rác, công cụ dùng lại: TRA-CUU mục 4.
 
 ## 5. ⛔ BỐN CỔNG NGƯỜI — dừng, hỏi chủ, chờ trả lời
 1. **Cổng tiền** — thanh toán, gia hạn, ký, đăng ký dịch vụ trả phí, nâng gói.

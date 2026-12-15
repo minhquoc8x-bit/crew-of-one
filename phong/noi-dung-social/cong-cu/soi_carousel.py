@@ -4,7 +4,7 @@
 
 Ý lấy từ minhnv0807/ai-business-skills (giấy phép MIT, Copyright (c) 2025 Over Powers Agency), skill
 `43-carousel-instagram-linkedin`: mạch Mở → Vấn đề → Điều mới → Cách làm → Bằng chứng → Lời mời, mỗi trang ít chữ,
-tên ở trang đầu và trang cuối. Danh sách LẤY của Duet A, món 11. Viết lại từ đầu cho MNMD, không chép mã của họ.
+tên ở trang đầu và trang cuối. Danh sách LẤY (nghiên cứu đối thủ), món 11. Viết lại từ đầu cho MNMD, không chép mã của họ.
 Ghi công: NGUON-BEN-THU-BA.md. Luật: `phong/noi-dung-social/luat-noi-dung.md` mục 8a.
 
 Quy ước tệp: `carousel-<n>.md`, mỗi trang một tiêu đề `## Trang <số>` (hoặc `## Slide <số>`), chữ trên ảnh nằm dưới.

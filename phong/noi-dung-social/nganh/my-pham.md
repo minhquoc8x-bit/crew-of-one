@@ -26,7 +26,7 @@
 - `điều trị` · `đặc trị` · `chữa khỏi` — ba chữ của dòng "Mỹ phẩm" trong `luat-noi-dung.md` mục 6: biến mỹ phẩm thành thuốc.
 - `hết mụn vĩnh viễn` · `trị nám` — công dụng chữa bệnh da, mỹ phẩm không được nhận.
 - Chữ cấm riêng của từng shop (vd "hàng auth 100%" khi không có giấy tờ) ⇒ ô `chu_cam_rieng`.
-- (vòng 4, theo bài thử phá của Duet A) `sạch mụn` · `vĩnh viễn` · `bay nám` · `hết nám` · `mờ nám` · `trị thâm` · `dứt điểm` · `bật tone` — công dụng điều trị/hiệu quả tuyệt đối viết bằng chữ khác (`trị nám` không khớp `trị thâm nám`).
+- (vòng 4, theo bài thử phá) `sạch mụn` · `vĩnh viễn` · `bay nám` · `hết nám` · `mờ nám` · `trị thâm` · `dứt điểm` · `bật tone` — công dụng điều trị/hiệu quả tuyệt đối viết bằng chữ khác (`trị nám` không khớp `trị thâm nám`).
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "trắng da", "giảm thâm", "se khít lỗ chân lông" — chỉ ghi khi đúng công dụng trên giấy `Phiếu công bố`.

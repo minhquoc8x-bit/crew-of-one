@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""kiem_may.py — kiểm máy người mua MỘT lệnh, nói tiếng Việt, mỗi chỗ hỏng kèm cách sửa (Duet B vòng 7 kênh 2 · 14/12/2026).
+"""kiem_may.py — kiểm máy người mua MỘT lệnh, nói tiếng Việt, mỗi chỗ hỏng kèm cách sửa (vòng 7 kênh 2 · 14/12/2026).
 
 Người mua không gõ lệnh này: bấm đúp `KIEM-MAY.bat` ở gốc khung. Máy KHÔNG cài gì, KHÔNG sửa gì ngoài `_tam/kiem-may.txt`,
 KHÔNG gọi mạng (trừ bước 3 dưới đây, khi người mua gõ C để đồng ý).
@@ -144,17 +144,23 @@ def kiem_khoa_tai_ve():
     if not WIN:
         ghi(TIN, "Khoá tải về", "bỏ qua (không phải Windows)")
         return
-    bi = []
-    for r in ("MO.bat", "KIEM-MAY.bat", ".claude/hooks/chan_loi_khai.py", "cong-cu/quet_khoa.py"):
-        p = os.path.join(GOC, r)
-        try:
-            with open(p + ":Zone.Identifier", encoding="utf-8", errors="replace") as f:
-                if "ZoneId=3" in f.read():
-                    bi.append(r)
-        except OSError:
-            pass
+    # (vòng 10 · BH25 K11) đếm MỌI tệp của khung (trước chỉ đếm 4 tệp gốc ⇒ báo "4 tệp" khi cả 590 tệp mang dấu)
+    bi, tong = [], 0
+    for g, ds, fs in os.walk(GOC):
+        ds[:] = [d for d in ds if d not in ("_tam", ".git", "node_modules", "__pycache__")]
+        for f in fs:
+            if ":" in f:                  # luồng phụ (máy thử ngoài Windows ghi `tệp:Zone.Identifier` thành tệp thường)
+                continue
+            tong += 1
+            p = os.path.join(g, f)
+            try:
+                with open(p + ":Zone.Identifier", encoding="utf-8", errors="replace") as fz:
+                    if re.search(r"ZoneId\s*=\s*[34]", fz.read()):
+                        bi.append(os.path.relpath(p, GOC).replace(os.sep, "/"))
+            except OSError:
+                pass
     if bi:
-        ghi(CANH, "Khoá tải về", f"{len(bi)} tệp còn dấu 'tải từ Internet' (vd {bi[0]}) — Windows sẽ hiện \"Windows protected your PC\"",
+        ghi(CANH, "Khoá tải về", f"{len(bi)}/{tong} tệp còn dấu 'tải từ Internet' (vd {bi[0]}) — Windows sẽ hiện \"Windows protected your PC\"",
             f"Mở PowerShell, dán: Get-ChildItem -LiteralPath \"{GOC}\" -Recurse | Unblock-File", "L02")
     else:
         ghi(OK, "Khoá tải về", "không còn dấu 'tải từ Internet'")
@@ -405,7 +411,15 @@ def main(argv=None):
     ap.add_argument("--chay-thu", action="store_true", help="chạy thử một việc nhỏ thật (0 lượt Claude)")
     ap.add_argument("--claude", action="store_true", help="kèm --chay-thu: nhờ Claude Code chạy việc nhỏ (tốn ~1 lượt nhỏ)")
     ap.add_argument("--mo", action="store_true", help="bản gọn cho MO.bat: chỉ in lỗi chặn")
+    ap.add_argument("--thieu-node", action="store_true",
+                    help="(vòng 10 · BH25 K10) nút .bat của bot không thấy Node: in thông báo CÓ DẤU rồi thoát mã 7 "
+                         "(mã riêng: .bat biết Python đã in xong; Python hỏng thì .bat in bản không dấu)")
     a = ap.parse_args(argv)
+    if a.thieu_node:
+        print("\nDỪNG — máy chưa có Node.js (cần bản 18 trở lên), nút này không chạy được.\n"
+              "       Cài bản LTS ở https://nodejs.org, mở lại cửa sổ rồi bấm đúp lại nút này.\n"
+              "       Kiểm cả máy: bấm đúp KIEM-MAY.bat ở gốc khung.\n")
+        return 7
     if not a.mo:
         print(f"Kiểm máy cho thư mục: {GOC}\n")
     kiem_python()

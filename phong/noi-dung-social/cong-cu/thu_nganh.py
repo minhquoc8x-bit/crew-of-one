@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-thu_nganh.py — CA THỬ THEO NGÀNH cho cổng gác `soi_bai_fb.py` (Duet B · 12/12/2026).
+thu_nganh.py — CA THỬ THEO NGÀNH cho cổng gác `soi_bai_fb.py` (12/12/2026).
 
 Mỗi ngành có MỘT tệp luật `phong/noi-dung-social/nganh/<mã>.md`. Phần "## Máy đọc" của tệp đó khai:
   - ho_so_mau: vi-du-ho-so/ho-so-<...>.md        hồ sơ shop HƯ CẤU của ngành (ô la_ho_so_mau: có)

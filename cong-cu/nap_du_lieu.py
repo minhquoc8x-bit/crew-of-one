@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-nap_du_lieu.py — NẠP DỮ LIỆU CỦA BẠN vào HO-SO-DOANH-NGHIEP.md rồi ĐỒNG BỘ MÁY CHẤM (Bản Miễn phí · Duet B vòng 2).
+nap_du_lieu.py — NẠP DỮ LIỆU CỦA BẠN vào HO-SO-DOANH-NGHIEP.md rồi ĐỒNG BỘ MÁY CHẤM (Bản Miễn phí · vòng 2).
 
 Lệnh `/nap-du-lieu` dùng máy này. AI Agent điều phối hỏi bạn MỘT lượt (hoặc đọc tài liệu bạn đưa), ghi lời bạn vào
 một tệp, chuyển thành `o.json`, rồi máy ghi hồ sơ. AI không sửa tay hồ sơ — máy ghi thì máy kiểm được:
@@ -15,8 +15,9 @@ một tệp, chuyển thành `o.json`, rồi máy ghi hồ sơ. AI không sửa 
       (điền ô khuyen_cao = khối khuyến cáo, tự kiểm bằng bài thử của ngành, ghi lại vào DONG-BO-MAY-CHAM.md).
       Từ chối (không ghi gì) khi: ô lạ · ô nhiều dòng · còn chữ {{...}} · có email/số điện thoại/dãy số dài ·
       thương hiệu không có NGUYÊN VĂN trong lời bạn.
-      Vòng 4 (bài thử phá của Duet A) — từ chối thêm khi:
-      · lời bạn có chữ của một ngành luật chặt (dòng `tu_khoa:` của tệp ngành) mà nganh_ma không phải ngành đó.
+      Vòng 4 (bài thử phá) — từ chối thêm khi:
+      · lời bạn có chữ của một ngành luật chặt (dòng `tu_khoa:` của tệp ngành) mà nganh_ma không phải ngành đó;
+        vòng 12: cả ngành luật chặt CHƯA có tệp ngành (y tế, nha khoa, thuốc — bảng mục 6 luat-noi-dung.md).
         Shop hai ngành ⇒ "nganh_ma": "<chính> + <phụ>": đồng bộ theo ngành chính, chữ cấm ngành phụ chép vào chu_cam_rieng;
       · luat_quang_cao_rieng 'có' mà không có nganh_ma và chu_cam_nganh 'không';
       · xung_ho_cam / chu_cam_rieng có mục MỘT tiếng ngắn (vd `em` — máy so chuỗi con nên khớp cả "thêm", "kem");
@@ -120,7 +121,7 @@ def tach(v):
     return [x.strip() for x in (v or "").split("·") if x.strip()]
 
 
-# Vòng 5 kênh 1 (Duet A K1, K2, K4): chủ shop trả lời "Không có." / "Không." / "chưa có gì" cho ô danh sách. Trước đây
+# Vòng 5 kênh 1 (ca K1, K2, K4): chủ shop trả lời "Không có." / "Không." / "chưa có gì" cho ô danh sách. Trước đây
 # máy ghi NGUYÊN chữ đó ⇒ "không có" thành CHỮ CẤM (mọi bài có "không có" bị chặn oan), cau_bat_buoc "không có" thành
 # câu luật (bài nào cũng bị đòi khối khuyến cáo). Ô danh sách nhận các câu này = trống, máy ghi chuẩn `không`.
 O_DANH_SACH = ("chu_cam_rieng", "xung_ho_cam", "chu_cam_nganh", "cau_bat_buoc", "khuyen_cao_khi")
@@ -142,22 +143,45 @@ def tu_khoa_nganh():
     return ra
 
 
+def nganh_chat_chua_tep():
+    """(vòng 12 G4) [(ngành, [từ khoá], [chữ cấm])] — dòng bảng mục 6 `luat-noi-dung.md` của ngành LUẬT CHẶT (có chữ cấm,
+    hoặc cột 'Điều cần biết' ghi «cấm quảng cáo») mà CHƯA có tệp ngành mang luật đó (y tế, nha khoa, thuốc…). Bỏ: dòng có
+    tệp ngành chứa đủ chữ cấm; từ khoá thuộc `tu_khoa:`/chứa từ khoá của một tệp ngành; từ khoá là chữ cấm của một tệp ngành
+    (vd `chữa bệnh` — ngành bánh được dặn chặn chữ này); từ khoá MỘT tiếng (`răng`, `bia` khớp nhầm; giữ chữ Latinh ≥ 5 ký tự như `implant`)."""
+    p = os.path.join(os.path.dirname(NGANH), "luat-noi-dung.md")
+    m = re.search(r"^## 6\..*?(?=^## 7\.|\Z)", doc(p).replace("\r\n", "\n"), re.M | re.S) if os.path.isfile(p) else None
+    tep = [may_doc_nganh(x) for x in ma_nganh()]
+    tk_tep = {nfc(w).lower() for md in tep for w in tach(md.get("tu_khoa"))}
+    cam_tep = [{nfc(w).lower() for w in tach(md.get("chu_cam_nganh"))} for md in tep]
+    bo = tk_tep.union(*cam_tep)
+    ra = []
+    for ln in (m.group(0) if m else "").splitlines():
+        cot = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cot) != 5 or cot[0] in ("Ngành", "") or set(cot[0]) <= set("-: ") or cot[1].startswith("—"):
+            continue
+        cc = [] if cot[3].startswith("—") else [x.strip() for x in cot[3].split(" · ") if x.strip()]
+        ccl = {nfc(c).lower() for c in cc}
+        if (not cc and "cấm quảng cáo" not in cot[2].lower()) or (cc and any(ccl <= c for c in cam_tep)):
+            continue
+        tk = [w for w in (nfc(x.strip()).lower() for x in cot[1].split(" · ")) if w and w not in bo
+              and (" " in w or (w.isascii() and len(w) >= 5))   # `bia`, `răng` một tiếng ⇒ khớp nhầm
+              and not any(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", w) for t in tk_tep)]
+        if tk:
+            ra.append((cot[0], tk, cc))
+    return ra
+
+
 def co_chu(chu, van):
     return re.search(r"(?<!\w)%s(?!\w)" % re.escape(chu.lower()), van) is not None
 
 
 def kiem_mot_tieng(k, v):
     """xung_ho_cam / chu_cam_rieng: mục một tiếng ngắn (≤ 4 chữ cái) khớp chuỗi con nhầm ('em' ⊂ 'thêm', 'kem').
-    Vòng 5 kênh 1 (Duet A X1, X2): tách cả `,` `;` `/` và bỏ dấu câu đầu/cuối mục trước khi xét — `em, anh`, `em.`
-    trước đây qua luật này."""
-    if k not in ("xung_ho_cam", "chu_cam_rieng") or la_trong(v):
+    Vòng 5 kênh 1 (ca X1, X2): tách cả `,` `;` `/` và bỏ dấu câu đầu/cuối mục trước khi xét — `em, anh`, `em.`
+    trước đây qua luật này. Vòng 10 (BH25 K4): luật chuyển vào `kiem_phieu.loi_mot_tieng` — một chỗ cho cả `/khoi-tao`."""
+    if la_trong(v):
         return []
-    muc = [re.sub(r"^[\W_]+|[\W_]+$", "", x) for x in re.split(r"[·,;/]", v)]
-    ngan = [x for x in muc if x and " " not in x and x.isalpha() and len(x) <= 4]
-    if not ngan:
-        return []
-    return ["ô %s: mục một tiếng %s — máy so CHUỖI CON nên chữ ngắn khớp cả chữ khác (`em` khớp \"thêm\", \"kem\"); "
-            "ghi cụm hai tiếng trở lên theo đúng cách chủ dặn, vd `em gửi · em ơi · bên em`" % (k, ", ".join("`%s`" % x for x in ngan))]
+    return KP.loi_mot_tieng(k, v)
 
 
 def o_mau():
@@ -241,12 +265,12 @@ def ghi(o_moi, xoa_mau=False):
 
 
 def kiem_nganh(o_moi, o_cu, tl, ma, phu, cac_ma, sai_ma):
-    """Vòng 4: chọn sai ngành / ngành ghép / luật có mà không có chữ cấm (Duet A: nap-sai-nganh, nap-nganh-ghep,
+    """Vòng 4: chọn sai ngành / ngành ghép / luật có mà không có chữ cấm (ca thử: nap-sai-nganh, nap-nganh-ghep,
     nap-luat-co-ma-khong-chu). Chỉ là so chữ — ngành không có dòng tu_khoa thì máy không biết."""
     loi = []
     lay = lambda k: nfc(str(o_moi.get(k, o_cu.get(k, "")) or "")).strip()  # noqa: E731
     van = " ".join([tl, lay("nganh").lower(), lay("san_pham_dich_vu").lower()])
-    # vòng 5 kênh 1 (Duet A T3): chữ viết tắt có dấu chấm `T.P.C.N` ⇒ thêm bản bỏ chấm để so tu_khoa
+    # vòng 5 kênh 1 (ca T3): chữ viết tắt có dấu chấm `T.P.C.N` ⇒ thêm bản bỏ chấm để so tu_khoa
     van += " " + re.sub(r"(?<!\w)(?:\w\.){2,}\w?\.?", lambda m: m.group(0).replace(".", "") + " ", van)
     khong_lam = lay("khong_lam").lower()
     for x, tk in tu_khoa_nganh().items():
@@ -258,6 +282,18 @@ def kiem_nganh(o_moi, o_cu, tl, ma, phu, cac_ma, sai_ma):
                        "Đúng ngành đó ⇒ \"nganh_ma\": \"%s\"; bán cả hai ⇒ \"nganh_ma\": \"<ngành có câu bắt buộc> + <ngành kia>\" "
                        "(nganh/README.md); chủ nói rõ KHÔNG bán ⇒ ghi vào ô khong_lam"
                        % (x, " · ".join(trung), " + ".join(cac_ma) or "trống", x))
+    # vòng 12 G4: ngành luật chặt CHƯA có tệp ngành (y tế, nha khoa, thuốc…) — không có nganh_ma để chọn
+    co_luat = lay("luat_quang_cao_rieng").lower().startswith("có")
+    da_cam = {nfc(x).lower() for x in tach(lay("chu_cam_nganh")) + tach(lay("chu_cam_rieng"))}
+    for ten, tk, cc in nganh_chat_chua_tep():
+        trung = [w for w in tk if co_chu(w, van) and w not in khong_lam]
+        thieu = [c for c in cc if nfc(c).lower() not in da_cam]
+        if trung and not (co_luat and not thieu):
+            loi.append("SAI NGÀNH? lời chủ có chữ của ngành luật chặt «%s» (%s) — khung CHƯA có tệp luật cho ngành này "
+                       "(không có nganh_ma để chọn) nên máy chấm không biết chữ cấm riêng. Đúng ngành đó ⇒ ghi "
+                       "luat_quang_cao_rieng 'có: … (nguồn: …)'%s, mọi bài qua người phụ trách pháp lý (luat-noi-dung.md "
+                       "mục 6); chủ nói rõ KHÔNG bán ⇒ ghi vào ô khong_lam"
+                       % (ten, " · ".join(trung), (" + chu_cam_rieng chứa: " + " · ".join(thieu)) if thieu else ""))
     if phu and not sai_ma:
         co_cau = [x for x in cac_ma if (may_doc_nganh(x).get("cau_bat_buoc") or "không").lower() not in KHONG]
         if len(co_cau) > 1:
@@ -274,7 +310,7 @@ def kiem_nganh(o_moi, o_cu, tl, ma, phu, cac_ma, sai_ma):
 
 
 def kiem_mau(o_moi, o_cu, xoa_mau, phan):
-    """Vòng 4: hồ sơ chép từ hồ sơ mẫu (Duet A: nap-im-la-mau, nap-con-o-mau)."""
+    """Vòng 4: hồ sơ chép từ hồ sơ mẫu (ca thử: nap-im-la-mau, nap-con-o-mau)."""
     loi = []
     if (o_cu.get("la_ho_so_mau") or "").strip().lower().startswith("có") and not xoa_mau:
         loi.append("hồ sơ này còn là HỒ SƠ MẪU (dòng la_ho_so_mau: có) — shop hư cấu, máy chặn mọi bài. Hỏi chủ đủ các ô "

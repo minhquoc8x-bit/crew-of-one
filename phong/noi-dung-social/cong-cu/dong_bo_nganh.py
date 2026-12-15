@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-dong_bo_nganh.py — ĐỒNG BỘ MÁY CHẤM THEO DỮ LIỆU CỦA KHÁCH (Duet B vòng 2 · 12/12/2026).
+dong_bo_nganh.py — ĐỒNG BỘ MÁY CHẤM THEO DỮ LIỆU CỦA KHÁCH (vòng 2 · 12/12/2026).
 
 Máy chấm (`soi_bai_fb.py`, `dieu-phoi/giao-viec/kiem_phieu.py`) KHÔNG biết ngành nào. Nó chỉ đọc hai chỗ:
 chữ cấm chung ở `KIEM-CHUNG.md` và ô của `HO-SO-DOANH-NGHIEP.md`. Máy này sinh phần ô ngành của hồ sơ từ
@@ -25,7 +25,7 @@ tệp ngành `phong/noi-dung-social/nganh/<mã>.md` + hồ sơ đang có, để 
   5b. (vòng 2, Việc 3) Khách gõ không dấu: mỗi chữ cấm ngành có dấu, từ hai tiếng trở lên, thêm bản KHÔNG DẤU
      (`chữa bệnh` ⇒ `chua benh`) — máy chấm so chuỗi, bài viết không dấu lọt hết chữ cấm. Một tiếng thì không thêm
      (bản không dấu của một tiếng trùng chữ thường quá nhiều). Ý từ coreyhaines31/marketingskills (MIT), danh sách LẤY
-     của Duet A món 9 — ghi công ở NGUON-BEN-THU-BA.md.
+     của nghiên cứu đối thủ, món 9 — ghi công ở NGUON-BEN-THU-BA.md.
   6. `--ghi`: sửa đúng bốn dòng `chu_cam_nganh`, `cau_bat_buoc`, `khuyen_cao`, `khuyen_cao_khi` của hồ sơ và ghi lại đã đổi gì vào
      `DONG-BO-MAY-CHAM.md` ở gốc khung (cho chủ shop đọc). Không `--ghi` ⇒ chỉ in, không đổi tệp nào.
 

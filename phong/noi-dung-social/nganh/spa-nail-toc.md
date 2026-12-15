@@ -25,7 +25,7 @@
 - `tiêm filler` · `tiêm botox` · `căng chỉ` — dịch vụ xâm lấn, chỉ bệnh viện, phòng khám được làm (Nghị định 96/2023 Điều 40 khoản 12).
 - `điều trị` · `trị mụn` · `trị nám` — biến dịch vụ làm đẹp thành khám chữa bệnh.
 - Chữ cấm riêng của từng shop (lời hứa không giữ được) ⇒ ô `chu_cam_rieng`, không ghi ở đây.
-- (vòng 4, theo bài thử phá của Duet A) `filler` · `botox` · `bằng chỉ` · `luồn chỉ` · `cấy chỉ` · `trẻ ra` · `hết mụn` · `sau 1 liệu trình` · `sau một liệu trình` · `trị thâm` — thủ thuật xâm lấn (chỉ cơ sở y tế được làm) và lời hứa hết mụn/trẻ ra.
+- (vòng 4, theo bài thử phá) `filler` · `botox` · `bằng chỉ` · `luồn chỉ` · `cấy chỉ` · `trẻ ra` · `hết mụn` · `sau 1 liệu trình` · `sau một liệu trình` · `trị thâm` — thủ thuật xâm lấn (chỉ cơ sở y tế được làm) và lời hứa hết mụn/trẻ ra.
 
 ## Chữ nhạy cảm (máy KHÔNG chặn — người duyệt đọc)
 - "phun mày", "phun môi" — chỉ được làm ở tiệm khi KHÔNG dùng thuốc tê dạng tiêm; người duyệt hỏi lại trước khi đăng.

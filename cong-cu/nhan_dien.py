@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""nhan_dien.py — NHẬN DIỆN THƯƠNG HIỆU từ ô `nhan_dien` của HO-SO-DOANH-NGHIEP.md (Duet B vòng 3 · G4).
+"""nhan_dien.py — NHẬN DIỆN THƯƠNG HIỆU từ ô `nhan_dien` của HO-SO-DOANH-NGHIEP.md (vòng 3 · G4).
 
 Ô hồ sơ (một dòng, ngăn bằng ` · `):
     - nhan_dien: màu #C8553D · chữ Be Vietnam Pro · logo du-lieu/logo.png
@@ -19,7 +19,7 @@ Lệnh:
         · ảnh: ≥ --nguong % điểm ảnh (mặc định 1,5) nằm sát màu hồ sơ (khoảng cách RGB ≤ 18 — đủ cho JPEG nén).
         · --can-ca-hai: phải có ít nhất MỘT web và MỘT ảnh trong các đường dẫn (bài kiểm "một hồ sơ ⇒ web + thumbnail
           cùng mã màu").
-      Ô nhan_dien `chưa có` / hồ sơ không có ô ⇒ KHÔNG ÁP (mã 0). Ảnh cần Pillow (máy cài: cong-cu/phu-thuoc).
+      Ô nhan_dien `chưa có` / hồ sơ không có ô ⇒ KHÔNG ÁP (mã 0). Ảnh cần Pillow (Bản Trọn bộ có máy cài; nơi khác: `py -m pip install pillow`).
 
 Mã thoát: 0 = ĐẠT / KHÔNG ÁP · 1 = TRƯỢT · 2 = HỎNG (gọi sai, ô sai dạng khi so, thiếu Pillow).
 """
@@ -184,7 +184,7 @@ def so_anh(p, nd, nguong):
     try:
         from PIL import Image
     except ImportError:
-        raise SaiDang("thiếu Pillow — cài bằng cong-cu/phu-thuoc (máy cài), rồi chạy lại")
+        raise SaiDang("thiếu Pillow — cài Pillow (Bản Trọn bộ: /cai-phu-thuoc; nơi khác: py -m pip install pillow), rồi chạy lại")
     im = Image.open(p).convert("RGB")
     im.thumbnail((480, 480))
     b = im.tobytes()

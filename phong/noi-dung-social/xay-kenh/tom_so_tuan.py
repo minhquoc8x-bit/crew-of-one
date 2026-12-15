@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""tom_so_tuan.py — VÒNG ĐO SOCIAL (Duet B vòng 3 · G6): bảng số tuần CHỦ DÁN ⇒ 5 dòng tóm vào kế hoạch tuần sau.
+"""tom_so_tuan.py — VÒNG ĐO SOCIAL (vòng 3 · G6): bảng số tuần CHỦ DÁN ⇒ 5 dòng tóm vào kế hoạch tuần sau.
 
 ⛔ Máy KHÔNG đọc tài khoản mạng xã hội, không mở mạng: chỉ đọc tệp CSV chủ dán số từ trang quản lý
 (TikTok Studio, Meta Business Suite, Zalo OA…). Khuôn: `phong/noi-dung-social/xay-kenh/_MAU-SO-TUAN.csv`.

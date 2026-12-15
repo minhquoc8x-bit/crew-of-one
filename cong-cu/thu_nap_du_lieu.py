@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-thu_nap_du_lieu.py — ca thử cho bước NẠP DỮ LIỆU + ĐỒNG BỘ MÁY CHẤM (Duet B vòng 2).
+thu_nap_du_lieu.py — ca thử cho bước NẠP DỮ LIỆU + ĐỒNG BỘ MÁY CHẤM (vòng 2).
 
 Dựng một khung tạm (chép cong-cu/, dieu-phoi/giao-viec/, phong/noi-dung-social/, vi-du-ho-so/, hồ sơ khuôn trống),
 chạy `nap_du_lieu.py dien` và `dong_bo_nganh.py` với shop HƯ CẤU, so mã thoát + nội dung hồ sơ.
 Khung thật không bị đụng. Chạy: py -B cong-cu/thu_nap_du_lieu.py   (macOS/Linux: python3 -B …)
 Mã thoát: 0 = mọi ca đúng · 1 = có ca sai.
-Vòng 4: thêm ca từ bài thử phá của Duet A (sai ngành, ngành ghép, luật có mà chữ cấm 'không', xưng hô một tiếng,
+Vòng 4: thêm ca từ bài thử phá (sai ngành, ngành ghép, luật có mà chữ cấm 'không', xưng hô một tiếng,
 hồ sơ mẫu còn dòng la_ho_so_mau, hồ sơ chép mẫu còn ô của shop mẫu).
 """
 import json
@@ -141,7 +141,7 @@ def main():
     thu("Xung đột chữ cấm riêng với câu bắt buộc", ca_xung_dot)
     thu("Hồ sơ cũ thiếu ô cau_bat_buoc", ca_ho_so_cu)
 
-    # ---- vòng 4 (bài thử phá của Duet A) ----
+    # ---- vòng 4 (bài thử phá) ----
     def tu_choi_loi(o, loi, can):
         def f(tam):
             truoc = ho_so(tam)
@@ -198,6 +198,23 @@ def main():
     thu("V4 hồ sơ mẫu còn la_ho_so_mau", ca_mau(False, "HỒ SƠ MẪU"))
     thu("V4 chép mẫu, xoá la_ho_so_mau, chỉ sửa tên", ca_mau(True, "giống hệt hồ sơ mẫu"))
     thu("V4 chép mẫu, sửa đủ ô + xoá dòng mẫu", ca_mau_sua_du)
+    # vòng 12 G4: ngành luật chặt chưa có tệp ngành (bảng mục 6 luat-noi-dung.md)
+    o_banh = dict(O_DU, nganh_ma="banh", nganh="tiệm bánh", san_pham_dich_vu="bánh bông lan", luat_quang_cao_rieng="không")
+    thu("V12 G4 lời chủ có `nha khoa` · `niềng răng` (chưa có tệp ngành) ⇒ SAI NGÀNH",
+        tu_choi_loi(o_banh, LOI_BANH + " Tiệm còn góp vốn phòng nha khoa của chị gái, nhận niềng răng.", "Khám chữa bệnh"))
+    thu("V12 G4 lời chủ có `thuốc lá` ⇒ SAI NGÀNH",
+        tu_choi_loi(o_banh, LOI_BANH + " Quầy có bán thuốc lá cho khách quen.", "SAI NGÀNH? lời chủ có chữ của ngành luật chặt «Thuốc"))
+
+    def khong_bao(loi):
+        def f(tam):
+            ma, out = dien(tam, o_banh, loi)
+            return "SAI NGÀNH" not in out, "mã %d · máy không báo SAI NGÀNH" % ma
+        return f
+    thu("V12 G4 `chữa bệnh` (chữ cấm của ngành bánh) · `bia` một tiếng ⇒ không báo",
+        khong_bao(LOI_BANH + " Khách hay hỏi bánh có chữa bệnh tiểu đường không, ăn kèm bia được không."))
+    o = dict(o_banh, khong_lam="không nhận niềng răng")
+    thu("V12 G4 chữ nằm trong ô khong_lam ⇒ không báo",
+        lambda tam: (lambda r: ("SAI NGÀNH" not in r[1], "mã %d" % r[0]))(dien(tam, o, LOI_BANH + " Khách hay hỏi niềng răng.")))
     for ok, ten, gc in ca:
         print("  %s %s — %s" % ("✅" if ok else "❌", ten, gc))
     dat = sum(ok for ok, _, _ in ca)

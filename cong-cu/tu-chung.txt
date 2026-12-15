@@ -1,5 +1,5 @@
 # tu-chung.txt — âm tiết CHUNG (không mang chi tiết riêng của shop), dùng cho cong-cu/doi_chieu.py.
-# Sinh một lần (Duet B vòng 6, 14/12/2026): âm tiết xuất hiện trong >= 20 tệp .md của khung (trừ vi-du-ho-so/ và nganh/).
+# Sinh một lần (vòng 6, 14/12/2026): âm tiết xuất hiện trong >= 20 tệp .md của khung (trừ vi-du-ho-so/ và nganh/).
 # Không phải luật ngành: chỉ để máy bỏ qua chữ thường gặp khi so câu với hồ sơ. Thêm/bớt tay được, mỗi dòng một âm tiết.
 a
 agent

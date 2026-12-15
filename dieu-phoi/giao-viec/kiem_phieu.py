@@ -4,12 +4,14 @@
 
 Đọc mục `## KIỂM` của một phiếu giao việc, kiểm từng điều kiện trên THƯ MỤC ĐẦU RA, in bảng + kết luận.
 Không đọc lời khai của thợ: bỏ qua mọi file tên BAO-CAO*, TIEN-DO*, NOP-BAI* (kể cả nếu nằm trong đầu ra).
-Chỉ thư viện chuẩn. Không ghi file nào. Mã thoát: 0 = ĐẠT · 1 = KHÔNG ĐẠT · 2 = phiếu hỏng / không kiểm được.
+Chỉ thư viện chuẩn. Không ghi file nào (trừ `--luu`, chỉ vào `_tam/`). Mã thoát: 0 = ĐẠT · 1 = KHÔNG ĐẠT · 2 = phiếu hỏng / không kiểm được.
 
 Chạy (từ bất kỳ đâu trong khung):
     Windows:      py -B dieu-phoi/giao-viec/kiem_phieu.py <phiếu.md> <thư mục đầu ra>
     macOS/Linux:  python3 -B dieu-phoi/giao-viec/kiem_phieu.py <phiếu.md> <thư mục đầu ra>
     thêm --json   để in kết quả dạng JSON (cho máy khác đọc)
+    thêm --luu _tam/<tên>.txt   (vòng 12 · BH26 G6) in như thường VÀ chép bản in vào tệp đó (chỉ trong `_tam/` của gốc khung).
+                  Dùng thay `> _tam/…`: lệnh có `>` không khớp quyền cho sẵn ⇒ Claude Code hỏi chủ mỗi lần.
 
 Cú pháp mục KIỂM — mỗi dòng một điều kiện, đường dẫn tính từ thư mục đầu ra:
     - co_file: <tệp>                      tệp phải tồn tại và không rỗng
@@ -91,7 +93,7 @@ import sys
 import unicodedata
 
 LOI_KHAI = re.compile(r"(?i)^(BAO-CAO|TIEN-DO|NOP-BAI)")
-# (vòng 7, Duet A X8) Trong `giao-viec/<MÃ>/ra/` chỉ tên TRẦN là lời khai — `bao-cao-doanh-thu.md` chủ đặt là bài thật.
+# (vòng 7, X8) Trong `giao-viec/<MÃ>/ra/` chỉ tên TRẦN là lời khai — `bao-cao-doanh-thu.md` chủ đặt là bài thật.
 # Cùng luật với .claude/hooks/chan_loi_khai.py (TRONG_RA, TEN_TRAN).
 _TRONG_RA = re.compile(r"(?i)(?:^|/)giao-viec/[^/]+/ra/")
 _TEN_TRAN = re.compile(r"(?i)^(?:bao[-_ ]?cao|tien[-_ ]?do|nop[-_ ]?bai)(?:\.[a-z0-9]+)?$")
@@ -224,6 +226,24 @@ def phieu_thieu_o(phieu_text, o):
     gon = lambda x: re.sub(r"\s+", " ", x.replace("`", "")).strip().lower()
     pt = gon(phieu_text)
     return [k for k in O_CHEP_PHIEU if k in o and gon(f"{k}: {o[k]}") not in pt]
+
+
+def o_dien_sau_viec(thieu, phieu_text, p_ho_so, dau_ra):
+    """(Vòng 12 G3) Ô thiếu trên phiếu cũ mà hồ sơ mới điền SAU khi việc đã làm xong -> list khoá được miễn.
+    Miễn khi: phiếu không có dòng ô đó HOẶC chép giá trị trống (TRONG), VÀ mọi tệp đầu ra (có ít nhất 1) cũ hơn hồ sơ.
+    Không có đầu ra (vd --truoc-giao) => không miễn: giao mới thì phải chép đủ."""
+    if not thieu or not dau_ra or not os.path.isdir(dau_ra) or not os.path.isfile(p_ho_so):
+        return []
+    tep = [os.path.join(dau_ra, t) for t in mo_mau("**/*", dau_ra)]
+    tep = [t for t in tep if os.path.isfile(t)]
+    if not tep or max(os.path.getmtime(t) for t in tep) >= os.path.getmtime(p_ho_so):
+        return []
+    mien = []
+    for k in thieu:
+        m = re.search(r"(?im)^[ \t>*-]*`?" + re.escape(k) + r"`?\s*:\s*(.*)$", phieu_text or "")
+        if m is None or m.group(1).replace("`", "").strip().lower() in TRONG:
+            mien.append(k)
+    return mien
 
 
 def khuon_cho_phep(o):
@@ -434,16 +454,39 @@ def doi_py(lenh):
 #   Máy không được nằm trong thư mục phiếu (dieu-phoi/giao-viec/<việc>/…), _tam, node_modules, .git — chỗ AI ghi được.
 #   {ra} thay theo TỪNG tham số (đường dẫn có dấu cách, dấu nháy vẫn đúng một tham số).
 # Dùng chung: chay_quy_trinh.py (máy chuẩn bị, LENH.txt của thợ mô phỏng). quyen.py đòi có KHOA_LENH mới cho sẵn sửa tệp.
-KHOA_LENH = "py -B <máy .py có sẵn trong khung> <tham số> — không shell, không nối lệnh"
+# Vòng 10 (phá thử K01–K03, K10–K15, K30):
+#   · máy phải có trong DANH SÁCH CHO SẴN của .claude/settings.json (dòng `Bash(py -B <máy>…)` / `PowerShell(py -B <máy>…)`).
+#     Trước đây chỉ cấm thư mục con của dieu-phoi/giao-viec/ ⇒ tệp AI tự viết ngay ở dieu-phoi/giao-viec/ (đuôi .PY, ngoài mẫu
+#     hỏi quyền *.py) chạy được, và máy khung KHÔNG cho sẵn (gửi video lên Google, báo URL ra Internet…) chạy qua kiem_phieu
+#     mà không ai hỏi chủ. Nay `lenh:` không thành cửa sau: máy nào gọi thẳng phải hỏi chủ thì qua `lenh:` cũng không chạy.
+#   · so đường dẫn KHÔNG phân biệt hoa/thường (Windows: `Dieu-Phoi/GIAO-VIEC/x.PY` là cùng tệp).
+#   · gạch ngược kiểu Windows `a\b\…` đổi thành `/` TRƯỚC khi tách (shlex kiểu POSIX nuốt dấu `\`).
+KHOA_LENH = "py -B <máy .py có trong danh sách cho sẵn của .claude/settings.json> <tham số> — không shell, không nối lệnh"
 RE_PY_DAU = re.compile(r"^(?:py|python3?)(?:\.exe)?$", re.I)
 THU_MUC_CAM_MAY = ("_tam/", "node_modules/", ".git/")
 DAU_RA_CHO = "\x00RA\x00"
+RE_CHO_SAN = re.compile(r"^(?:Bash|PowerShell)\(py -B (\S+?\.py)(?=[\s)])")
+
+
+def may_cho_san(goc):
+    """Tập máy (chữ thường, tính từ gốc) mà .claude/settings.json cho chạy không hỏi. None = không đọc được tệp."""
+    p = os.path.join(goc, ".claude", "settings.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            al = json.load(f).get("permissions", {}).get("allow", [])
+    except (OSError, ValueError, AttributeError):
+        return None
+    return {m.group(1).replace("\\", "/").lower() for x in al if isinstance(x, str) for m in [RE_CHO_SAN.match(x)] if m}
+
+
+MAY_CHAM_PHIEU = "dieu-phoi/giao-viec/kiem_phieu.py"
 
 
 def lenh_an_toan(lenh, goc, dau_ra=None):
     """Dòng lệnh -> (argv, "") hoặc (None, lý do). Không chạy gì."""
     try:
-        tok = shlex.split(lenh.replace("{ra}", DAU_RA_CHO))
+        # (vòng 11 · K45) dấu cách không ngắt / ký tự vô hình (chủ dán từ Zalo, Word) ⇒ dấu cách thường trước khi tách
+        tok = shlex.split(lenh.translate(KHOANG_LA).replace("{ra}", DAU_RA_CHO).replace("\\", "/"))
     except ValueError as e:
         return None, f"không tách được lệnh ({e})"
     noi = [t for t in tok if t in (";", "&", "&&", "|", "||", ">", ">>", "<", "2>", "2>&1")]
@@ -459,20 +502,32 @@ def lenh_an_toan(lenh, goc, dau_ra=None):
     i += 1
     if i >= len(tok) or not tok[i].lower().endswith(".py") or DAU_RA_CHO in tok[i]:
         return None, "sau `py -B` phải là đường dẫn một máy `.py` (⛔ `-c`, `-m`, tệp trong đầu ra)"
-    may = tok[i].replace("\\", "/")
+    may = tok[i]
     if os.path.isabs(may) or re.match(r"^[A-Za-z]:", may):
         return None, f"`{may}`: đường dẫn máy phải tính từ gốc khung, không tuyệt đối"
     goc = os.path.abspath(goc)
     p = os.path.normpath(os.path.join(goc, may))
     r = os.path.relpath(p, goc).replace(os.sep, "/")
-    if r.startswith("../") or r == "..":
+    rl = r.lower()
+    if rl.startswith("../") or rl == "..":
         return None, f"`{may}`: nằm ngoài gốc khung"
+    if any(rl.startswith(x) or ("/" + x) in rl for x in THU_MUC_CAM_MAY):
+        return None, f"`{r}`: máy nằm ở thư mục tạm / thư viện ngoài"
+    if rl.startswith("dieu-phoi/giao-viec/") and "/" in rl[len("dieu-phoi/giao-viec/"):]:
+        return None, f"`{r}`: máy nằm trong thư mục brief giao việc (chỗ AI Agent ghi được) — chỉ chạy máy của khung"
     if not os.path.isfile(p):
         return None, f"`{r}`: không có máy này trong khung"
-    if any(r.startswith(x) or ("/" + x) in r for x in THU_MUC_CAM_MAY):
-        return None, f"`{r}`: máy nằm ở thư mục tạm / thư viện ngoài"
-    if r.startswith("dieu-phoi/giao-viec/") and "/" in r[len("dieu-phoi/giao-viec/"):]:
-        return None, f"`{r}`: máy nằm trong thư mục brief giao việc (chỗ AI Agent ghi được) — chỉ chạy máy của khung"
+    if rl == MAY_CHAM_PHIEU:
+        # (vòng 11 · K44) máy chấm chạy qua `lenh:` là chấm một brief KHÁC (vd brief AI tự viết trong thư mục việc) rồi lấy
+        # ĐẠT của nó làm ĐẠT của brief này ⇒ không bao giờ chạy qua dòng lenh
+        return None, (f"`{r}`: máy chấm brief không chạy qua dòng lenh (sẽ chấm một brief khác, có thể do AI tự viết, "
+                      "rồi lấy kết quả đó làm kết quả brief này)")
+    cho = may_cho_san(goc)
+    if cho is None:
+        return None, "không đọc được danh sách máy cho sẵn (.claude/settings.json) — không chạy máy nào qua dòng lenh"
+    if rl not in cho:
+        return None, (f"`{r}`: không có trong danh sách máy cho sẵn (.claude/settings.json). Gọi thẳng máy này thì Claude Code "
+                      "hỏi chủ, nên dòng lenh cũng không chạy nó")
     thay = (dau_ra or "")
     if any(DAU_RA_CHO in t for t in tok[i + 1:]) and dau_ra is None:
         return None, "lệnh có {ra} mà không có thư mục đầu ra"
@@ -493,7 +548,7 @@ def chuan_chu(s):
 
 # ── Bản SO CHỮ CẤM (vòng 5 kênh 1, DA-CHOT mục 25 — lỗi chung, KHÔNG luật ngành) ─────────────────────────────────
 # Một chỗ dùng chung cho kiem_phieu (khong_co_chu), soi_bai_fb, soi_khuyen_cao. Chỉ dùng để SO; không sửa tệp nào.
-# Phá thử Duet A vòng 5 (8-pha-thu-vong-4.md) cho thấy bài nhìn y hệt mà lọt: chữ "font đẹp" 𝐠𝐢𝐚̉𝐦 (NFKC), chữ Kirin
+# Phá thử vòng 5 (8-pha-thu-vong-4.md) cho thấy bài nhìn y hệt mà lọt: chữ "font đẹp" 𝐠𝐢𝐚̉𝐦 (NFKC), chữ Kirin
 # trông như Latin, in đậm cắt giữa cụm **giảm** cân, gạch dưới giảm_cân, emoji chen giữa, hashtag viết liền
 # #giảmcân, dấu đặt kiểu cũ/mới (hoá/hóa, uỷ/ủy). Không cái nào cần biết ngành ⇒ sửa chung ở đây.
 # Chữ Kirin/Hy Lạp trông y hệt Latin (bảng tay, chỉ những chữ dễ nhầm). Chỉ đổi khi SO; chữ gốc giữ nguyên.
@@ -541,6 +596,24 @@ def ban_so(s, giu_md=False):
 def ban_so_cap(van):
     """Bản so của một bài, tính một lần: (bỏ Markdown, giữ Markdown). Đưa vào co_chu_cam(…, da_so=True)."""
     return ban_so(van), ban_so(van, giu_md=True)
+
+
+def loi_mot_tieng(k, v):
+    """(vòng 10 · BH25 K4) MỘT luật cho cả hai bản (Miễn phí `/nap-du-lieu`, Trọn bộ `/khoi-tao`): ô xung_ho_cam / chu_cam_rieng
+    có mục MỘT tiếng ngắn (≤ 4 chữ cái, vd `em`) ⇒ từ chối, vì `co_chu_cam` so CHUỖI CON: `em` khớp cả "thêm", "kem" ⇒ gần như
+    mọi bài bị chặn oan. Trước vòng 10 Trọn bộ nhận `em` (chặn oan), Miễn phí từ chối. Tách `·` `,` `;` `/`, bỏ dấu câu đầu/cuối.
+    Trả danh sách lời từ chối (rỗng = được)."""
+    if k not in ("xung_ho_cam", "chu_cam_rieng"):
+        return []
+    v = str(v or "").strip()
+    if not v or v.lower() in TRONG or RE_KHUON.search(v):
+        return []
+    muc = [re.sub(r"^[\W_]+|[\W_]+$", "", x) for x in re.split(r"[·,;/]", v)]
+    ngan = [x for x in muc if x and " " not in x and x.isalpha() and len(x) <= 4]
+    if not ngan:
+        return []
+    return ["ô %s: mục một tiếng %s — máy so CHUỖI CON nên chữ ngắn khớp cả chữ khác (`em` khớp \"thêm\", \"kem\"); "
+            "ghi cụm hai tiếng trở lên theo đúng cách chủ dặn, vd `em gửi · em ơi · bên em`" % (k, ", ".join("`%s`" % x for x in ngan))]
 
 
 def co_chu_cam(van, chu, da_so=False):
@@ -838,8 +911,13 @@ def kiem_dieu_kien(loai, gia_tri, dau_ra, goc, moc_phieu, cua_phong):
                              "ở Phòng Khởi Tạo; muốn dùng lại thì /khoi-tao đề xuất bật, người mua gật, rồi mới giao")
         return "ĐẠT", f"phòng {PHONG_PHIEU} không nằm trong ô phong_tat"
     if loai == "phieu_chep_ho_so":
-        o = doc_ho_so(os.path.join(goc, gia_tri))
+        p_hs = os.path.join(goc, gia_tri)
+        o = doc_ho_so(p_hs)
         thieu = phieu_thieu_o(PHIEU_TEXT, o)
+        dien_sau = o_dien_sau_viec(thieu, PHIEU_TEXT, p_hs, dau_ra)
+        if thieu and dien_sau and len(dien_sau) == len(thieu):
+            return "ĐẠT", (f"brief chép đủ ô hồ sơ lúc giao; {len(dien_sau)} ô điền SAU khi việc đã xong ({', '.join(dien_sau)}) "
+                           "⇒ không bắt làm lại bước cũ (lần giao sau AI Agent điều phối chép thêm các ô này)")
         if thieu:
             return "TRƯỢT", (f"brief chưa chép {len(thieu)} ô hồ sơ: {', '.join(thieu)} — AI Agent điều phối chép nguyên dòng "
                              f"`- khoá: giá trị` từ {gia_tri} vào brief (skill /giao-viec bước 2), rồi giao lại; AI Agent chuyên môn không sửa brief. "
@@ -897,10 +975,61 @@ def main():
     ap.add_argument("dau_ra", nargs="?")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--truoc-giao", action="store_true", help="kiểm brief + hồ sơ TRƯỚC khi giao cho AI Agent chuyên môn (không cần đầu ra)")
+    ap.add_argument("--luu", metavar="_tam/<tệp>", help="chép bản in vào tệp trong _tam/ của gốc khung (thay cho `> _tam/…`)")
     a = ap.parse_args()
     if not a.dau_ra and not a.truoc_giao:
         ap.error("thiếu <thư mục đầu ra> (hoặc thêm --truoc-giao để kiểm brief trước khi giao)")
+    if a.luu:
+        return chay_co_luu(a)
+    return chay(a)
 
+
+class _Chep:
+    """Ghi ra màn hình và vào tệp cùng lúc (--luu)."""
+    def __init__(self, *luong):
+        self.luong = luong
+
+    def write(self, s):
+        for x in self.luong:
+            x.write(s)
+        return len(s)
+
+    def flush(self):
+        for x in self.luong:
+            x.flush()
+
+
+def dich_luu(luu, goc):
+    """Đường tuyệt đối của tệp --luu nếu nằm trong <gốc>/_tam/ (không `..`, không thoát ra qua liên kết), không thì None."""
+    if not goc or ".." in luu.replace("\\", "/").split("/"):
+        return None
+    tam = os.path.realpath(os.path.join(goc, "_tam"))
+    p = os.path.realpath(luu if os.path.isabs(luu) else os.path.join(os.getcwd(), luu))
+    cha, t = os.path.normcase(os.path.dirname(p)), os.path.normcase(tam)
+    if (cha == t or cha.startswith(t + os.sep)) and os.path.basename(p).lower() != "phieu.md" and not os.path.isdir(p):
+        return p
+    return None
+
+
+def chay_co_luu(a):
+    goc = tim_goc(os.path.dirname(os.path.abspath(a.phieu))) or tim_goc(os.getcwd())
+    p = dich_luu(a.luu, goc)
+    if not p:
+        print(f"HỎNG: --luu chỉ ghi vào một tệp trong `_tam/` của gốc khung (vd `--luu _tam/kq.txt`), không ghi {a.luu}")
+        return 2
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    cu = sys.stdout
+    with open(p, "w", encoding="utf-8", newline="") as f:
+        sys.stdout = _Chep(cu, f)
+        try:
+            ma = chay(a)
+        finally:
+            sys.stdout = cu
+    print(f"(đã chép bản in vào {os.path.relpath(p, goc).replace(os.sep, '/')})")
+    return ma
+
+
+def chay(a):
     goc = tim_goc(os.path.dirname(os.path.abspath(a.phieu))) or tim_goc(os.getcwd())
     if not goc:
         print("HỎNG: không dò được gốc khung (thư mục có AGENTS.md + dieu-phoi/)")

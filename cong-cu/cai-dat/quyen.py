@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """quyen.py — quyền dựng sẵn trong `.claude/settings.json`: hết cảnh "Allow Claude to use PowerShell?" hỏi lặp,
-mà KHÔNG mở quyền ngoài đúng các máy kiểm của khung (Duet B vòng 7 kênh 2 · 14/12/2026).
+mà KHÔNG mở quyền ngoài đúng các máy kiểm của khung (vòng 7 kênh 2 · 14/12/2026).
 
-Vì sao: người mua than "mỗi lần chạy máy cứ hỏi allow claude to use powershell? hỏi rất nhiều lần" (nghiên cứu Duet A,
-`ket-qua/duet-a/v5-dang-tien/cau-noi-dau.csv` dòng 52). Trước vòng này `settings.json` chỉ cho sẵn 13 máy; tài liệu của khung
+Vì sao: người mua than "mỗi lần chạy máy cứ hỏi allow claude to use powershell? hỏi rất nhiều lần" (nghiên cứu nỗi đau người mua). Trước vòng này `settings.json` chỉ cho sẵn 13 máy; tài liệu của khung
 bảo AI gõ ~45 máy khác nhau ⇒ mỗi máy lạ là một lần hỏi.
 
 Máy làm gì:
@@ -35,7 +34,7 @@ Mã thoát: 0 ĐẠT · 1 KHÔNG ĐẠT · 2 gọi sai.
 
 Cách khớp luật (giả lập, theo tài liệu Claude Code "Permissions", đọc 14/12/2026): `Tool(x *)` = lệnh là `x` hoặc bắt đầu bằng
 `x ` · `Tool(x)` = đúng `x` · lệnh nối (`;` `&&` `||` `|`) bị tách, từng phần phải khớp. Giả lập này CHƯA đối chiếu trên
-Claude Code Windows thật — danh sách việc thợ Windows: `ket-qua/duet-b/cai-mot-lan/THO-WINDOWS.md` (repo xưởng).
+Claude Code Windows thật.
 Chỉ thư viện chuẩn. Không gọi mạng. Không đọc ngoài gốc khung.
 """
 import argparse
@@ -177,12 +176,28 @@ def khop_mot(luat, cong_cu, lenh):
     return lenh == mau
 
 
+def co_chuyen_huong(p):
+    """(vòng 12 · BH26 G6) phần lệnh có chuyển hướng ra tệp (`>`, `>>`, `*>`, `2>` — trừ gộp luồng `2>&1`), ngoài nháy."""
+    q = None
+    for i, c in enumerate(p):
+        if q:
+            q = None if c == q else q
+        elif c in "\"'":
+            q = c
+        elif c == ">" and not p.startswith(">&", i) and not (i and p[i - 1] == ">" and p.startswith("&", i + 1)):
+            return True
+    return False
+
+
 def chay_thang(allow, deny, cong_cu, lenh):
     """-> (chạy thẳng?, [phần lệnh sẽ bị hỏi])."""
     hoi = []
     for p in tach_lenh_noi(lenh):
         if any(khop_mot(x, cong_cu, p) for x in deny):
             hoi.append(p + "  (bị CẤM)")
+        elif co_chuyen_huong(p):
+            # BH26 (Windows thật): `py -B …kiem_phieu.py … > _tam/x.txt` khớp luật `py -B …kiem_phieu.py *` mà Claude Code VẪN hỏi
+            hoi.append(p + "  (có chuyển hướng `>` ra tệp — Claude Code hỏi; kiem_phieu dùng `--luu _tam/<tệp>`)")
         elif not any(khop_mot(x, cong_cu, p) for x in allow):
             hoi.append(p)
     return not hoi, hoi

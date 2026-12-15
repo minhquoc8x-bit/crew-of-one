@@ -1,7 +1,7 @@
 # HỒ SƠ DOANH NGHIỆP — một tệp cho mọi phòng
 
 > **Tệp này là chỗ DUY NHẤT ghi thông tin riêng của doanh nghiệp** (khung 1.4a · BH9). Luật các phòng (`phong/**`) chỉ có luật nghề, dùng cho mọi ngành. Chữ `{{THUONG_HIEU}}`, `{{CHU}}`, `{{TEN_MIEN}}` trong luật = ô `thuong_hieu`, `chu`, `ten_mien` dưới đây.
-> **Ai điền:** Bản Trọn bộ — lệnh `/khoi-tao` (Onboarding Agent hỏi bạn một lượt rồi điền bằng máy). Bản Miễn phí — lệnh `/nap-du-lieu` (AI Agent điều phối hỏi một lượt rồi điền bằng máy `cong-cu/nap_du_lieu.py`), hoặc chính bạn điền: thay từng `{{...}}` bằng thông tin thật, theo dòng `↳` ngay dưới. Cả hai bản: điền xong, **bước đồng bộ máy chấm** `phong/noi-dung-social/cong-cu/dong_bo_nganh.py <mã ngành> --ghi` chỉnh hai ô `chu_cam_nganh`, `cau_bat_buoc` theo luật ngành và ghi lại đã đổi gì ở `DONG-BO-MAY-CHAM.md`. Mẫu đã điền: `vi-du-ho-so/ho-so-tiem-banh.md` (chép mẫu thì phải sửa hết thành thật và xoá ô `la_ho_so_mau` — máy chặn hồ sơ còn là mẫu).
+> **Ai điền:** Bản Trọn bộ — lệnh `/khoi-tao` (Onboarding Agent hỏi bạn một lượt rồi điền bằng máy). Bản Miễn phí — lệnh `/nap-du-lieu` (AI Agent điều phối hỏi một lượt rồi điền bằng máy nạp hồ sơ), hoặc chính bạn điền: thay từng `{{...}}` bằng thông tin thật, theo dòng `↳` ngay dưới. Cả hai bản: điền xong, **bước đồng bộ máy chấm** `phong/noi-dung-social/cong-cu/dong_bo_nganh.py <mã ngành> --ghi` chỉnh hai ô `chu_cam_nganh`, `cau_bat_buoc` theo luật ngành và ghi lại đã đổi gì ở `DONG-BO-MAY-CHAM.md`. Mẫu đã điền: `vi-du-ho-so/ho-so-tiem-banh.md` (chép mẫu thì phải sửa hết thành thật và xoá ô `la_ho_so_mau` — máy chặn hồ sơ còn là mẫu).
 > **Máy đọc tệp này:** mỗi ô là một dòng `- khoá: giá trị` — giữ nguyên chữ `khoá` bên trái dấu `:`, chỉ sửa phần bên phải. Danh sách nhiều mục ngăn bằng ` · `. Kiểm: `py -B phong/noi-dung-social/cong-cu/ho_so.py`.
 > **Ô chung** (mục 1–6, 8) — mọi phòng dùng hồ sơ đều đòi. **Ô riêng một phòng** nằm ở mục `## 7.x Riêng phòng `<phòng>`` — máy chỉ đòi khi giao việc cho đúng phòng đó.
 > Còn ô `{{...}}` chưa điền ⇒ máy kiểm định (`dieu-phoi/giao-viec/kiem_phieu.py`) báo **TRƯỢT "hồ sơ chưa điền"** cho mọi việc của phòng dùng hồ sơ, và bài nào còn sót chữ `{{...}}` cũng TRƯỢT — kể cả `{{THUONG_HIEU}}` (bài mang chữ khuôn không đăng được).
@@ -34,7 +34,7 @@
 - goi_khach: {{GOI_KHACH}}
   ↳ Gọi người đọc là gì: "bạn", "anh chị", "mọi người"… Chốt MỘT cách.
 - xung_ho_cam: {{XUNG_HO_CAM}}
-  ↳ Cách xưng/gọi KHÔNG dùng (máy chặn), ngăn bằng ` · `. Ví dụ: `chúng tôi · quý khách`. Không cấm gì thì ghi `không`.
+  ↳ Cách xưng/gọi KHÔNG dùng (máy chặn), ngăn bằng ` · `, mỗi mục từ hai tiếng (`em` một mình khớp cả "thêm"). Ví dụ: `chúng tôi · quý khách · em gửi`. Không cấm gì thì ghi `không`.
 - chu_cam_rieng: {{CHU_CAM_RIENG}}
   ↳ Chữ riêng của doanh nghiệp không được xuất hiện trong bài (máy chặn), ngăn bằng ` · `. Ví dụ: tên sản phẩm đã ngừng bán, lời hứa không giữ được ("giao trong 1 giờ"). Không có thì ghi `không`.
 - vi_du_giong: chưa có

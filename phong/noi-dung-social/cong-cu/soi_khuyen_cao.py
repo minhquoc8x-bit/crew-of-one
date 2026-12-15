@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""soi_khuyen_cao.py — KHỐI KHUYẾN CÁO tách khỏi phần văn (Duet B vòng 3 · 13/12/2026).
+"""soi_khuyen_cao.py — KHỐI KHUYẾN CÁO tách khỏi phần văn (vòng 3 · 13/12/2026).
 
 Vì sao có máy này. Ngành có câu luật BẮT quảng cáo phải có (ô hồ sơ `cau_bat_buoc`, vd thực phẩm bảo vệ sức khoẻ:
 "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh") thì câu đó chứa đúng chữ mà phần văn
