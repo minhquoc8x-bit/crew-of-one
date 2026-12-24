@@ -290,6 +290,41 @@ def kiem_do_phong():
         ghi(TIN, "Đồ tuỳ chọn", "chưa có: " + ", ".join(tc) + " — không cần cho việc đầu tiên (bảng đủ: cong-cu/phu-thuoc/YEU-CAU-MAY.md)")
 
 
+CAI_ANH_MIEN_PHI = "py -m pip install pillow numpy"   # giống hệt README Bản Miễn phí và shop_chung.cach_cai_anh()
+
+
+def kiem_thu_vien_anh(gon=False):
+    """(vòng 18) Phòng Shop trên sàn cần Pillow + numpy. Bản Trọn bộ đã dò qua yeu_cau_may (món `thu-vien-anh`); bản Miễn phí
+    không có máy đó ⇒ dò ở đây, báo TRƯỚC khi chạy, một cách cài. `gon` (MO.bat): báo một lần, lần sau im nếu vẫn như cũ."""
+    if not os.path.isdir(os.path.join(GOC, "phong", "shop-san")):
+        return
+    if os.path.isfile(os.path.join(GOC, "cong-cu", "phu-thuoc", "yeu_cau_may.py")):
+        return
+    import importlib.util
+    thieu = [t for t, m in (("Pillow", "PIL"), ("numpy", "numpy")) if importlib.util.find_spec(m) is None]
+    dau = os.path.join(GOC, "_tam", "thu-vien-anh.txt")
+    if gon:
+        try:
+            cu = open(dau, encoding="utf-8").read().strip()
+        except OSError:
+            cu = None
+        if thieu and cu != ",".join(thieu):
+            print(f"[MAY] Phòng Shop trên sàn cần {' + '.join(thieu)} (đọc, ghép ảnh chụp). Cài một lần — mở PowerShell ở thư mục này, dán: "
+                  f"{CAI_ANH_MIEN_PHI} — rồi bấm lại MO.bat.")
+        try:
+            os.makedirs(os.path.dirname(dau), exist_ok=True)
+            with open(dau, "w", encoding="utf-8") as f:   # ghi: _tam của khung (dấu đã báo, để lần sau không báo lại)
+                f.write(",".join(thieu))
+        except OSError:
+            pass
+        return
+    if thieu:
+        ghi(CANH, "Thư viện ảnh", f"thiếu {', '.join(thieu)} — phòng Shop trên sàn dừng ở bước ảnh (chữ vẫn soạn được)",
+            f"Mở PowerShell ở thư mục này, dán: {CAI_ANH_MIEN_PHI} — rồi bấm lại KIEM-MAY.bat", "L08")
+    else:
+        ghi(OK, "Thư viện ảnh", "có Pillow, numpy cho phòng Shop trên sàn")
+
+
 def kiem_do_cai_them():
     """Đồ cài thêm trong TÀI KHOẢN (không phải của khung) — mỗi lượt Claude nạp thêm, tốn token (HUONG-DAN mục 5)."""
     nha = os.path.join(os.path.expanduser("~"), ".claude")
@@ -436,7 +471,10 @@ def main(argv=None):
     if not a.mo:
         kiem_tin_thu_muc()
         kiem_do_phong()
+        kiem_thu_vien_anh()
         kiem_do_cai_them()
+    else:
+        kiem_thu_vien_anh(gon=True)
     if a.chay_thu:
         if chay_thu_may() and a.claude and co_claude and not any(x[0] == LOI for x in KET):
             chay_thu_claude()

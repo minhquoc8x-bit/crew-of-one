@@ -20,7 +20,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GOC = os.path.dirname(HERE)
-CHEP = ["cong-cu/nap_du_lieu.py", "dieu-phoi/giao-viec", "phong/noi-dung-social", "vi-du-ho-so", "HO-SO-DOANH-NGHIEP.md"]
+CHEP = ["cong-cu/nap_du_lieu.py", "cong-cu/vung_an_toan.py", "dieu-phoi/giao-viec", "phong/noi-dung-social", "vi-du-ho-so", "HO-SO-DOANH-NGHIEP.md"]
 
 LOI = ("Tiệm tên Hũ Thảo Mộc Mây, chị Mây làm chủ, bán viên uống nghệ ở Đà Lạt, giao toàn quốc. Xưng tiệm, gọi bạn. "
        "Không dùng chúng tôi, quý khách. Khách nhắn Zalo. Chưa có khách trả tiền. Chưa có chuyện nghề.")

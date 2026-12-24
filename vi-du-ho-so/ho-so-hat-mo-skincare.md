@@ -78,5 +78,9 @@
 - bot_xin_so: không
 - mau_giay_to: phiếu đổi hàng khi kích ứng
 
+## 7.8 Riêng phòng `shop-san` (Shopee, TikTok Shop)
+- san_ban: shopee · tiktok-shop
+- loai_nguoi_ban: hộ kinh doanh
+
 ## 8. Khởi Tạo ghi — chỉ sau khi người mua gật
 - phong_tat: không

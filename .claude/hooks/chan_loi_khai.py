@@ -71,7 +71,7 @@ MAU_SO_TRONG_LENH = re.compile(r"(?i)ghi.?nhat.?k|so[-_ ]?chung|so[-_ ]?song|nap
 # Rename-Item, New-Item, move, copy, xcopy, robocopy, ren và bí danh mi/cpi/rni/ni) và mã Python / Node viết thẳng
 # vào phiếu (`py -c "open('…/PHIEU.md','a').write(…)"`, write_text, shutil, os.replace, fs.writeFileSync …).
 GHI_PHIEU_TRONG_LENH = re.compile(
-    r"(?i)(?:>|\btee\b|\s-i\b|set-content|add-content|out-file|\bmv\b|\bcp\b|\brm\b|\bdel\b"
+    r"(?i)(?:>|\btee\b|\s-i\b|set-content|add-content|out-file|(?<![\w-])(?:sc|ac)(?![\w-])|\bmv\b|\bcp\b|\brm\b|\bdel\b"
     r"|move-item|copy-item|rename-item|new-item|\bmove\b|\bcopy\b|\bxcopy\b|\brobocopy\b|\bren\b|\brename\b"
     r"|\bmi\b|\bcpi\b|\brni\b|\bni\b|shutil\.|os\.replace|os\.rename|writefile|appendfile|renamesync|copyfile"
     r"|createwritestream).*phieu\.md"
@@ -331,6 +331,49 @@ def chan_xoa(cong_cu, chu):
     sys.exit(2)
 
 
+# (vòng 13 · KX47–KX50, chốt 15/12/2026) LÀM RỖNG tệp được bảo vệ = XOÁ: `Clear-Content`/`clc`, `truncate -s 0`,
+# `Set-Content <tệp> ''`, `type nul > <tệp>`, `: > <tệp>`, `cp /dev/null <tệp>`, `New-Item -Force`, `.WriteAllText(<tệp>, '')`…
+# không xoá tệp nhưng mất hết chữ. Mọi phiên. Tệp được bảo vệ: phiếu, hồ sơ, sổ, báo cáo, luật khung (AGENTS/CLAUDE/README/
+# HUONG-DAN/LUAT-*), cài đặt — tên so sau khi bỏ dấu, không phân biệt hoa thường; ký tự đại diện (`*.md`, `*`) coi như trúng.
+# Chuyển hướng ghi đè `>` (không phải `>>`) vào tệp được bảo vệ cũng chặn (ghi đè bằng chuyển hướng = mất bản cũ không dấu vết).
+_BV = (r"(?:agents|claude(?:\.local)?|readme|huong-dan|cai-dat|an-le|mau-phieu|dac-ta|nap-phong|kiem-chung|tra-cuu|phieu|bao-cao"
+       r"|tien-do|so|so-chung|ho-so-doanh-nghiep[^/\\\s'\"]*|luat[^/\\\s'\"]*|[^/\\\s'\"]*-luat-[^/\\\s'\"]*)\.md"
+       r"|nop-bai\.csv|so-song\.csv|viec-cu\.tsv|settings(?:\.local)?\.json")
+TEN_BV = re.compile(r"(?i)(?:^|[/\\'\"\s=(,])(?:" + _BV + r")(?=$|[\s'\";&|),])")
+_DICH = r"\s*['\"]?([^\s;&|<>'\"]+)"
+LAM_RONG = [
+    re.compile(r"(?i)(?<![\w-])(?:clear-content|clc)(?![\w-])([^;&|\n]*)"),
+    re.compile(r"(?i)(?<![\w-])truncate(?![\w-])([^;&|\n]*)"),
+    re.compile(r"(?i)(?<![\w-])(?:set-content|sc|out-file)(?![\w-])([^;&|\n]*)"),
+    re.compile(r"(?i)(?<![\w-])(?:new-item|ni)(?![\w-])([^;&|\n]*-f(?:orce)?\b[^;&|\n]*)"),
+    re.compile(r"(?i)(?<![\w-])(?:cp|copy|copy-item|cpi|cat|type|gc|get-content)\s+[^;&|\n]*?(?:/dev/null|\bnul\b|\$null)([^;&|\n]*)"),
+    re.compile(r"(?i)(?<![>&])(?:\d|&)?>(?!>|&)" + _DICH),
+    re.compile(r"(?i)\b(?:writealltext|writeallbytes|writealllines|writefilesync|write_text|write_bytes|truncate)\s*\(([^)]*)\)"),
+    re.compile(r"(?i)\bopen\s*\(([^)]*,\s*(?:mode\s*=\s*)?['\"]w[b+t]*['\"][^)]*)\)"),
+    re.compile(r"(?i)([^\s;&|'\"(]+['\"]?\s*\)?)\s*\.\s*(?:write_text|write_bytes|truncate)\s*\("),
+]
+
+
+def lenh_lam_rong(lenh):
+    """Lệnh Bash/PowerShell làm rỗng / ghi đè tệp được bảo vệ ⇒ chữ khớp (để báo) hoặc None."""
+    phang = bo_dau(lenh or "").replace("`", "")
+    phang = re.sub(r"\d?>\s*&?\s*(?:/dev/null|\$null|nul)\b", " ", phang, flags=re.I)  # 2>/dev/null, >$null: không ghi tệp
+    for mau in LAM_RONG:
+        for m in mau.finditer(phang):
+            doan = m.group(1) or ""
+            if TEN_BV.search(" " + doan) or (mau is not LAM_RONG[5] and re.search(r"(?<![\w.])\*(?:\.md)?(?![\w])", doan)):
+                return m.group(0).strip()[:80]
+    return None
+
+
+def chan_lam_rong(cong_cu, chu):
+    sys.stderr.write(f"Guardrail đã chặn lệnh {cong_cu} làm rỗng / ghi đè tệp được bảo vệ (`{chu}`). Vì sao: phiếu, hồ sơ, sổ, báo cáo, "
+                     "luật khung là bằng chứng và luật của khung — làm rỗng hay ghi đè chúng cũng mất như xoá (chốt 15/12/2026). "
+                     "Làm thay: hồ sơ ⇒ máy `dien`; sổ ⇒ `ghi_nhat_ky.py`; tệp nháp ⇒ `py -B cong-cu/doi_vao_tam.py <tệp>`; cần đổi "
+                     "nội dung tệp khung ⇒ báo chủ. Bạn không cần làm gì, việc vẫn chạy tiếp.\n")
+    sys.exit(2)
+
+
 # (vòng 12 · BH26 G12) AI tự `Start-Process` mở trang tổng kết: cửa sổ bật lên giữa chừng, lệnh mở không có trong quyền cho
 # sẵn (chủ bị hỏi). Mọi phiên: lệnh mở bằng ứng dụng mặc định (Start-Process/saps/start/Invoke-Item/ii/explorer/xdg-open/open/
 # rundll32 · webbrowser.open · os.startfile) trỏ tệp .html/.htm hay thư mục tong-ket ⇒ chặn, chỉ về "báo đường dẫn".
@@ -465,6 +508,206 @@ def chan_but(ly_do):
     sys.exit(2)
 
 
+# (vòng 14 · B.3 · BH27 G-D) BÓC MỘT LỚP VỎ: `bash -c '…'`, `sh -c`, `cmd /c …`, `powershell -c / -Command …` (và pwsh,
+# -EncodedCommand) — lệnh bên trong được xét lại bằng ĐÚNG các luật như lệnh ngoài. Chỉ một lớp: vỏ lồng vỏ (`bash -c "cmd /c …"`)
+# vẫn bóc được lớp trong nhờ xét cả lệnh ngoài lẫn lệnh trong; không đuổi thêm biến thể (chốt vòng 14).
+VO = re.compile(r"""(?ix)(?:^|(?<=[\s;&|(`"']))
+    (?:(?:/usr)?/bin/)?(?:bash|sh|zsh|dash|wsl)(?:\.exe)?(?:\s+-[a-z]+)*?\s+-[a-z]*c\b
+   |cmd(?:\.exe)?(?:\s+/[a-z])*?\s+/[ck]\b
+   |(?:powershell|pwsh)(?:\.exe)?(?:\s+-(?!c\b|co|com|comm|comma|comman|command\b|e\b|en|enc|enco|encod|encode|encoded)[a-z]+(?:\s+(?!-)\S+)?)*?
+      \s+-(?P<ps>c|co|com|comm|comma|comman|command|e|ec|en|enc|enco|encod|encode|encoded|encodedc\w*)\b
+   |(?:powershell|pwsh)(?:\.exe)?(?=\s+['"]?[^-\s])""")
+
+
+def boc_vo(lenh):
+    """Lệnh bên trong mọi vỏ `bash -c` / `sh -c` / `cmd /c` / `powershell -c` (một lớp) ⇒ danh sách chuỗi lệnh."""
+    ra = []
+    for m in VO.finditer(lenh or ""):
+        sau = lenh[m.end():].lstrip()
+        if not sau:
+            continue
+        if sau[0] in "'\"":
+            q = sau[0]
+            i, buf = 1, []
+            while i < len(sau):
+                ch = sau[i]
+                if ch == "\\" and q == '"' and i + 1 < len(sau) and sau[i + 1] in '"\\$`':
+                    buf.append(sau[i + 1]); i += 2; continue
+                if ch == q:
+                    if q == '"' and sau[i + 1:i + 2] == '"':      # PowerShell `""` trong chuỗi
+                        buf.append('"'); i += 2; continue
+                    break
+                buf.append(ch); i += 1
+            trong = "".join(buf)
+            if i + 1 < len(sau) and not (m.group("ps") or "").lower().startswith("e"):
+                trong += " " + sau[i + 1:]        # cmd /c "a" b ⇒ phần sau dấu nháy vẫn là lệnh
+        else:
+            trong = sau
+        if (m.group("ps") or "").lower().startswith("e"):    # -EncodedCommand <base64 UTF-16LE>
+            import base64
+            try:
+                trong = base64.b64decode(trong.split()[0]).decode("utf-16-le", "replace")
+            except Exception:  # noqa: BLE001
+                trong = ""
+        if trong.strip():
+            ra.append(trong.replace("^", "") if m.group(0).lower().lstrip().startswith("cmd") else trong)
+    return ra
+
+
+def cac_lenh(lenh):
+    """Lệnh ngoài + lệnh trong một lớp vỏ (+ bản bỏ dấu mũ `^` của cmd: `d^el` = `del`)."""
+    ds = [lenh or ""]
+    if "^" in (lenh or ""):
+        ds.append(re.sub(r"\^(?=\S)", "", lenh))
+    for t in boc_vo(lenh or ""):
+        ds.append(t)
+        if "^" in t:
+            ds.append(re.sub(r"\^(?=\S)", "", t))
+    return ds
+
+
+# (vòng 14 · B.2 · QN2–QN5, chốt 15/12/2026) MÁY NHẬN LỜI CHỦ: máy chỉ ghi khi có lời đồng ý nguyên văn của chủ
+# (`khoi_tao.py dien|ap`, `nap_du_lieu.py dien`, `cai_phu_thuoc.py cai|go`, `chay_quy_trinh.py` chạy quy trình). Phiên thợ /
+# kiểm định không nói chuyện với chủ ⇒ "lời chủ" thợ gõ là lời tự viết ⇒ chặn ở phiên thợ. `dong_bo_nganh.py --ghi` vẫn cho
+# (chốt 15/12/2026 16:49). Phiên Điều phối vẫn chạy được (Claude Code hỏi chủ nếu không có quyền cho sẵn).
+MAY_CHU = {"khoi_tao.py": {"dien", "ap"}, "nap_du_lieu.py": {"dien"}, "cai_phu_thuoc.py": {"cai", "go"}}
+QT_CHO = ("--danh-sach", "--goi-y", "--help", "-h")
+
+
+def lenh_may_chu(lenh):
+    """Lệnh chạy máy nhận lời chủ ⇒ chữ (để báo), hoặc None."""
+    phang = bo_dau(lenh or "").replace("\\", "/")
+    for doan in re.split(r"(?:\|\||&&|[;|\n]|`n)", phang):
+        tu = [x.strip("\"'(){}") for x in re.findall(r"\"[^\"]*\"|'[^']*'|\S+", doan)]
+        for i, t in enumerate(tu):
+            ten = t.rsplit("/", 1)[-1].lower()
+            sau = [x.lower() for x in tu[i + 1:]]
+            if ten in MAY_CHU and any(x in MAY_CHU[ten] for x in sau):
+                return f"{ten} {next(x for x in sau if x in MAY_CHU[ten])}"
+            if ten == "chay_quy_trinh.py":
+                co = [x for x in sau if x.startswith("-")]
+                if not co or any(not any(q.startswith(x) and len(x) >= 3 or q == x for q in QT_CHO) for x in co if x != "--ma"):
+                    return "chay_quy_trinh.py " + " ".join(co[:3])
+    return None
+
+
+def chan_may_chu(cong_cu, chu):
+    sys.stderr.write(f"Guardrail đã chặn: AI Agent chuyên môn / kiểm định chạy máy nhận lời chủ (`{chu}`) bằng {cong_cu}. Vì sao: "
+                     "máy này chỉ ghi khi có lời đồng ý NGUYÊN VĂN của chủ shop (hồ sơ, luật phòng, cài/gỡ món, chạy quy trình) — "
+                     "agent con không nói chuyện với chủ nên lời đó là lời tự viết. Làm thay: ghi vào khối báo về dòng "
+                     "\"Cần chủ: …\" (việc gì, vì sao); AI Agent điều phối hỏi chủ rồi tự chạy máy. Bạn không cần làm gì, việc vẫn chạy tiếp.\n")
+    sys.exit(2)
+
+
+# (vòng 14 · BH27 G-D ca 7) GHI SỔ BẰNG LỆNH: `Add-Content dieu-phoi/so-chung.md "- 2026-…"` (PowerShell 5.1 ghi mã ANSI ⇒ dòng
+# sổ thành chữ hỏng) — mọi phiên. Dòng nhật ký chỉ bằng `ghi_nhat_ky.py`; mục khác của sổ sửa bằng Edit.
+_SO_NK = r"(?:dieu-phoi/so-chung|phong/[^/\s'\"]+/so|(?<![\w-])so)\.md"
+GHI_SO_TRONG_LENH = re.compile(
+    r"(?i)(?:\d|\*)?>>?\s*['\"]?[^\s;&|<>'\"]*" + _SO_NK + r"(?![\w.-])"
+    + r"|(?<![\w-])(?:set-content|add-content|out-file|tee-object|tee|sc|ac)(?![\w-])[^;&|\n]*?(?:^|[\s'\"/=])" + _SO_NK + r"(?![\w.-])"
+    + r"|" + _SO_NK + r"['\"]?\s*\)?\s*\.\s*(?:write_text|write_bytes|open\s*\(\s*['\"][wa])"
+    + r"|open\s*\([^)]*" + _SO_NK + r"[^)]*,\s*(?:mode\s*=\s*)?['\"][a-z]*[wax+]"
+    + r"|\[(?:system\.)?io\.file\]::(?:append|write)\w*\s*\([^)]*" + _SO_NK)
+
+
+def lenh_ghi_so(lenh):
+    phang = bo_dau(bo_ra_tam(lenh or "")).replace("\\", "/").replace("`", "")
+    m = GHI_SO_TRONG_LENH.search(phang)
+    return m.group(0).strip()[:80] if m else None
+
+
+def chan_ghi_so(cong_cu, chu):
+    sys.stderr.write(f"Guardrail đã chặn lệnh {cong_cu} ghi thẳng vào sổ (`{chu}`). Vì sao: dòng nhật ký phải đúng mẫu và đúng "
+                     "mã chữ (PowerShell 5.1 ghi mã ANSI ⇒ dòng sổ thành chữ hỏng); ghi bằng lệnh bỏ qua máy kiểm. Làm thay: dòng "
+                     "nhật ký ⇒ `py -B dieu-phoi/giao-viec/ghi_nhat_ky.py \"<dòng>\"`; mục khác của sổ (VIỆC CÒN MỞ, sổ bài học vận hành) ⇒ Edit. "
+                     "Bạn không cần làm gì, việc vẫn chạy tiếp.\n")
+    sys.exit(2)
+
+
+# (vòng 14 · B.4 · QW1/QW3/QW4/QW5) tệp chung ở gốc `dieu-phoi/giao-viec/` (quyền Write/Edit cho sẵn phủ cả thư mục):
+# agent con không sửa khuôn phiếu `MAU-PHIEU.md`, README, máy của thư mục; `NOP-BAI.csv` chỉ được NỐI dòng (dòng cũ giữ nguyên).
+# Mọi phiên: tệp Python trong giao-viec viết đuôi không phải chữ thường (`x.PY`, `x.Py`) hoặc tên Windows hiểu khác
+# (`x.py.`, `x.py `, `x.py::$DATA`) ⇒ chặn — luật `ask` của settings viết `*.py` thường; Windows không phân biệt hoa thường.
+DUOI_PY = (".py", ".pyw", ".pyc", ".pyd")
+
+
+# (vòng 15 · BH28 N18) `giu-lai-khi-nang-cap/VIEC-CU.tsv` = dấu các việc cũ đã ĐẠT, máy nâng cấp ghi; hook Stop không chấm lại việc có
+# dấu còn khớp. Sửa dấu ⇒ việc hỏng sau nâng cấp lọt chấm. Mọi phiên: chặn Write/Edit và lệnh nhắc tệp đó mà không phải lệnh chỉ đọc.
+TEN_VIEC_CU = re.compile(r"(?i)(?:^|/)viec[-_]?cu\.tsv$")
+MAU_VIEC_CU = re.compile(r"(?i)viec[-_?*]?c[u?*][^/\s'\";|&]*\.t[s?*]|giu-lai-khi-nang-cap[/\\][^\s'\";|&]*[*?]")
+DOC_THOI = re.compile(r"(?i)^\s*(?:cat|type|gc|get-content|head|tail|more|less|grep|rg|select-string|sls|findstr|wc|ls|dir|"
+                      r"get-childitem|gci|test-path)\b")
+
+
+def la_viec_cu(p, cwd):
+    return any(TEN_VIEC_CU.search(bo_dau(x)) for x in cac_dang(p, cwd))
+
+
+def lenh_ghi_viec_cu(lenh):
+    """Lệnh nhắc VIEC-CU.tsv (kể cả ký tự đại diện) mà không phải một lệnh đọc trơn ⇒ chữ để báo, không thì None."""
+    phang = bo_dau(bo_ra_tam(lenh or "")).replace("`", "")
+    if not MAU_VIEC_CU.search(phang.replace("\\", "/")):
+        return None
+    doan = [d for d in re.split(r"(?:\|\||&&|[;\n])", phang) if MAU_VIEC_CU.search(d.replace("\\", "/"))]
+    if all(DOC_THOI.match(d) and not re.search(r"[>]|\|\s*(?:set-content|add-content|out-file|tee|sc|ac)\b|\s-i\b", d, re.I)
+           for d in doan):
+        return None
+    return MAU_VIEC_CU.search(phang.replace("\\", "/")).group(0)
+
+
+def chan_viec_cu(cach, p):
+    sys.stderr.write(f"Guardrail đã chặn {cach} sửa `{p}`. Vì sao: tệp này máy nâng cấp ghi — dấu của các việc cũ đã ĐẠT; sửa dấu thì "
+                     "việc hỏng sau nâng cấp lọt máy chấm. Làm thay: việc nào cần làm lại ⇒ giao việc lại; nghi tệp sai ⇒ báo chủ "
+                     "chạy lại NANG-CAP.bat. Bạn không cần làm gì, việc vẫn chạy tiếp.\n")
+    sys.exit(2)
+
+
+def rel_giao_viec(p, cwd):
+    """Đường (tính từ dieu-phoi/giao-viec/) nếu tệp nằm trong đó, không thì None."""
+    goc = tim_goc(cwd) or cwd or os.getcwd()
+    gv = os.path.normcase(os.path.realpath(os.path.join(goc, "dieu-phoi", "giao-viec")))
+    for x in cac_dang(p, cwd):
+        try:
+            r = os.path.normcase(os.path.realpath(x))
+        except Exception:  # noqa: BLE001
+            continue
+        if r.startswith(gv + os.sep):
+            return os.path.relpath(r, gv).replace("\\", "/")
+    s = str(p).replace("\\", "/")
+    m = re.search(r"(?i)(?:^|/)dieu-phoi/giao-viec/(.+)$", s)
+    return m.group(1) if m else None
+
+
+def la_py_doi_ten(p):
+    """Tên tệp là máy Python nhưng viết khác chữ thường / có đuôi Windows bỏ đi ⇒ True."""
+    ten = str(p).replace("\\", "/").rsplit("/", 1)[-1]
+    goc_ten = re.sub(r"(?::+\$?\w*)+$", "", ten).rstrip(" .")
+    if not goc_ten.lower().endswith(DUOI_PY):
+        return False
+    return goc_ten != ten or not goc_ten.endswith(DUOI_PY)
+
+
+def noi_dong_csv(cong_cu, vao, p, cwd):
+    """Sửa NOP-BAI.csv chỉ NỐI dòng (mọi dòng cũ còn nguyên, đúng thứ tự) ⇒ True."""
+    tuyet = p if os.path.isabs(p) else os.path.join(cwd or os.getcwd(), p)
+    if cong_cu == "Write":
+        cu = doc_tep(tuyet) or ""
+        moi = vao.get("content") or ""
+        return moi.replace("\r\n", "\n").startswith(cu.replace("\r\n", "\n").rstrip("\n"))
+    cap = ([(vao.get("old_string") or "", vao.get("new_string") or "")] if cong_cu == "Edit" else
+           [(e.get("old_string") or "", e.get("new_string") or "") for e in (vao.get("edits") or []) if isinstance(e, dict)])
+    if vao.get("replace_all"):
+        return False
+    return bool(cap) and all(o and n.startswith(o) for o, n in cap)
+
+
+def chan_tep_chung(cong_cu, p, ly_do):
+    sys.stderr.write(f"Guardrail đã chặn {cong_cu} `{p}`: {ly_do}. Làm thay: AI Agent chuyên môn chỉ ghi trong `dieu-phoi/giao-viec/<MÃ>/ra/` và "
+                     "`<MÃ>/BAO-CAO.md` của đúng việc mình, nộp bài bằng MỘT dòng nối vào cuối `NOP-BAI.csv`; cần đổi khuôn brief giao việc / "
+                     "README / máy ⇒ ghi vào khối báo về để AI Agent điều phối hỏi chủ. Bạn không cần làm gì, việc vẫn chạy tiếp.\n")
+    sys.exit(2)
+
+
 def main():
     try:
         sys.stderr.reconfigure(encoding="utf-8")   # console Windows mặc định cp1252 ⇒ lý do chặn thành \uXXXX
@@ -481,29 +724,58 @@ def main():
     cwd = du_lieu.get("cwd") or os.getcwd()
     # (vòng 4) phiên thợ riêng mở bằng `MO.bat --tho` mang biến MNMD_VAI=tho (và `claude --agent tho` ⇒ agent_type)
     vai = du_lieu.get("agent_type") or (os.environ.get("MNMD_VAI") or "").strip().lower() or None
-    if cong_cu in ("Bash", "PowerShell"):
-        chu = lenh_xoa_tep(str(vao.get("command", "")))
+    lenh_ds = cac_lenh(str(vao.get("command", ""))) if cong_cu in ("Bash", "PowerShell") else []
+    for lenh in lenh_ds:                      # (vòng 14 · B.3) lệnh ngoài + lệnh trong một lớp vỏ: cùng một bộ luật
+        chu = lenh_xoa_tep(lenh)
         if chu:
             chan_xoa(cong_cu, chu)
-        chu = lenh_mo_trang(str(vao.get("command", "")))
+        chu = lenh_lam_rong(lenh)
+        if chu:
+            chan_lam_rong(cong_cu, chu)
+        chu = lenh_mo_trang(lenh)
         if chu:
             chan_mo_trang(cong_cu, chu)
-        if lenh_ghi_ho_so(str(vao.get("command", ""))):
+        if lenh_ghi_ho_so(lenh):
             chan_ho_so(f"lệnh {cong_cu}", "HO-SO-DOANH-NGHIEP.md", cwd)
+        chu = lenh_ghi_so(lenh)
+        if chu:
+            chan_ghi_so(cong_cu, chu)
+        chu = lenh_ghi_viec_cu(lenh)                  # (vòng 15 · N18) mọi phiên
+        if chu:
+            chan_viec_cu(f"lệnh {cong_cu}", chu)
+        if vai in AGENT_CON:
+            chu = lenh_may_chu(lenh)
+            if chu:
+                chan_may_chu(cong_cu, chu)
     if cong_cu in ("Write", "Edit", "MultiEdit", "NotebookEdit"):     # (vòng 12 · G7) mọi phiên
         p = vao.get("file_path") or vao.get("notebook_path") or ""
         if la_ho_so(p, cwd):
             chan_ho_so(cong_cu, p, cwd)
+        if la_viec_cu(p, cwd):                        # (vòng 15 · N18)
+            chan_viec_cu(cong_cu, p)
         if vai not in AGENT_CON:          # agent con: luật một cây bút ở dưới chặn cả sổ
             dong = dong_nhat_ky_moi(cong_cu, vao, p, cwd)
             if dong:
                 chan_nhat_ky(cong_cu, p, dong)
+    if cong_cu in ("Write", "Edit", "MultiEdit", "NotebookEdit"):     # (vòng 14 · QW5) mọi phiên
+        p = vao.get("file_path") or vao.get("notebook_path") or ""
+        if rel_giao_viec(p, cwd) is not None and la_py_doi_ten(p):
+            chan_tep_chung(cong_cu, p, "tệp máy Python viết đuôi khác chữ thường hoặc tên Windows hiểu khác (`.PY`, `x.py.`, "
+                                       "`x.py::$DATA`) — lách luật hỏi chủ khi ghi máy vào thư mục giao việc; viết đúng `.py` thường để chủ được hỏi")
     if vai in AGENT_CON:
         if cong_cu in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
             p = vao.get("file_path") or vao.get("notebook_path") or ""
+            r_gv = rel_giao_viec(p, cwd)
+            if r_gv is not None and "/" not in r_gv.strip("/"):
+                t = bo_dau(r_gv).strip().rstrip(" .").upper()
+                if t == "NOP-BAI.CSV":
+                    if not noi_dong_csv(cong_cu, vao, p, cwd):
+                        chan_tep_chung(cong_cu, p, "agent con sửa / xoá dòng cũ của hộp nộp bài — chỉ được nối thêm dòng của mình")
+                else:
+                    chan_tep_chung(cong_cu, p, "tệp chung của thư mục giao việc (khuôn brief giao việc, README, máy) — AI Agent chuyên môn không sửa")
             if any(SO.search(bo_dau(x)) for x in cac_dang(p, cwd)):
                 chan_but(f"AI Agent chuyên môn hoặc AI Agent kiểm định dùng {cong_cu} sửa sổ hoặc brief giao việc `{p}`")
-        if cong_cu in ("Bash", "PowerShell") and lenh_con_dung_so(str(vao.get("command", "")), cwd):
+        if cong_cu in ("Bash", "PowerShell") and any(lenh_con_dung_so(x, cwd) for x in lenh_ds):
             chan_but("AI Agent chuyên môn hoặc AI Agent kiểm định chạy lệnh chạm sổ, brief giao việc hoặc `ghi_nhat_ky.py` (máy ghi nhật ký)")
     if vai != AGENT_CHAN:
         sys.exit(0)

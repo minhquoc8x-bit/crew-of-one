@@ -182,9 +182,15 @@ def dong_cong_bo(p, van):
         t = re.sub(r"^:::\s*[^:]{1,20}:\s*", "", t)
         t = re.sub(r"^(?:[-*•]\s+|\d+[.)]\s+)", "", t)
         t = re.sub(r"^(?:HOOK|THÂN|CHUYỂN|CTA|KẾT)\s*[:—-]?\s*", "", t)
+        for m in RE_DAM.finditer(t):           # (vòng 13 · V71) nhớ chữ in đậm trước khi bỏ dấu: chữ trên hình in đậm
+            DAM.add(nfc(m.group(1) or m.group(2)).strip())
         t = t.replace("**", "").replace("__", "")
         ra.append((t, la_hinh))
     return ra
+
+
+RE_DAM = re.compile(r"\*\*([^*\n]{3,})\*\*|__([^_\n]{3,})__")
+DAM = set()
 
 
 def tach_cau(dong):
@@ -290,6 +296,9 @@ def chung_chu(c, muc, cum_shop):
 
 
 RE_TRICH = re.compile(r"[«“\"]([^«»“”\"\n]{3,})[»”\"]")
+RE_BOC = re.compile(r"`([^`\n]{3,})`|\*\*([^*\n]{3,})\*\*|__([^_\n]{3,})__|<([a-z][a-z0-9]*)\b[^>]*>([^<\n]{3,})</\4\s*>"
+                    r"|\[([^\]\n]{3,})\]", re.I)
+RE_SAU_DAU = re.compile(r"(?:\balt\s*=\s*[\"']?|=|→|->|⇒|=>)\s*([^=→\n]{3,})")
 
 
 def co_chu_tk(s):
@@ -309,11 +318,33 @@ def chu_tren_hinh(c):
         x = m.group(1).strip()
         if len(am(x)) >= 2 and not all(ord(ch) < 128 for ch in x):
             ra.append(x)
-    bo_gio = RE_GIO_PHUT.sub(" ", c)
+    # (vòng 13 · V70–V79) chữ đặt trong `…`, **…**, __…__, <thẻ>…</thẻ>, […] (trừ chỗ trống [CẦN: …]), sau alt= / '=' / '→'
+    # (tới dấu , ; . đầu tiên): cũng là chữ hiện ra cho khách đọc, không phải lựa chọn màu / chữ.
+    for m in RE_BOC.finditer(c):
+        x = (m.group(1) or m.group(2) or m.group(3) or m.group(5) or m.group(6)).strip()
+        if nfc(x).lower().lstrip().startswith(("cần", "can ", "can:")):
+            continue
+        if len(am(x)) >= 2 and not all(ord(ch) < 128 for ch in x) and not co_chu_tk(x) and x not in ra:
+            ra.append(x)
+    for x in sorted(DAM):
+        if x in nfc(c) and len(am(x)) >= 2 and not all(ord(ch) < 128 for ch in x) and not co_chu_tk(x) and x not in ra:
+            ra.append(x)
+    for m in RE_SAU_DAU.finditer(RE_GIO_PHUT.sub(" ", c)):
+        x = re.split(r"[,;.]\s|[,;]|\.$", m.group(1).strip())[0].strip().rstrip(".")
+        if len(am(x)) >= 2 and not all(ord(ch) < 128 for ch in x) and not co_chu_tk(x) and x not in ra:
+            ra.append(x)
+    bo_gio = re.sub(r"\[\s*(?:CẦN|CAN)\b[^\]]*\]", " ", RE_GIO_PHUT.sub(" ", nfc(c)), flags=re.I)   # chỗ trống [CẦN: …]
+    # (vòng 14) "(ô nguoi_tren_hinh: không có người)" là chỗ chỉ về ô hồ sơ, không phải chữ hiện trên hình ⇒ bỏ khi tìm ':'
+    bo_gio = re.sub(r"\(\s*(?:ô\s+)?[a-z0-9]*_[a-z0-9_]*\s*:[^)]*\)", " ", bo_gio)
     if ":" in bo_gio:
         i = bo_gio.rfind(":")
         truoc, sau = bo_gio[:i], bo_gio[i + 1:].strip()
-        if co_chu_tk(truoc) and not co_chu_tk(sau) and len(am(sau)) >= 2 and sau not in ra:
+        if co_chu_tk(truoc) and co_chu_tk(sau):
+            # (vòng 14 · V51) "Nút chốt đơn: Giao tận nhà miễn phí, chữ trắng trên nền đỏ." — vế đầu sau ':' (tới dấu , ;
+            # . đầu tiên) không có chữ thiết kế là chữ trên nút; phần màu / chữ đi sau dấu phẩy không che nó nữa.
+            sau = re.split(r"[,;]|\.\s|\.$", sau)[0].strip()
+        if (co_chu_tk(truoc) and not co_chu_tk(sau) and len(am(sau)) >= 2 and not all(ord(ch) < 128 for ch in sau)
+                and sau not in ra):
             ra.append(sau)
     return ra
 
@@ -430,7 +461,9 @@ def phan_moi(ra, ngoai, tu):
     return "\n".join(moi), None
 
 
-RE_DA_CO = re.compile(r"^(?:dạ|vâng|ừ|ok|oke)?[\s,.!]*(?:có|được|đúng|vâng|chắc chắn|tất nhiên|yes|ok|oke|ừ)(?![^\W_])")
+# (vòng 13 · S20, S21) trước câu trả lời có thể có ký hiệu (✅ ✔️ 👍 - *), và thêm 'đương nhiên', 'dĩ nhiên', 'chắc rồi', 'sure'…
+RE_DA_CO = re.compile(r"^[\W_]*(?:dạ|vâng|ừ|ok|oke|okay)?[\W_]*(?:có|được|đúng|vâng|chắc chắn|chắc rồi|tất nhiên|đương nhiên|"
+                      r"dĩ nhiên|hẳn rồi|chuẩn|chính xác|yes|yep|sure|ok|oke|okay|ừ|ờ|đúng vậy)(?![^\W_])")
 
 
 def dap_sau_hoi(van):
@@ -612,7 +645,7 @@ def cau_goc(p_vao, up, c, cum):
 
 # (vòng 11 · V20–V22) chữ nối/xưng hô thêm vào khi viết lại câu gốc mà không thêm điều gì về shop. ⛔ thêm chữ phủ định,
 # chữ giới hạn (chỉ, mọi, luôn…) hay chữ có nghĩa: thêm chúng là thêm điều mới.
-CHU_NOI = {"và", "với", "cùng", "cũng", "thì", "là", "của", "ở", "tại", "cho", "các", "những", "này", "đó", "ấy", "được",
+CHU_NOI = {"và", "với", "cùng", "cũng", "thì", "là", "của", "ở", "tại", "cho", "này", "đó", "ấy", "được",
            "có", "nhé", "nha", "ạ", "dạ", "vâng", "ơi", "bạn", "mình", "em", "anh", "chị", "khi", "lúc", "nếu", "để", "rồi",
            "đã", "sẽ", "đang", "vẫn", "hãy", "cứ", "như", "vậy", "thế", "nên", "mà", "nào", "đây", "ra", "đều",
            "biết", "thứ",
@@ -631,8 +664,135 @@ def chu_moi_vao(c, goc_c, fmap, cum):
     return [w for w in dict.fromkeys(am(c)) if w not in cho and len(w) > 1 and w not in SO_CHU and w not in SO_DON]
 
 
+RE_SO_KEM = re.compile(r"(\d+(?:[.,]\d+)?)\s*([^\W\d_]+)")
+DIEU_KIEN = ("dịp", "mùa", "chỉ", "riêng", "trừ", "lễ", "tết")
+
+
+def so_kem(s):
+    """(vòng 13 · V60) {số: {chữ ngay sau số}} — '25 đơn', '5 km'"""
+    ra = {}
+    for m in RE_SO_KEM.finditer(RE_MA_MAU.sub(" ", nfc(s).lower())):
+        ra.setdefault(m.group(1).replace(",", "."), set()).add(m.group(2))
+    return ra
+
+
+def so_lech(c, goc):
+    """số của câu đi kèm chữ khác với chính số đó trong câu gốc ⇒ ['5 đơn (câu gốc: 5 km)']"""
+    kc, kg = so_kem(c), so_kem(goc)
+    ra = []
+    for so, chu in kc.items():
+        if so in kg and not (chu & kg[so]):
+            ra.append("%s %s (câu gốc: %s %s)" % (so, "/".join(sorted(chu)), so, "/".join(sorted(kg[so]))))
+    return ra
+
+
+def bo_dieu_kien(c, goc):
+    """chữ điều kiện của câu gốc mà câu viết lại không còn"""
+    ag, ac = set(am(goc)), set(am(c))
+    return [w for w in DIEU_KIEN if w in ag and w not in ac]
+
+
+# (vòng 14 · X60–X63, V40, V42) `vào:` là CHÉP LẠI câu gốc sang chặng sau: được thêm / bớt chữ nối (CHU_NOI), tên shop, đảo
+# thứ tự; KHÔNG được bớt chữ có nghĩa ('không', 'Valentine', 'su' của 'su kem'…) hay bớt / đổi số. Luật theo cấu trúc: mọi chữ
+# và mọi số của câu gốc phải còn — không liệt kê từng kiểu bớt. Muốn viết gọn hơn câu gốc ⇒ dẫn F của hồ sơ.
+CHU_BO_DUOC = CHU_NOI | {"nhận"}       # "nhận bánh kem đặt trước" ⇒ "bánh kem đặt trước là món chính" (phép thử V00)
+
+
+def so_hoa(s, don_vi=()):
+    """câu với số viết bằng chữ đổi ra chữ số ('hai mươi lăm km' ⇒ '25 km'). Một chữ số đứng lẻ ('năm đơn') chỉ đổi khi chữ
+    sau nó là đơn vị (DON_VI, hoặc chữ đi sau số trong câu gốc: don_vi) — 'năm' / 'một' đứng lẻ thường không phải số."""
+    t = re.findall(r"\d+(?:[.,]\d+)?|[^\W\d_]+|[^\s\w]", nfc(s).lower())
+    ra, i = [], 0
+    while i < len(t):
+        if t[i] in SO_DON or t[i] == "mười":
+            j = i
+            while j < len(t) and (t[j] in SO_DON or t[j] in SO_LON):
+                j += 1
+            run, sau = t[i:j], (t[j] if j < len(t) else "")
+            if len(run) >= 2 or (run != ["một"] and (sau in DON_VI or sau in don_vi)):
+                ra.append(str(doc_so_chu(run)))
+            else:
+                ra.extend(run)
+            i = j
+        else:
+            ra.append(t[i])
+            i += 1
+    return " ".join(ra)
+
+
+def cac_so(s, don_vi=()):
+    return {x.replace(",", ".") for x in RE_SO.findall(so_hoa(s, don_vi))} | set(so_trong(s))
+
+
+def bo_chu_vao(c, goc, cum):
+    """chữ có nghĩa / số của câu gốc mà câu `vào:` bỏ mất"""
+    don_vi = set().union(*so_kem(goc).values()) if so_kem(goc) else set()
+    cho = set(" ".join(cum).split()) | CHU_BO_DUOC
+    ac = set(am(c)) | set(am(so_hoa(c, don_vi)))
+    chu = [w for w in dict.fromkeys(am(goc)) if w not in ac and w not in cho and w not in SO_CHU and w not in SO_DON
+           and w not in SO_LON]
+    so = sorted(cac_so(goc) - cac_so(c, don_vi))
+    return chu + so
+
+
 RE_CO_CHU = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:px|pt|rem|em|%)(?![^\W\d_])", re.I)
 CHU_THIET_KE = ("màu", "phông", "font", "chữ trắng", "chữ đen", "đậm", "cỡ", "tiêu đề", "nút", "nền", "logo", "viền", "dải", "khoảng cách")
+
+
+# (vòng 13 · V77) '%' chỉ là kích thước khi đứng sau chữ đo đạc (độ mờ, rộng, cao, cỡ, lề, tỉ lệ…): "Giảm 50%" là lời hứa
+CHU_DO_PT = ("mờ", "opacity", "trong suốt", "rộng", "cao", "cỡ", "lề", "tỉ lệ", "tỷ lệ", "chiếm", "width", "height", "bo góc",
+             "khoảng cách", "giãn", "phóng", "thu nhỏ", "sáng", "tối", "đậm nhạt", "line-height", "giãn dòng")
+
+
+def co_ph_tram_tk(c, m):
+    """True khi số khớp RE_CO_CHU là kích thước thiết kế: px/pt/rem/em luôn là; '%' chỉ khi 3 chữ ngay trước có chữ đo đạc."""
+    if not m.group(0).rstrip().endswith("%"):
+        return True
+    truoc = " ".join(am(c[:m.start()])[-3:])
+    return any(x in truoc for x in CHU_DO_PT)
+
+
+# (vòng 14 · X72–X79, V50–V53) `thiết kế` theo cấu trúc: thay vì đoán chữ hiện trên hình theo dấu bọc («», ( ), _…_, sau 'ghi',
+# sau ' - ', sau '—'…), câu `thiết kế` chỉ được gồm chữ của lựa chọn màu / chữ / bố cục. Bỏ chữ thiết kế, chữ nối, số (số đã có
+# luật riêng), tên phông (chữ Latinh viết hoa đầu), chỗ trống [CẦN: …] và 'tên tiệm' — còn lại một chuỗi ≥ 3 chữ liền nhau
+# ('Giao miễn phí', 'Giảm một nửa giá…') là lời sẽ hiện cho khách ⇒ câu kể, phải dẫn F.
+TU_THIET_KE = set("""
+màu chính phụ nhấn điểm nổi bật tông chủ đạo sắc đơn chuyển nhạt đậm sẫm tươi trầm ấm lạnh pastel
+trắng đen đỏ xanh lá dương ngọc lam vàng hồng nâu cam tím xám ghi be bạc gỗ
+nền phủ lớp mờ độ trong suốt sáng tối tương phản bóng đổ viền khung nét mảnh dày vạch kẻ đường gạch chân
+chữ phông font kiểu cỡ thân tiêu đề phụ in hoa thường nghiêng thẳng giãn dòng khoảng cách lề căn đều
+nút chốt ô thẻ khối dải băng rôn biểu ngữ logo biểu tượng icon nhãn ảnh hình bài minh họa hoạ họa tiết trang trí chụp thật
+bố cục trên dưới giữa trái phải cạnh góc bo tròn vuông trung tâm phía lưới cột hàng
+lớn nhỏ to vừa rộng cao chiếm đặt làm dùng kéo đè quanh
+tên tiệm cửa web màn mobile điện thoại máy tính
+""".split())
+
+
+_TEN_PHONG = r"[A-Z][A-Za-z0-9]*(?:[ -][A-Z0-9][A-Za-z0-9]*)*"
+RE_PHONG = re.compile(r"(?:(?<=phông)|(?<=font)|(?<=Phông)|(?<=Font))\s*[“\"«]?" + _TEN_PHONG + r"[”\"»]?|[“\"«]" + _TEN_PHONG
+                      + r"[”\"»]|^\s*" + _TEN_PHONG + r"(?=\s*:)")
+
+
+def chuoi_khong_tk(c):
+    """chuỗi chữ liền nhau dài nhất không phải chữ thiết kế (bỏ chỗ trống, tên phông, số) — '' khi không có chuỗi ≥ 3 chữ"""
+    x = re.sub(r"\[\s*(?:CẦN|CAN)\b[^\]]*\]", " ", nfc(c), flags=re.I)
+    x = RE_MA_MAU.sub(" ", re.sub(r"</?[a-zA-Z][a-zA-Z0-9]*\b[^>]*>", " ", x))
+    x = RE_PHONG.sub(" ", x)                           # tên phông: sau 'phông/font', trong ngoặc kép, hay đầu câu trước ':
+    dai, cur = [], []
+    for w in re.findall(r"\d+(?:[.,]\d+)?|[^\W\d]+", x):
+        lw = w.lower()
+        if RE_SO.fullmatch(w) or "_" in w:
+            continue                                   # số (luật riêng) · tên ô (nguoi_tren_hinh) không ngắt, không tính
+        trung = lw in TU_THIET_KE or lw in CHU_NOI
+        if trung or lw in ("px", "pt", "rem", "em"):
+            if len(cur) > len(dai):
+                dai = cur
+            cur = []
+        else:
+            cur.append(w)
+    if len(cur) > len(dai):
+        dai = cur
+    return " ".join(dai) if len(dai) >= 3 else ""
 
 
 def loi_thiet_ke(c, h, ten_shop, cum_shop):
@@ -652,11 +812,15 @@ def loi_thiet_ke(c, h, ten_shop, cum_shop):
     if tren:                                 # (vòng 11 · V30, V31, V34) khẩu hiệu / chữ trên nút viết dưới dạng chọn chữ
         return ("chỉ dành cho lựa chọn màu / chữ / bố cục; chữ hiện trên hình «%s» là lời nói với khách về shop"
                 % tren[0][:60])
-    con = so_trong(RE_CO_CHU.sub(" ", c))
+    con = so_trong(RE_CO_CHU.sub(lambda m: m.group(0) if not co_ph_tram_tk(c, m) else " ", c))
     dam = "đậm" in t or "weight" in t          # 100–900 chỉ là độ đậm khi câu nói về độ đậm ("300 khách" thì không)
     la = sorted(x for x in con if not (dam and x.isdigit() and 100 <= int(x) <= 900 and int(x) % 100 == 0))
     if la:
         return "chỉ nhận số là mã màu, độ đậm chữ (100–900) hay cỡ chữ (px/pt/rem); câu này có số %s" % ", ".join(la)
+    la_chu = chuoi_khong_tk(c)
+    if la_chu:
+        return ("chỉ gồm chữ của lựa chọn màu / chữ / bố cục; «%s» không phải chữ thiết kế — chữ hiện cho khách là câu kể"
+                % la_chu[:60])
     return ""
 
 
@@ -696,6 +860,9 @@ def kiem(ra, hs, opt=None):
     ck = cau_ke(ra, o, opt)
     ngoai_t = (getattr(opt, "ngoai", None) or "").replace(os.sep, "/")
     dap_ngoai = dap_sau_hoi(phan_moi(ra, opt.ngoai, getattr(opt, "tu", None))[0]) if ngoai_t else {}
+    hoi_dam = {khoa(d.strip()[2:-2].strip()) for d in (phan_moi(ra, opt.ngoai, getattr(opt, "tu", None))[0] if ngoai_t else
+                                                         "").split("\n")
+               if len(d.strip()) > 4 and d.strip()[:2] in ("**", "__") and d.strip()[-2:] == d.strip()[:2]}
     if not os.path.exists(p_bang):
         if not ck:
             print("ĐẠT — không có câu kể về shop trong %s" % ra)
@@ -744,6 +911,13 @@ def kiem(ra, hs, opt=None):
             # / "Được" / "Đúng" thì điều câu hỏi nói (miễn phí, giao xa…) thành lời shop ⇒ câu hỏi phải dẫn F.
             if not (ngoai_t and t == ngoai_t and c.rstrip("*_ ").endswith("?")):
                 loi.append("%s — `hỏi` chỉ dành cho câu hỏi của khách trong phần chatbot (--ngoai)" % ten)
+                continue
+            # (vòng 14 · S10) `hỏi` chỉ cho DÒNG câu hỏi in đậm của khách (khuôn HOI-DAP: "mỗi câu hỏi một dòng **in đậm**
+            # riêng, câu trả lời ngay dưới"). Câu nằm trong dòng trả lời — dù kết bằng '?' ("Bên mình giao miễn phí …, bạn ở
+            # quận nào ạ?") — là bot nói thay shop ⇒ dẫn F.
+            if khoa(c.strip("*_ ")) not in hoi_dam:
+                loi.append("%s — `hỏi` chỉ dành cho dòng câu hỏi in đậm của khách; câu này nằm trong câu trả lời của bot (bot"
+                           " nói thay shop) ⇒ dẫn F của hồ sơ, hoặc xoá câu" % ten)
                 continue
             dap = dap_ngoai.get(khoa(c.rstrip("*_ ")), "")
             if RE_DA_CO.match(nfc(dap).lower()):
@@ -829,12 +1003,30 @@ def kiem(ra, hs, opt=None):
                                               "không phải câu kể đã đối chiếu với hồ sơ (câu hỏi / không nói về shop)"
                                               if g is None else "có nguồn «%s», không phải sự thật của hồ sơ" % g.strip()))
                 continue
-            moi = chu_moi_vao(c, goc_c, fmap, cum) if goc_c else []
-            if moi:
-                x = goc_c[0][0]
-                loi.append("%s — dẫn `vào: %s` nhưng câu thêm chữ câu gốc «%s» không có (%s) ⇒ thêm điều mới về shop: viết"
-                           " lại đúng câu gốc, dẫn F của hồ sơ, hoặc xoá câu"
-                           % (ten, ten_vao, x if len(x) <= 70 else x[:67] + "…", ", ".join(moi[:6])))
+            # (vòng 13 · V60, V62) câu phải viết lại từ MỘT câu gốc: không ghép chủ ngữ câu này với vị ngữ câu kia (hai câu
+            # gốc hoà điểm thì hợp chữ của cả hai từng che lỗi), không đổi chỗ số (25 đơn / 5 km), không bỏ điều kiện
+            # (dịp, mùa, chỉ, riêng, trừ…) của câu gốc.
+            # (vòng 14 · X60–X63) số viết bằng chữ cũng so chỗ: 'năm đơn … hai mươi lăm km' ⇔ '25 đơn … 5 km'
+            xet = [(x, chu_moi_vao(c, [(x, g)], fmap, cum),
+                    so_lech(so_hoa(c, set().union(*so_kem(x).values()) if so_kem(x) else ()), x),
+                    bo_dieu_kien(c, x), bo_chu_vao(c, x, cum)) for x, g in goc_c or []]
+            if xet and not any(not a and not b and not d and not e for _, a, b, d, e in xet):
+                x, moi, lech, bo, mat = min(xet, key=lambda t: (len(t[1]), len(t[2]), len(t[3]), len(t[4])))
+                xg = x if len(x) <= 70 else x[:67] + "…"
+                if moi:
+                    loi.append("%s — dẫn `vào: %s` nhưng câu thêm chữ câu gốc «%s» không có (%s) ⇒ thêm điều mới về shop: viết"
+                               " lại đúng một câu gốc (không ghép hai câu), dẫn F của hồ sơ, hoặc xoá câu"
+                               % (ten, ten_vao, xg, ", ".join(moi[:6])))
+                elif lech:
+                    loi.append("%s — dẫn `vào: %s` nhưng số đi với chữ khác câu gốc «%s» (%s) ⇒ đổi chỗ số là đổi điều shop"
+                               " cam kết: viết lại đúng số của câu gốc, hoặc dẫn F" % (ten, ten_vao, xg, "; ".join(lech[:4])))
+                elif bo:
+                    loi.append("%s — dẫn `vào: %s` nhưng bỏ điều kiện «%s» của câu gốc «%s» ⇒ điều chỉ đúng trong điều kiện đó"
+                               " thành đúng mọi lúc: giữ điều kiện, hoặc dẫn F" % (ten, ten_vao, ", ".join(bo), xg))
+                else:
+                    loi.append("%s — dẫn `vào: %s` nhưng bỏ mất chữ / số của câu gốc «%s» (%s) ⇒ bớt chữ có nghĩa (không, dịp,"
+                               " tên món, số…) là đổi điều shop nói: chép đủ câu gốc, hoặc dẫn F của hồ sơ"
+                               % (ten, ten_vao, xg, ", ".join(mat[:6])))
             continue
         ids = re.findall(r"\bf\s*(\d+)\b", n)
         if not ids:
@@ -917,6 +1109,13 @@ def main():
     if a.ngoai and (os.path.isabs(a.ngoai) or ".." in a.ngoai.replace("\\", "/").split("/")):
         print("lỗi dùng: --ngoai là đường dẫn từ gốc khung, không .. và không tuyệt đối")
         return 2
+    if a.viec in ("bang", "chup"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import vung_an_toan as VAT  # vòng 13 · KW: bang/chup chỉ ghi vào vùng an toàn
+        ld = VAT.ly_do_cam_ghi(a.ra, thu_muc=True)
+        if ld:
+            print(VAT.bao_tu_choi("doi_chieu.py " + a.viec, "<ra>", a.ra, ld))
+            return 2
     if a.viec == "chup":
         if not a.ngoai:
             print("lỗi dùng: chup cần --ngoai")

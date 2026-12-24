@@ -64,7 +64,7 @@ Windows dùng **`py`** (⛔ `python`), ⛔ `python3` (trên Windows là lối t�
 3. ⛔ **Viết lại luật cho gọn.** Mỗi đoạn trong `phong/` là một án lệ. Vá thì vá thêm.
 4. 🔴 **Đưa file ra ngoài (GitHub, gửi khách, đóng gói): chép TỪNG FILE theo danh sách**, ⛔ quét cả thư mục rồi chép. Lọc bí mật theo **ĐUÔI** (`.env`, `.key`, `.pem`) **và** theo tên (`khoa-api.env`), loại `__pycache__/`, `_tam/`. Chép xong **quét ngược** `py -B cong-cu/quet_khoa.py <thư mục>`. Git giữ vĩnh viễn kể cả khi xoá file sau.
 5. ⛔ **Mở `.env`, file khoá, file tên có chữ "key"** — `.claude/settings.json` chặn đọc cho mọi agent.
-6. ⛔ **Chép mã/skill/thư viện/font của người khác vào khung, hay tự tải bằng đường khác** (CDN, `npx`, `git clone`, `pip install` tay). Gói miễn phí không cần món bên thứ ba nào; Bản Trọn bộ có máy cài hỏi người mua trước khi tải. Khoá dịch vụ (API) là của người mua, chỉ qua biến môi trường.
+6. ⛔ **Chép mã/skill/thư viện/font của người khác vào khung, hay tự tải bằng đường khác** (CDN, `npx`, `git clone`, `pip install` tay). Gói miễn phí chỉ cần hai thư viện ảnh cho phòng Shop trên sàn (Pillow, numpy — người mua tự cài: `py -m pip install pillow numpy`, hỏi người mua trước khi chạy lệnh); Bản Trọn bộ có máy cài hỏi người mua trước khi tải. Khoá dịch vụ (API) là của người mua, chỉ qua biến môi trường.
 
 ## 7. Nghiệm thu
 Đo bằng **đầu ra** (file thật, ngày sửa, số dòng, so byte), không bằng trạng thái khai báo. Mục không đạt mà vẫn giao ⇒ nói thẳng ra. Nguyên tắc đủ: TRA-CUU mục 7.
@@ -76,6 +76,7 @@ Luật: `phong/AGENTS.md` mục 8 + **8b**. Mẫu khối chi tiết: TRA-CUU m�
 | Phòng | Thư mục | Trạng thái |
 |---|---|---|
 | 📣 Nội dung & Social | `phong/noi-dung-social/` | luật mọi ngành + máy kiểm bài · chạy trọn một vòng ra một bài đăng · sổ khuôn trống |
+| 🛒 Shop trên sàn — Shopee, TikTok Shop | `phong/shop-san/` | gói này có phần **dựng shop** (`dung_shop.py`: hồ sơ shop, bài riêng từng sàn, bộ ảnh PNG từ ảnh chụp thật, kịch bản video) · cần Pillow + numpy · sổ khuôn trống |
 | 🗂️ Văn phòng — phòng mẫu cho nhân viên văn phòng | `phong/van-phong/` | luật + skill `tro-ly-van-phong` · **chạy trên Claude.ai bằng skill, không qua Claude Code** · sổ khuôn trống |
 
 Bản Trọn bộ có thêm 6 phòng (Web, Video, YouTube, SEO/GEO, Phễu, Khách hàng) + Phòng Khởi Tạo — **không có trong gói này**: việc của các phòng đó ⇒ Điều phối giữ việc, ⛔ giao thợ (giao cho phòng không có luật là chôn việc). ⚠️ Không mở hai phòng cùng lúc.

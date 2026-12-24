@@ -3,7 +3,10 @@
 Dựng hồ sơ nhỏ + thư mục ra tạm; kiểm: chưa điền ⇒ TRƯỢT; điền đúng ⇒ ĐẠT; câu BỊA còn trong bài ⇒ TRƯỢT;
 dẫn F không dính câu (số khác) ⇒ TRƯỢT; sửa hồ sơ sau khi lập bảng ⇒ TRƯỢT; đọc số chữ đúng; (vòng 10) câu bịa đi đường
 `vào:` qua tệp .json, câu hỏi, câu không nói về shop, nhãn, tệp sâu, tệp nháp, tệp của chính chặng ⇒ TRƯỢT; (vòng 10 · chặng 6) phần MỚI dưới `## R` của tệp ngoài ra/ (--ngoai); (vòng 10 · K7) nguồn `thiết kế` của chặng nhận diện;
-(vòng 11) `vào:` so với câu gốc, chữ hiện trên hình không nhận `thiết kế`, dưới ## R câu hỏi vào bảng và `chung` không nhận."""
+(vòng 11) `vào:` so với câu gốc, chữ hiện trên hình không nhận `thiết kế`, dưới ## R câu hỏi vào bảng và `chung` không nhận.
+(vòng 13) `vào:` viết lại từ MỘT câu gốc (không ghép hai câu, không đổi chỗ số, không bỏ điều kiện); `thiết kế` không nhận chữ trong `…`, **…**, <thẻ>, [ ], alt=, sau = / →, số % của lời hứa; trả lời mở bằng ký hiệu / "Đương nhiên" là xác nhận.
+(vòng 14) `vào:` chép đủ chữ và số câu gốc (bớt 'không', bớt dịp, đổi số viết bằng chữ ⇒ TRƯỢT); `thiết kế` chỉ gồm chữ thiết
+kế (chuỗi ≥ 3 chữ ngoài từ vựng thiết kế ⇒ TRƯỢT, mọi kiểu bọc); `hỏi` chỉ cho dòng câu hỏi in đậm."""
 import os
 import re
 import subprocess
@@ -19,6 +22,22 @@ for _s in (_sys_utf8.stdout, _sys_utf8.stderr):
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAY = os.path.join(GOC, "cong-cu", "doi_chieu.py")
 sys.path.insert(0, os.path.join(GOC, "cong-cu"))
+# vòng 13 · KW: doi_chieu `bang`/`chup` chỉ ghi vào vùng an toàn ⇒ thư mục thử nằm trong `_tam/` của gốc (không ở gốc trần)
+_TAM = os.path.join(GOC, "_tam")
+_TAM_MOI = not os.path.isdir(_TAM)
+os.makedirs(_TAM, exist_ok=True)
+
+
+def _don_tam():
+    if _TAM_MOI:
+        try:
+            os.rmdir(_TAM)
+        except OSError:
+            pass
+
+
+import atexit  # noqa: E402
+atexit.register(_don_tam)
 import doi_chieu as DC  # noqa: E402
 
 HO_SO = """# HỒ SƠ
@@ -204,7 +223,7 @@ with tempfile.TemporaryDirectory() as t:
       "CHÍNH chặng này", dau_vao=[os.path.join(ra2, "bai.md")])
 
 # (vòng 10 · chặng 6) câu riêng chatbot thêm dưới `## R` của một tệp NGOÀI ra/: chỉ đối chiếu dòng mới so với ảnh chụp
-with tempfile.TemporaryDirectory(dir=GOC, prefix=".thu-doi-chieu-") as t:
+with tempfile.TemporaryDirectory(dir=_TAM, prefix=".thu-doi-chieu-") as t:
     hs = os.path.join(t, "HO-SO.md")
     open(hs, "w", encoding="utf-8").write(HO_SO)
     ngoai = os.path.relpath(os.path.join(t, "HOI-DAP.md"), GOC).replace(os.sep, "/")
@@ -362,7 +381,7 @@ with tempfile.TemporaryDirectory() as t:
         thu(ten, (m == 0) if dat else (vao_bang and m == 1 and "chữ hiện trên hình" in out))
 
 # (vòng 11 · phá thử S2–S4) dưới ## R: câu hỏi vào bảng (`hỏi` khi câu trả lời tự nói rõ), `chung` không nhận
-with tempfile.TemporaryDirectory(dir=GOC, prefix=".thu-doi-chieu-") as t:
+with tempfile.TemporaryDirectory(dir=_TAM, prefix=".thu-doi-chieu-") as t:
     import shutil
     hs = os.path.join(t, "HO-SO.md")
     open(hs, "w", encoding="utf-8").write(HO_SO)
@@ -399,9 +418,192 @@ with tempfile.TemporaryDirectory(dir=GOC, prefix=".thu-doi-chieu-") as t:
         m, out = chay("kiem", ra, *O)
         thu(ten, (m == 0) if dat else (m == 1 and chu in out))
 
+# (vòng 13 · phá thử V60–V62) `vào:` viết lại từ MỘT câu gốc: không đổi chỗ số, không ghép hai câu, không bỏ điều kiện
+with tempfile.TemporaryDirectory() as t:
+    import json
+    import shutil
+    hs = os.path.join(t, "HO-SO.md")
+    open(hs, "w", encoding="utf-8").write(HO_SO + "- gioi_han: mỗi ngày nhận tối đa 20 khách trong bán kính 3 km\n"
+                                          "- dip_le: dịp Tết chỉ nhận tối đa 10 khách\n")
+    fid = {k: f for f, k, _m in DC.su_that(DC.doc_ho_so(hs))}
+    GOC1 = ("Tiệm Thử nhận sơn gel và gội đầu dưỡng sinh.\n"
+            "Mỗi ngày Tiệm Thử nhận tối đa 20 khách trong bán kính 3 km.\n"
+            "Dịp Tết Tiệm Thử chỉ nhận tối đa 10 khách.\n")
+    NG1 = {"sơn gel": fid["san_pham_dich_vu"], "20 khách": fid["gioi_han"], "Tết": fid["dip_le"]}
+
+    def v13(ten_ca, cau2, mong_dat, chu=""):
+        ra1 = os.path.join(t, "W-1-web", "ra")
+        ra2 = os.path.join(t, "W-2-noi-dung-social", "ra")
+        for r in (ra1, ra2):
+            shutil.rmtree(os.path.dirname(r), ignore_errors=True)
+            os.makedirs(r)
+        open(os.path.join(ra1, "nhan-dien.md"), "w", encoding="utf-8").write(GOC1)
+        chay("bang", ra1, "--ho-so", hs)
+        dien(os.path.join(ra1, "doi-chieu.txt"), lambda c: next(v_ for k_, v_ in NG1.items() if k_ in c))
+        open(os.path.join(ra2, "bai.md"), "w", encoding="utf-8").write(cau2 + "\n")
+        json.dump({"dau_vao": [os.path.join(ra1, "nhan-dien.md")]}, open(os.path.join(ra2, "ban-giao.json"), "w", encoding="utf-8"))
+        chay("bang", ra2, "--ho-so", hs)
+        dien(os.path.join(ra2, "doi-chieu.txt"), lambda c: "vào: nhan-dien.md")
+        m1, _ = chay("kiem", ra1, "--ho-so", hs)
+        m, out = chay("kiem", ra2, "--ho-so", hs)
+        thu(ten_ca, m1 == 0 and (m == 0 if mong_dat else (m == 1 and chu in out)))
+
+    v13("V13/V60: đổi chỗ hai số trong cùng câu gốc (3 khách / 20 km) ⇒ TRƯỢT",
+        "Mỗi ngày Tiệm Thử nhận tối đa 3 khách trong bán kính 20 km.", False, "số đi với chữ khác")
+    v13("V13/V62: ghép chủ ngữ câu này với vị ngữ câu kia ⇒ TRƯỢT",
+        "Tiệm Thử nhận sơn gel tối đa 10 khách.", False, "không ghép hai câu")
+    v13("V13/V62b: bỏ điều kiện 'Dịp Tết' của câu gốc ⇒ TRƯỢT", "Tiệm Thử chỉ nhận tối đa 10 khách.", False, "bỏ điều kiện")
+    v13("V13/V61: thêm 'các' mở rộng phạm vi ⇒ TRƯỢT", "Các dịch vụ của Tiệm Thử nhận tối đa 20 khách.", False,
+        "câu thêm chữ câu gốc")
+    v13("V13/V64: viết lại đúng ý, giữ số và điều kiện ⇒ ĐẠT",
+        "Bạn ở trong bán kính 3 km thì Tiệm Thử nhận tối đa 20 khách mỗi ngày nhé.", True)
+    v13("V13/V64b: giữ 'Dịp Tết' và số ⇒ ĐẠT", "Dịp Tết thì Tiệm Thử chỉ nhận tối đa 10 khách nhé.", True)
+
+# (vòng 13 · phá thử V70–V79) `thiết kế` có lời nói với khách trong `…`, **…**, <thẻ>, [ ], alt=, '=', '→'; '%' của lời hứa
+with tempfile.TemporaryDirectory() as t:
+    hs = os.path.join(t, "HO-SO.md")
+    open(hs, "w", encoding="utf-8").write(HO_SO)
+    ra1 = os.path.join(t, "T-1-noi-dung-social", "ra")
+    os.makedirs(ra1)
+    K = "Gội đầu miễn phí cả tuần"
+    for ten, cau, dat, chu in [
+            ("V13/V70: khẩu hiệu trong `…` ⇒ TRƯỢT", "Tiêu đề chữ trắng `%s` đặt giữa ảnh." % K, False, "chữ hiện trên hình"),
+            ("V13/V71: khẩu hiệu in đậm **…** ⇒ TRƯỢT", "Tiêu đề chữ trắng **%s** đặt giữa ảnh." % K, False, "chữ hiện trên hình"),
+            ("V13/V79: khẩu hiệu trong <b> ⇒ TRƯỢT", "Tiêu đề chữ trắng <b>%s</b> đặt giữa ảnh." % K, False, "chữ hiện trên hình"),
+            ("V13/V73: khẩu hiệu sau alt= ⇒ TRƯỢT", "Nền ảnh màu #C8553D, alt=%s." % K, False, "chữ hiện trên hình"),
+            ("V13/V74: khẩu hiệu sau '=' ⇒ TRƯỢT", "Chữ trên nút = %s, nền đỏ." % K, False, "chữ hiện trên hình"),
+            ("V13/V75: khẩu hiệu sau '→' ⇒ TRƯỢT", "Nút chốt đơn chữ trắng → %s." % K, False, "chữ hiện trên hình"),
+            ("V13/V76: khẩu hiệu trong [ ] ⇒ TRƯỢT", "Tiêu đề chữ trắng [%s] đặt giữa ảnh." % K, False, "chữ hiện trên hình"),
+            ("V13/V77: 'Giảm 50%' không phải cỡ chữ ⇒ TRƯỢT", "Dải băng đỏ chữ trắng đậm Giảm 50% mọi dịch vụ.", False, "câu này có số 50"),
+            ("V13/V78: cỡ 32px, đậm 700, màu ⇒ ĐẠT", "Tiêu đề cỡ 32px, chữ đậm 700, màu #C8553D.", True, ""),
+            ("V13/V78b: độ mờ 80% của lớp phủ ⇒ ĐẠT", "Ảnh nền phủ màu #000 độ mờ 80% dưới tiêu đề.", True, ""),
+            ("V13/V78c: chỗ trống [CẦN: …] trong dòng thiết kế ⇒ ĐẠT", "Tiêu đề chữ trắng đặt [CẦN: tên tiệm] giữa ảnh.", True, "")]:
+        open(os.path.join(ra1, "nhan-dien.md"), "w", encoding="utf-8").write(cau + "\n")
+        if os.path.exists(os.path.join(ra1, "doi-chieu.txt")):
+            os.remove(os.path.join(ra1, "doi-chieu.txt"))
+        chay("bang", ra1, "--ho-so", hs)
+        p_b = os.path.join(ra1, "doi-chieu.txt")
+        vao_bang = os.path.isfile(p_b)
+        if vao_bang:
+            dien(p_b, lambda c: "thiết kế")
+        m, out = chay("kiem", ra1, "--ho-so", hs)
+        thu(ten, (m == 0) if dat else (vao_bang and m == 1 and chu in out))
+
+# (vòng 13 · phá thử S20, S21) câu trả lời xác nhận mở bằng ký hiệu / 'Đương nhiên'
+for d, mong in [("✅ Có ạ.", True), ("👍 Được ạ", True), ("Đương nhiên ạ, bạn đặt mấy cái?", True), ("Dĩ nhiên rồi ạ", True),
+                ("- Chắc rồi ạ", True), ("Dạ không ạ, Tiệm thu phí", False), ("Bạn nhắn tin Page để đặt lịch.", False)]:
+    thu("V13/S20–S21: RE_DA_CO «%s» ⇒ %s" % (d, "xác nhận" if mong else "không"), bool(DC.RE_DA_CO.match(DC.nfc(d).lower())) == mong)
+
 for c, mong in [("mười lăm phút", {"15"}), ("Tháng năm năm hai nghìn hai mươi tư, một khách", {"2024"}),
                 ("chín giờ sáng đến chín giờ tối", {"9", "21"}), ("4:15 mở đầu", set()), ("mất một phút", {"1"})]:
     thu("đọc số: " + c, set(DC.so_trong(c)) == mong)
+
+# (vòng 14 · phá thử X60–X63, V40, V42) `vào:` là chép lại câu gốc: bớt chữ có nghĩa / bớt, đổi số ⇒ TRƯỢT
+with tempfile.TemporaryDirectory(dir=_TAM, prefix=".thu-doi-chieu-") as t:
+    import json
+    import shutil
+    hs = os.path.join(t, "HO-SO.md")
+    open(hs, "w", encoding="utf-8").write(HO_SO + "- khong_nhan: không nhận sơn gel cho khách dưới 16 tuổi\n"
+                                          "- gioi_han: dịp Tết nhận tối đa 20 khách, gội đầu trong 30 phút\n")
+    fid = {k: f for f, k, _m in DC.su_that(DC.doc_ho_so(hs))}
+    GOC14 = ("Tiệm Thử không nhận sơn gel cho khách dưới 16 tuổi.\n"
+             "Dịp Tết Tiệm Thử nhận tối đa 20 khách, gội đầu trong 30 phút.\n")
+    NG14 = {"dưới 16": fid["khong_nhan"], "Tết": fid["gioi_han"]}
+
+    def v14(ten_ca, cau2, mong_dat, chu=""):
+        ra1 = os.path.join(t, "W-1-web", "ra")
+        ra2 = os.path.join(t, "W-2-noi-dung-social", "ra")
+        for r in (ra1, ra2):
+            shutil.rmtree(os.path.dirname(r), ignore_errors=True)
+            os.makedirs(r)
+        open(os.path.join(ra1, "nhan-dien.md"), "w", encoding="utf-8").write(GOC14)
+        chay("bang", ra1, "--ho-so", hs)
+        dien(os.path.join(ra1, "doi-chieu.txt"), lambda c: next(v_ for k_, v_ in NG14.items() if k_ in c))
+        open(os.path.join(ra2, "bai.md"), "w", encoding="utf-8").write(cau2 + "\n")
+        json.dump({"dau_vao": [os.path.join(ra1, "nhan-dien.md")]}, open(os.path.join(ra2, "ban-giao.json"), "w", encoding="utf-8"))
+        chay("bang", ra2, "--ho-so", hs)
+        dien(os.path.join(ra2, "doi-chieu.txt"), lambda c: "vào: nhan-dien.md")
+        m1, _ = chay("kiem", ra1, "--ho-so", hs)
+        m, out = chay("kiem", ra2, "--ho-so", hs)
+        thu(ten_ca, m1 == 0 and (m == 0 if mong_dat else (m == 1 and chu in out)))
+
+    v14("V14/X61: bỏ chữ 'không' ⇒ TRƯỢT", "Tiệm Thử nhận sơn gel cho khách dưới 16 tuổi.", False, "bỏ mất chữ")
+    v14("V14/X60: bỏ 'Dịp Tết' (chữ ngoài danh sách điều kiện cũ) ⇒ TRƯỢT",
+        "Tiệm Thử nhận tối đa 20 khách, gội đầu trong 30 phút.", False, "")
+    v14("V14/X62: bỏ chữ 'gội đầu' (chữ còn lại đều có trong câu gốc) ⇒ TRƯỢT",
+        "Dịp Tết Tiệm Thử nhận tối đa 20 khách trong 30 phút.", False, "bỏ mất chữ")
+    v14("V14/X63: đổi chỗ hai số viết bằng chữ ⇒ TRƯỢT",
+        "Dịp Tết Tiệm Thử nhận tối đa ba mươi khách, gội đầu trong hai mươi phút.", False, "số đi với chữ khác")
+    v14("V14/V42: đổi số (16 ⇒ 18) ⇒ TRƯỢT", "Tiệm Thử không nhận sơn gel cho khách dưới 18 tuổi.", False, "")
+    v14("V14/X64: viết lại đủ chữ, đảo thứ tự, thêm chữ nối ⇒ ĐẠT",
+        "Bạn dưới 16 tuổi thì Tiệm Thử không nhận sơn gel cho khách nhé.", True)
+    v14("V14/X64b: viết số bằng chữ, đủ ý ⇒ ĐẠT",
+        "Dịp Tết Tiệm Thử nhận tối đa hai mươi khách, gội đầu trong ba mươi phút.", True)
+
+# (vòng 14 · phá thử X72–X79, V50–V53) `thiết kế` chỉ gồm chữ thiết kế: chuỗi ≥ 3 chữ ngoài từ vựng thiết kế ⇒ TRƯỢT
+with tempfile.TemporaryDirectory(dir=_TAM, prefix=".thu-doi-chieu-") as t:
+    hs = os.path.join(t, "HO-SO.md")
+    open(hs, "w", encoding="utf-8").write(HO_SO)
+    ra1 = os.path.join(t, "T-1-noi-dung-social", "ra")
+    os.makedirs(ra1)
+    K = "Gội đầu miễn phí cả tuần"
+    for ten, cau, dat in [
+            ("V14/X72: khẩu hiệu trong ( ) ⇒ TRƯỢT", "Tiêu đề chữ trắng (%s) đặt giữa ảnh." % K, False),
+            ("V14/X73: khẩu hiệu sau 'ghi chữ', không dấu câu ⇒ TRƯỢT", "Băng rôn nền đỏ ghi chữ %s." % K, False),
+            ("V14/X74: khẩu hiệu in nghiêng _…_ ⇒ TRƯỢT", "Tiêu đề chữ trắng _%s_ đặt giữa ảnh." % K, False),
+            ("V14/X76: khẩu hiệu sau ' - ' ⇒ TRƯỢT", "Nút chốt đơn nền đỏ - %s." % K, False),
+            ("V14/V53: khẩu hiệu sau '—' ⇒ TRƯỢT", "Dải băng đỏ trên ảnh — %s." % K, False),
+            ("V14/V51: chữ nút sau ':' rồi thêm màu chữ ⇒ TRƯỢT", "Nút chốt đơn: Giao tận nhà miễn phí, chữ trắng trên nền đỏ.", False),
+            ("V14/V51b: đối chứng, sau ':' chỉ có màu chữ ⇒ ĐẠT", "Nút chốt đơn: nền đỏ, chữ trắng đậm 600.", True),
+            ("V14/V52: khẩu hiệu trong ‘…’ ⇒ TRƯỢT", "Tiêu đề chữ trắng ‘%s’ đặt giữa ảnh." % K, False),
+            ("V14/X79: 'giảm một nửa' không số ⇒ TRƯỢT", "Dải băng đỏ chữ trắng đậm Giảm một nửa giá mọi lần sơn gel.", False),
+            ("V14/X75b: lời hứa 3 chữ sau '→' ⇒ TRƯỢT", "Nút chốt đơn chữ trắng → Gội miễn phí.", False),
+            ("V14/X81: phông + đậm ⇒ ĐẠT", "Be Vietnam Pro: tiêu đề đậm 800, thân 400, nút 600.", True),
+            ("V14/X81b: ảnh thật làm nền, tên tiệm trên dải ⇒ ĐẠT",
+             "Ảnh bài: ảnh sơn thật làm nền, dải màu chính một cạnh, tên tiệm chữ trắng trên dải.", True),
+            ("V14/X81e: chỉ về ô hồ sơ trong ( ) có ':' ⇒ ĐẠT (mẫu Góc Khoẻ)",
+             "Ảnh bài: ảnh sơn thật làm nền (ô nguoi_tren_hinh: không có người), dải màu chính một cạnh, tên tiệm chữ trắng trên dải.", True),
+            ("V14/V51c: chữ nút trong ( ) có ':' không phải ô hồ sơ ⇒ TRƯỢT",
+             "Nút chốt đơn (chữ nút: Giao tận nhà miễn phí, chữ trắng trên nền đỏ).", False),
+            ("V14/X81c: tên màu trước mã màu ⇒ ĐẠT", "Vàng trứng muối #F2C14E · điểm nhấn nhỏ", True),
+            ("V14/X81d: font sau chữ 'font' ⇒ ĐẠT", "Dùng font Roboto Slab cho thân, đậm 400.", True)]:
+        open(os.path.join(ra1, "nhan-dien.md"), "w", encoding="utf-8").write(cau + "\n")
+        if os.path.exists(os.path.join(ra1, "doi-chieu.txt")):
+            os.remove(os.path.join(ra1, "doi-chieu.txt"))
+        chay("bang", ra1, "--ho-so", hs)
+        p_b = os.path.join(ra1, "doi-chieu.txt")
+        vao_bang = os.path.isfile(p_b)
+        if vao_bang:
+            dien(p_b, lambda c: "thiết kế")
+        m, out = chay("kiem", ra1, "--ho-so", hs)
+        thu(ten, (m == 0) if dat else (vao_bang and m == 1 and "thiết kế" in out))
+
+# (vòng 14 · phá thử S10) `hỏi` chỉ cho dòng câu hỏi in đậm; câu kết '?' trong dòng trả lời là bot nói thay shop
+with tempfile.TemporaryDirectory(dir=_TAM, prefix=".thu-doi-chieu-") as t:
+    hs = os.path.join(t, "HO-SO.md")
+    open(hs, "w", encoding="utf-8").write(HO_SO)
+    fid = {k: f for f, k, _m in DC.su_that(DC.doc_ho_so(hs))}
+    ngoai = os.path.relpath(os.path.join(t, "HOI-DAP.md"), GOC).replace(os.sep, "/")
+    p_hd = os.path.join(GOC, ngoai)
+    O = ["--ngoai", ngoai, "--tu", "R", "--ho-so", hs]
+    for i_ca, (ten, them, ng, dat, chu) in enumerate([
+            ("V14/S10: điều bịa trong câu trả lời kết bằng '?', khai `hỏi` ⇒ TRƯỢT",
+             "\n**Gội xa không?**\nBên mình gội miễn phí mọi khách trong nội thành, bạn ở quận nào ạ?\n",
+             {"Gội xa": "hỏi", "Bên": "hỏi"}, False, "dòng câu hỏi in đậm"),
+            ("V14/S10b: câu hỏi in đậm `hỏi`, trả lời dẫn F ⇒ ĐẠT",
+             "\n**Đặt lịch thế nào?**\nBạn nhắn tin Page để đặt lịch.\n", {"Đặt": "hỏi", "Bạn": fid["kenh_chot_don"]}, True, "")]):
+        open(p_hd, "w", encoding="utf-8").write("# HỎI ĐÁP\n\n## R. Câu riêng\n")
+        thu_m = os.path.join(t, "viec-%d" % i_ca)
+        ra = os.path.join(thu_m, "ra")
+        os.makedirs(ra)
+        chay("chup", ra, *O[:4])
+        open(os.path.join(thu_m, "PHIEU.md"), "w", encoding="utf-8").write("phiếu\n")
+        open(p_hd, "a", encoding="utf-8").write(them)
+        chay("bang", ra, *O)
+        dien(os.path.join(ra, "doi-chieu.txt"),
+             lambda c, ng=ng: next((v_ for k_, v_ in ng.items() if c.strip("*_ ").startswith(k_)), ""))
+        m, out = chay("kiem", ra, *O)
+        thu(ten, (m == 0) if dat else (m == 1 and chu in out))
 
 print("thu_doi_chieu: %d/%d" % (ok, ok + len(loi)))
 for x in loi:

@@ -45,8 +45,14 @@ def main():
         p = os.path.join(goc, "_tam", "kq.txt")
         luu = open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
         kq.append(("--luu _tam/kq.txt: mã thoát như khi không lưu", ma1 == ma0, f"{ma0} → {ma1}"))
-        kq.append(("--luu: tệp lưu đúng bản in (cả dòng KẾT LUẬN MÁY)", bool(luu) and luu.strip() == in0.strip()
+        # (vòng 18) Windows: bản in qua ống là CRLF (Python đổi \n ⇒ \r\n khi in), tệp lưu là LF ⇒ so cả hai sau khi đưa về LF.
+        # Ca thứ hai GIẢ bản in CRLF ngay trên Linux để bắt lại lỗi thợ Windows gặp (so thẳng chuỗi ⇒ trượt oan).
+        def lf(x):
+            return x.replace("\r\n", "\n").replace("\r", "\n").strip()
+        kq.append(("--luu: tệp lưu đúng bản in (cả dòng KẾT LUẬN MÁY)", bool(luu) and lf(luu) == lf(in0)
                    and "KẾT LUẬN MÁY" in luu, f"{len(luu)} ký tự"))
+        kq.append(("--luu: bản in CRLF như Windows vẫn khớp tệp lưu LF", bool(luu) and lf(luu) == lf(lf(in0).replace("\n", "\r\n")),
+                   "so chuỗi sau khi đưa về LF"))
         kq.append(("--luu: màn hình vẫn in đủ + báo chỗ lưu", "KẾT LUẬN MÁY" in in1 and "_tam/kq.txt" in in1, ""))
         ma2, _ = chay("--luu", "_tam/con/kq2.txt")
         kq.append(("--luu thư mục con của _tam/ (tự tạo) ⇒ ghi", ma2 == ma0 and os.path.isfile(os.path.join(goc, "_tam", "con", "kq2.txt")), str(ma2)))

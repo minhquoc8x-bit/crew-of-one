@@ -1,0 +1,18 @@
+khoa	gia_tri	vi_sao	nguon	ngay	chac_chan
+canh	1200	cỡ xuất mặc định mọi tấm (vuông): vượt mọi ngưỡng tối thiểu đang lệch nhau giữa các nguồn (Shopee 500/900 px, TikTok 600 px)	nghiên cứu 23/12/2026 ghép từ hướng dẫn ảnh của Shopee, TikTok Shop, Amazon và Baymard — đề xuất thiết kế, KHÔNG phải luật sàn	2026-12-23	khong
+jpg_chat_tu	92	PNG vượt trần dung lượng thì đổi sang JPG, nén dần từ chất lượng này	như trên	2026-12-23	khong
+jpg_chat_den	80	mức JPG thấp nhất máy chịu nén tới; vẫn vượt trần thì DỪNG, báo	như trên	2026-12-23	khong
+goc_tren_rong	0.22	góc trên trái và trên phải chừa cho huy hiệu sàn (Mall, Yêu thích, % giảm): không đặt chữ	như trên — ước theo quan sát, CHƯA đo trên ảnh chụp màn hình lưới sản phẩm thật	2026-12-23	khong
+goc_tren_cao	0.12	như trên (chiều cao góc chừa)	như trên	2026-12-23	khong
+day_cao	0.14	dải đáy chừa cho khung chương trình / nhãn vận chuyển của sàn: không đặt chữ	như trên	2026-12-23	khong
+chu_tieu_de	0.08	cỡ chữ tiêu đề tối thiểu (theo cạnh khung) — ô ảnh trên điện thoại bị thu nhỏ 6–7 lần	như trên	2026-12-23	khong
+chu_nhan	0.045	cỡ chữ nhãn tối thiểu	như trên	2026-12-23	khong
+chu_toi_thieu	0.034	không chữ nào nhỏ hơn mức này (≈ 40 px ở khung 1200)	như trên	2026-12-23	khong
+so_chu_tam	12	số chữ tối đa trên một tấm (chữ nhiều thu nhỏ không đọc được)	như trên	2026-12-23	khong
+so_chu_bia	6	số chữ tối đa trên bìa Shopee (bìa TikTok: 0 chữ)	như trên	2026-12-23	khong
+bia_canh_sp	0.80	cạnh dài sản phẩm trên bìa nhắm tới (đo theo cạnh dài hộp bao sản phẩm / cạnh khung)	như trên (bìa nhắm 70–85%)	2026-12-23	khong
+luoi_xem	180	cỡ ô ảnh trong lưới kết quả trên điện thoại (ảnh xem trước bìa thu nhỏ)	như trên (ô 170–190 px)	2026-12-23	khong
+dai_dien_canh	1000	ảnh đại diện shop vuông — sàn tự cắt tròn, nên chữ, logo nằm giữa 70%	chưa tra được cỡ chính thức; mở ô tải ảnh xem cỡ ghi ở đó rồi sửa dòng này	2026-12-23	chua
+bia_shop_rong	1200	ảnh bìa shop ngang — chưa biết tỉ lệ sàn ⇒ chữ chỉ nằm ở giữa 60% để sàn cắt hai mép vẫn còn	như trên	2026-12-23	chua
+bia_shop_cao	600	như trên	như trên	2026-12-23	chua
+tam_them_moi_anh	2	(vòng 18) mỗi ảnh gốc nuôi tối đa từng này tấm phụ (ngoài bìa): một ảnh nhân ra bảy tấm gần giống nhau trông như máy ghép, TikTok Shop đòi mỗi ảnh một góc khác ⇒ ít tấm mà khác nhau, nhắc chủ chụp thêm góc	nghiệm thu BH29 · luat-san tiktok-shop anh_so_luong (khuyên ≥ 3 ảnh)	2026-12-24	khong

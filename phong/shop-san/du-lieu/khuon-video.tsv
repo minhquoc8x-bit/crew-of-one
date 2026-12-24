@@ -1,0 +1,6 @@
+nhip	tu_giay	den_giay	viec	bat_buoc_dong	canh_quay	chu_man_hinh
+moc	0	2.5	Móc: sản phẩm thật đang được dùng, một dòng chữ lớn	co	Cận tay đang cầm / đang dùng sản phẩm, quay dọc, máy để yên	video.moc
+chung	2.5	8	Chứng: cảnh động thật — bóp, đổ, rót, mặc, mở nắp	co	Cảnh sản phẩm đang hoạt động: bóp ra tay, rót nước, mở hộp… quay liền 5–8 giây	-
+loi	8	15	Lợi: 2–3 cảnh cận, mỗi cảnh một nhãn lợi ích	khong	Cận chất liệu / kết cấu, mỗi cảnh 3–4 giây	video.loi_ich
+co	15	18	Cỡ: trên tay, cạnh vật quen hoặc trong hộp có gì	khong	Sản phẩm trên lòng bàn tay hoặc cạnh điện thoại; hoặc mở hộp cho thấy đồ bên trong	-
+goi	18	20	Gọi: sản phẩm đứng yên + chữ "Bấm giỏ hàng" (không đọc giá)	khong	Sản phẩm đứng yên giữa khung, nền trơn, 3 giây	video.goi

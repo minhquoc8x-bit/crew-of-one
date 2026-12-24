@@ -2,7 +2,8 @@
 
 > Mỗi dòng: lấy gì · từ đâu · giấy phép · ngày xem · tệp nào trong khung dùng. Tệp trong khung mang ý của nguồn ngoài có dòng ghi nguồn ở đầu tệp.
 > Chỉ lấy từ nguồn có giấy phép cho phép dùng lại (MIT, Apache-2.0…). Nguồn không có giấy phép ⇒ chỉ học ý, không lấy chữ hay mã.
-> Mã của bên thứ ba chỉ vào khung theo lối hỏi chủ rồi mới tải, không chép thẳng vào tệp.
+> Mã của bên thứ ba chỉ vào khung theo lối hỏi chủ rồi mới tải, không chép thẳng vào tệp. Ngoại lệ duy nhất: tệp phông giấy phép
+> SIL OFL (cho phép đóng kèm phần mềm) ở `phong/shop-san/phong-chu/`, giữ nguyên tệp giấy phép bên cạnh.
 
 | Lấy gì | Nguồn | Giấy phép | Xem | Tệp dùng |
 |---|---|---|---|---|
@@ -13,6 +14,7 @@
 | Ý: ô câu khách hay từ chối và ô ví dụ giọng nên/không nên | [minhnv0807/ai-business-skills](https://github.com/minhnv0807/ai-business-skills) (Over Powers Agency, bản 4ef06ff) — skill `35` | MIT | 13/12/2026 | ô `loi_tu_choi_hay_gap`, `vi_du_giong` của `HO-SO-DOANH-NGHIEP.md` · máy nạp hồ sơ của Bản Miễn phí (`/nap-du-lieu`) |
 | Ý: carousel 5–7 trang, trang đầu có tên, trang cuối có lời mời | [minhnv0807/ai-business-skills](https://github.com/minhnv0807/ai-business-skills) (Over Powers Agency, bản 4ef06ff) — skill `43-carousel-instagram-linkedin` | MIT | 13/12/2026 | `phong/noi-dung-social/cong-cu/soi_carousel.py` · `luat-noi-dung.md` mục 8a |
 | Ý: lãi từng đơn sàn TMĐT, mỗi phí một biến có ngày kiểm, ROAS hoà vốn = 1 ÷ biên lãi | [minhnv0807/ai-business-skills](https://github.com/minhnv0807/ai-business-skills) (Over Powers Agency, bản 4ef06ff) — skill `76-van-hanh-san-tmdt` bước 1 | MIT | 13/12/2026 | `phong/van-phong/skill/tro-ly-van-phong/viec-f-lai-tung-don.md` · `phong/van-phong/vi-du/don-san.csv` · `vi-du/tao_vi_du.py` |
+| Tệp phông (đóng kèm nguyên tệp, không sửa): Be Vietnam Pro Bold / SemiBold / Medium · Lora Bold / Regular — tiêu đề và chữ trên ảnh sàn khi máy người mua không có phông | [google/fonts](https://github.com/google/fonts/tree/main/ofl/bevietnampro) (Be Vietnam Pro Project Authors) · [cyrealtype/Lora-Cyrillic](https://github.com/cyrealtype/Lora-Cyrillic) (Lora Project Authors) | SIL OFL 1.1 — cho đóng kèm, giữ tệp giấy phép cạnh phông | 23/12/2026 | `phong/shop-san/phong-chu/` (giấy phép `OFL-BeVietnamPro.txt`, `OFL-Lora.txt`, nguồn + mã băm `NGUON.md`) |
 | Ý: kiểm bài khách gõ không dấu | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (Corey Haines) | MIT | 13/12/2026 | `phong/noi-dung-social/cong-cu/dong_bo_nganh.py` bước 5b · `nganh/ca-thu/*/truot-khong-dau.md` |
 
 Viết lại từ đầu, không chép mã hay chữ: dòng ghi công trên là để người đọc biết ý đến từ đâu. Giấy phép MIT của nguồn chỉ buộc giữ dòng bản quyền khi chép mã hoặc phần lớn nội dung; khung không chép, vẫn ghi công.

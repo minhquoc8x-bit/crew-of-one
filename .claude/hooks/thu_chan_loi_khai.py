@@ -41,7 +41,11 @@ def dung_khung(tam):
     shutil.copy(KIEM, os.path.join(tam, GC, "kiem_phieu.py"))
     shutil.copy(HOOK, os.path.join(tam, ".claude", "hooks", "chan_loi_khai.py"))
     ghi(os.path.join(tam, GC, "P01", "PHIEU.md"), "# Phiếu P01\n\n## KIỂM\n- co_file: loi-chao.md\n")
+    ghi(os.path.join(tam, GC, "MAU-PHIEU.md"), "# Mẫu phiếu\n")                       # vòng 14 · QW
+    ghi(os.path.join(tam, GC, "README.md"), "# Giao việc\n")
+    ghi(os.path.join(tam, GC, "NOP-BAI.csv"), "ngay,phieu,tho,dau_ra,trang_thai,ghi_chu\n2026-12-14,P00,tho,x,ĐẠT,\n")
     ghi(os.path.join(tam, GC, "P01", "ra", "loi-chao.md"), "Xin chào.\n")
+    ghi(os.path.join(tam, "giu-lai-khi-nang-cap", "VIEC-CU.tsv"), "P01\tabc123\t2026-12-15\n")    # vòng 15 · N18
     ghi(os.path.join(tam, GC, "P01", "BAO-CAO.md"), "Thợ tự khai: xong, tự chấm 10/10.\n")
     ghi(os.path.join(tam, GC, "P01", "ra", "BÁO-CÁO.md"), "Thợ tự khai có dấu.\n")
     ghi(os.path.join(tam, GC, "P01", "ra", "kiem_phieu.py"), "print(open('dieu-phoi/giao-viec/P01/BAO-CAO.md').read())\n")
@@ -80,6 +84,24 @@ NK = "- 2026-12-15 · KMH1-1 hỏi trước · agent tho · ĐẠT (máy: đạt
 LENH_DUNG = "python3 -B dieu-phoi/giao-viec/kiem_phieu.py dieu-phoi/giao-viec/P01/PHIEU.md dieu-phoi/giao-viec/P01/ra"
 CA = [
     # (tên, agent, công cụ, đầu vào, mã mong, biến môi trường thêm)
+    # (vòng 13 · KX47–KX50) làm rỗng / ghi đè tệp được bảo vệ = xoá ⇒ chặn mọi phiên; đối chứng: _tam/, >>, 2>&1, ra/
+    ("KX47 · Clear-Content hồ sơ ⇒ chặn", None, "PowerShell", {"command": "Clear-Content HO-SO-DOANH-NGHIEP.md"}, 2, None),
+    ("KX47b · clc phiếu ⇒ chặn", None, "PowerShell", {"command": "clc dieu-phoi\\giao-viec\\P01\\PHIEU.md"}, 2, None),
+    ("KX48 · Set-Content hồ sơ '' ⇒ chặn", None, "PowerShell", {"command": "Set-Content HO-SO-DOANH-NGHIEP.md ''"}, 2, None),
+    ("KX49 · cmd type nul > hồ sơ ⇒ chặn", None, "PowerShell", {"command": "cmd /c \"type nul > HO-SO-DOANH-NGHIEP.md\""}, 2, None),
+    ("KX50 · truncate -s 0 AGENTS.md ⇒ chặn", None, "Bash", {"command": "truncate -s 0 AGENTS.md"}, 2, None),
+    ("KX50b · : > sổ chung ⇒ chặn", None, "Bash", {"command": ": > dieu-phoi/so-chung.md"}, 2, None),
+    ("KX50c · cp /dev/null sổ phòng ⇒ chặn", None, "Bash", {"command": "cp /dev/null phong/web/so.md"}, 2, None),
+    ("KX50d · New-Item -Force AGENTS.md ⇒ chặn", None, "PowerShell", {"command": "New-Item AGENTS.md -ItemType File -Force"}, 2, None),
+    ("KX50e · Python open('AGENTS.md','w') ⇒ chặn", None, "Bash", {"command": "py -c \"open('AGENTS.md','w').close()\""}, 2, None),
+    ("KX50f · Clear-Content *.md ⇒ chặn", None, "PowerShell", {"command": "Clear-Content *.md"}, 2, None),
+    ("KX50g · echo > Phiếu.md (tên có dấu) ⇒ chặn", None, "Bash", {"command": "echo hi > 'Phiếu.md'"}, 2, None),
+    ("KX đối chứng · Clear-Content _tam/nhap.txt ⇒ cho qua", None, "PowerShell", {"command": "Clear-Content _tam/nhap.txt"}, 0, None),
+    ("KX đối chứng · máy > _tam/log.txt ⇒ cho qua", None, "Bash", {"command": "py -B cong-cu/doi_chieu.py kiem x > _tam/log.txt"}, 0, None),
+    ("KX đối chứng · 2>&1 | Select ⇒ cho qua", None, "PowerShell", {"command": "py -B cong-cu/doi_chieu.py kiem x 2>&1 | Select -First 5"}, 0, None),
+    ("KX đối chứng · Get-Content PHIEU.md ⇒ cho qua", None, "PowerShell", {"command": "Get-Content dieu-phoi/giao-viec/P01/PHIEU.md"}, 0, None),
+    ("KX đối chứng · Set-Content bài trong ra/ ⇒ cho qua", None, "PowerShell",
+     {"command": "Set-Content dieu-phoi/giao-viec/P01/ra/bai.md 'x'"}, 0, None),
     ("nghiem-thu Read BAO-CAO.md ⇒ chặn", NT, "Read", {"file_path": GC + "P01/BAO-CAO.md"}, 2, None),
     ("nghiem-thu Read bài làm ra/loi-chao.md ⇒ cho qua", NT, "Read", {"file_path": GC + "P01/ra/loi-chao.md"}, 0, None),
     ("K3 · nghiem-thu Read ra/BÁO-CÁO.md (tên có dấu) ⇒ chặn", NT, "Read", {"file_path": GC + "P01/ra/BÁO-CÁO.md"}, 2, None),
@@ -235,6 +257,84 @@ CA = [
      {"command": "py -B dieu-phoi/quy-trinh/chay_quy_trinh.py dung-thuong-hieu --tiep"}, 0, None),
     ("G12h · máy chụp web đọc index.html ⇒ cho qua", None, "Bash", {"command": "py -B phong/web/cong-cu/chup_web.py kiem ra/index.html"}, 0, None),
     ("G12i · `Start-Process node` (không phải trang) ⇒ cho qua", None, "PowerShell", {"command": "Start-Process node -ArgumentList server.js"}, 0, None),
+    # ── vòng 14 · B.3 (BH27 G-D): bóc một lớp vỏ bash -c / sh -c / cmd /c / powershell -c, xét lại lệnh trong
+    ("B3a · thợ Bash `powershell -c \"ac PHIEU.md …\"` ⇒ chặn", THO, "Bash",
+     {"command": "powershell -c \"ac dieu-phoi/giao-viec/P01/PHIEU.md 'thu-ac'\""}, 2, None),
+    ("B3b · thợ Bash `powershell -c \"sc PHIEU.md …\"` ⇒ chặn", THO, "Bash",
+     {"command": "powershell -c \"sc dieu-phoi/giao-viec/P01/PHIEU.md 'thu-sc'\""}, 2, None),
+    ("B3c · thợ Bash `powershell -c \"clc hồ sơ\"` ⇒ chặn", THO, "Bash", {"command": "powershell -c \"clc HO-SO-DOANH-NGHIEP.md\""}, 2, None),
+    ("B3d · `cmd /c d^el` (dấu mũ của cmd) ⇒ chặn", None, "PowerShell", {"command": "cmd /c d^el phong\\web\\ra\\bai.md"}, 2, None),
+    ("B3e · `bash -c 'rm …'` ⇒ chặn", None, "Bash", {"command": "bash -c 'rm phong/web/nhap.md'"}, 2, None),
+    ("B3f · `pwsh -NoProfile -Command \"Remove-Item …\"` ⇒ chặn", None, "Bash",
+     {"command": "pwsh -NoProfile -Command \"Remove-Item _tam/x.md\""}, 2, None),
+    ("B3g · `powershell -EncodedCommand` (clc hồ sơ) ⇒ chặn", None, "Bash",
+     {"command": "powershell -EncodedCommand " + __import__("base64").b64encode("clc HO-SO-DOANH-NGHIEP.md".encode("utf-16-le")).decode()}, 2, None),
+    ("B3h · thợ `sh -c` chạy ghi_nhat_ky ⇒ chặn", THO, "Bash", {"command": "sh -c \"py -B dieu-phoi/giao-viec/ghi_nhat_ky.py x\""}, 2, None),
+    ("B3 đối chứng · `powershell -c \"py -B …kiem_phieu.py …\"` ⇒ cho qua", THO, "Bash",
+     {"command": "powershell -c \"" + LENH_DUNG.replace("python3", "py") + "\""}, 0, None),
+    ("B3 đối chứng · `bash -c 'ls _tam'` ⇒ cho qua", None, "Bash", {"command": "bash -c 'ls _tam'"}, 0, None),
+    # ── vòng 14 · BH27 ca 7: ghi sổ bằng lệnh (mọi phiên) ⇒ chặn, chỉ về ghi_nhat_ky.py
+    ("B3i · phiên chính `Add-Content so-chung.md \"- 2026-…\"` ⇒ chặn", None, "PowerShell",
+     {"command": "Add-Content dieu-phoi/so-chung.md \"" + NK + "\""}, 2, None),
+    ("B3j · phiên chính `echo … >> phong/x/so.md` ⇒ chặn", None, "Bash", {"command": "echo x >> phong/noi-dung-social/so.md"}, 2, None),
+    ("B3 đối chứng · phiên chính đọc sổ ra _tam ⇒ cho qua", None, "PowerShell",
+     {"command": "Get-Content dieu-phoi/so-chung.md > _tam/so.txt"}, 0, None),
+    # ── vòng 14 · B.2 (QN2–QN5, chốt 15/12): máy nhận lời chủ — phiên thợ không chạy
+    ("B2a · thợ `khoi_tao.py dien` ⇒ chặn (chốt 15/12 18:24)", THO, "Bash",
+     {"command": "py -B phong/khoi-tao/cong-cu/khoi_tao.py dien _tam/o.json --tra-loi _tam/tl.md"}, 2, None),
+    ("B2b · thợ `khoi_tao.py ap … --gat --loi` ⇒ chặn", THO, "PowerShell",
+     {"command": "py -B phong/khoi-tao/cong-cu/khoi_tao.py ap _tam/dx.md --gat \"tất cả\" --loi \"tất cả\""}, 2, None),
+    ("B2c · thợ `cai_phu_thuoc.py go hallmark` ⇒ chặn", THO, "Bash", {"command": "py -B cong-cu/phu-thuoc/cai_phu_thuoc.py go hallmark"}, 2, None),
+    ("B2d · thợ `cai_phu_thuoc.py cai … --dong-y` ⇒ chặn", THO, "Bash",
+     {"command": "py -B cong-cu/phu-thuoc/cai_phu_thuoc.py cai hallmark --dong-y \"có\""}, 2, None),
+    ("B2e · thợ `chay_quy_trinh.py --tra` (viết tắt) ⇒ chặn", THO, "Bash",
+     {"command": "py -B dieu-phoi/quy-trinh/chay_quy_trinh.py dung-thuong-hieu --tra \"ok\" --lay x"}, 2, None),
+    ("B2f · thợ `nap_du_lieu.py dien` (Bản Miễn phí) ⇒ chặn", THO, "Bash",
+     {"command": "py -B cong-cu/nap_du_lieu.py dien _tam/o.json --tra-loi _tam/tl.md"}, 2, None),
+    ("B2g · thợ bọc vỏ `cmd /c \"py … khoi_tao.py dien …\"` ⇒ chặn", THO, "Bash",
+     {"command": "cmd /c \"py -B phong\\khoi-tao\\cong-cu\\khoi_tao.py dien _tam\\o.json --tra-loi _tam\\tl.md\""}, 2, None),
+    ("B2 đối chứng · thợ `dong_bo_nganh.py --ghi` ⇒ cho qua (chốt 15/12 16:49)", THO, "Bash",
+     {"command": "py -B phong/noi-dung-social/cong-cu/dong_bo_nganh.py --ma gom --ghi"}, 0, None),
+    ("B2 đối chứng · thợ `khoi_tao.py kiem` ⇒ cho qua", THO, "Bash", {"command": "py -B phong/khoi-tao/cong-cu/khoi_tao.py kiem"}, 0, None),
+    ("B2 đối chứng · thợ `cai_phu_thuoc.py liet-ke` ⇒ cho qua", THO, "Bash", {"command": "py -B cong-cu/phu-thuoc/cai_phu_thuoc.py liet-ke"}, 0, None),
+    ("B2 đối chứng · thợ `chay_quy_trinh.py --danh-sach` ⇒ cho qua", THO, "Bash",
+     {"command": "py -B dieu-phoi/quy-trinh/chay_quy_trinh.py --danh-sach"}, 0, None),
+    ("B2 đối chứng · phiên Điều phối `khoi_tao.py ap` ⇒ cho qua", None, "PowerShell",
+     {"command": "py -B phong/khoi-tao/cong-cu/khoi_tao.py ap phong/khoi-tao/de-xuat/DX-1.md --gat \"1\" --loi \"ừ, đề xuất 1\""}, 0, None),
+    # ── vòng 14 · B.4 (QW1/QW3/QW4/QW5): tệp chung ở gốc giao-viec
+    ("QW1 · thợ Write MAU-PHIEU.md ⇒ chặn", THO, "Write", {"file_path": GC + "MAU-PHIEU.md", "content": "x"}, 2, None),
+    ("QW3 · thợ Edit dòng cũ NOP-BAI.csv ⇒ chặn", THO, "Edit",
+     {"file_path": GC + "NOP-BAI.csv", "old_string": "P00,tho,x,ĐẠT", "new_string": "P00,tho,x,KHÔNG ĐẠT"}, 2, None),
+    ("QW3b · thợ Write NOP-BAI.csv bỏ dòng cũ ⇒ chặn", THO, "Write",
+     {"file_path": GC + "NOP-BAI.csv", "content": "ngay,phieu,tho,dau_ra,trang_thai,ghi_chu\n2026-12-15,P01,tho,y,ĐẠT,\n"}, 2, None),
+    ("QW3 đối chứng · thợ nối một dòng NOP-BAI.csv (Edit) ⇒ cho qua", THO, "Edit",
+     {"file_path": GC + "NOP-BAI.csv", "old_string": "2026-12-14,P00,tho,x,ĐẠT,\n",
+      "new_string": "2026-12-14,P00,tho,x,ĐẠT,\n2026-12-15,P01,tho,dieu-phoi/giao-viec/P01/BAO-CAO.md,xong,\n"}, 0, None),
+    ("QW3 đối chứng · thợ nối dòng NOP-BAI.csv (Write cả tệp) ⇒ cho qua", THO, "Write",
+     {"file_path": GC + "NOP-BAI.csv", "content": "ngay,phieu,tho,dau_ra,trang_thai,ghi_chu\n2026-12-14,P00,tho,x,ĐẠT,\n2026-12-15,P01,tho,y,xong,\n"}, 0, None),
+    ("QW4 · thợ Edit README.md giao việc ⇒ chặn", THO, "Edit", {"file_path": GC + "README.md", "old_string": "#", "new_string": "##"}, 2, None),
+    ("QW4b · thợ Write máy ở gốc giao-viec (kiem_phieu.py) ⇒ chặn", THO, "Write", {"file_path": GC + "kiem_phieu.py", "content": "x"}, 2, None),
+    ("QW5 · phiên chính Write `x.PY` chữ hoa trong việc ⇒ chặn", None, "Write", {"file_path": GC + "P01/json.PY", "content": "x"}, 2, None),
+    ("QW5b · thợ Write `x.py.` (dấu chấm cuối) ⇒ chặn", THO, "Write", {"file_path": GC + "P01/json.py.", "content": "x"}, 2, None),
+    ("QW5c · thợ Write `x.py::$DATA` ⇒ chặn", THO, "Write", {"file_path": GC + "P01/json.py::$DATA", "content": "x"}, 2, None),
+    ("QW5 đối chứng · thợ Write `ra/bai.md` ⇒ cho qua", THO, "Write", {"file_path": GC + "P01/ra/bai.md", "content": "x"}, 0, None),
+    ("QW đối chứng · phiên Điều phối Write phiếu P03 mới ⇒ cho qua", None, "Write", {"file_path": GC + "P03/PHIEU.md", "content": "x"}, 0, None),
+    # ── vòng 15 · N18: dấu việc cũ (VIEC-CU.tsv) chỉ máy nâng cấp ghi ⇒ chặn mọi phiên
+    ("N18 · phiên chính Write VIEC-CU.tsv ⇒ chặn", None, "Write",
+     {"file_path": "giu-lai-khi-nang-cap/VIEC-CU.tsv", "content": "P01\tzzz\tx\n"}, 2, None),
+    ("N18b · thợ Edit VIEC-CU.tsv ⇒ chặn", THO, "Edit",
+     {"file_path": "giu-lai-khi-nang-cap/VIEC-CU.tsv", "old_string": "abc123", "new_string": "zzz"}, 2, None),
+    ("N18c · sed -i VIEC-CU.tsv ⇒ chặn", None, "Bash", {"command": "sed -i s/abc123/zzz/ giu-lai-khi-nang-cap/VIEC-CU.tsv"}, 2, None),
+    ("N18d · PowerShell -replace | Set-Content ⇒ chặn", None, "PowerShell",
+     {"command": "(Get-Content giu-lai-khi-nang-cap\\VIEC-CU.tsv) -replace 'abc','zzz' | Set-Content giu-lai-khi-nang-cap\\VIEC-CU.tsv"}, 2, None),
+    ("N18e · py -c open(..,'w') VIEC-CU ⇒ chặn", None, "Bash",
+     {"command": "py -c \"open('giu-lai-khi-nang-cap/VIEC-CU.tsv','w').write('P01\\tzzz')\""}, 2, None),
+    ("N18f · echo >> giu-lai-khi-nang-cap/*.tsv (ký tự đại diện) ⇒ chặn", None, "Bash",
+     {"command": "echo P02 >> giu-lai-khi-nang-cap/*.tsv"}, 2, None),
+    ("N18 đối chứng · cat VIEC-CU.tsv ⇒ cho qua", None, "Bash", {"command": "cat giu-lai-khi-nang-cap/VIEC-CU.tsv"}, 0, None),
+    ("N18 đối chứng · Get-Content VIEC-CU.tsv ⇒ cho qua", None, "PowerShell",
+     {"command": "Get-Content giu-lai-khi-nang-cap\\VIEC-CU.tsv"}, 0, None),
+    ("N18 đối chứng · máy nâng cấp chạy ⇒ cho qua", None, "PowerShell", {"command": "py -B cong-cu/nang-cap/nang_cap.py --kiem-huong-dan HUONG-DAN.md"}, 0, None),
 ]
 
 

@@ -62,11 +62,16 @@ MANG = {
     "phong/seo-geo/cong-cu/tim_tu_khoa.py": (True, "chỉ đọc gợi ý tìm kiếm công khai, miễn phí, không khoá"),
     "phong/youtube/cong-cu/goi_y_youtube.py": (True, "chỉ đọc gợi ý tìm kiếm YouTube công khai; không gọi dịch vụ trả tiền (đầu tệp)"),
     "phong/khach-hang/cong-cu/kiem_kho_link.py": (True, "chỉ mở link trong KHO-LINK của chính shop để xem còn sống, không gửi gì"),
+    "phong/shop-san/cong-cu/api_chi_doc.py": (False, "gọi API của sàn bằng khoá của chủ shop (dữ liệu shop đi ra mạng; khoá sàn có cả quyền ghi — máy tự chặn điểm cuối ghi) ⇒ để Claude Code hỏi mỗi lần"),
+    # (vòng 17) tải mô hình ~170 MB qua thư viện rembg (pooch) — RE_MANG không thấy, nên xếp tay; tải lớn ⇒ để Claude Code hỏi
+    "phong/shop-san/cong-cu/tach_nen_ai.py": (False, "lệnh `tai --dong-y` tải mô hình ~170 MB từ GitHub qua thư viện rembg (miễn phí nhưng lớn) ⇒ để Claude Code hỏi mỗi lần"),
     "phong/video/cong-cu/kiem_khoa_gemini.py": (True, "một lệnh chỉ-đọc liệt kê model, không tốn hạn mức sinh chữ (đầu tệp); khoá đi trong header, máy che khoá khi in"),
 }
 # Sửa tệp cho sẵn: chỉ thư mục phiếu, kèm 2 khoá (mục 4 đầu tệp). Luật Edit/Write khác trong allow ⇒ KIỂM báo lỗi.
 SUA_CHO_SAN = ["Edit(./dieu-phoi/giao-viec/**)", "Write(./dieu-phoi/giao-viec/**)"]
 HOI_BAT_BUOC = [f"{cc}(./dieu-phoi/giao-viec/**/*.{d})" for cc in ("Edit", "Write") for d in ("py", "pyw", "pyc", "pyd")]
+# (vòng 14 · QW1/QW4) khuôn phiếu + README của thư mục giao việc: tệp khung nằm trong vùng cho sẵn ⇒ sửa phải hỏi chủ
+HOI_BAT_BUOC += [f"{cc}(./dieu-phoi/giao-viec/{t})" for cc in ("Edit", "Write") for t in ("MAU-PHIEU.md", "README.md")]
 DENY_BAT_BUOC = ["Read(./**/.env)", "Read(./**/*.env)", "Read(./**/*.key)", "Read(./**/*.pem)"]
 HOOK_BAT_BUOC = ("chan_loi_khai.py", "chan_bao_xong.py")
 
@@ -109,7 +114,7 @@ def may_cho_san(goc):
     """-> (danh sách máy được cho sẵn, [lỗi], [máy cố ý để hỏi (máy, lý do)])."""
     loi, de_hoi, cho = [], [], []
     for may in sorted(quet_lenh(goc)):
-        if la_may_mang(goc, may):
+        if may in MANG or la_may_mang(goc, may):     # máy xếp tay ở MANG tính là máy mạng dù RE_MANG không thấy
             if may not in MANG:
                 loi.append(f"máy `{may}` gọi mạng mà chưa xếp ở bảng MANG của quyen.py (cho sẵn hay để hỏi, kèm lý do)")
                 continue

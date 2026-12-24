@@ -78,24 +78,13 @@ def doc_tep_nganh(p):
 
 
 def bang_muc_6():
-    """Cùng luật đọc với khoi_tao.bang_nganh() (Bản Trọn bộ): bảng 5 cột mục 6 -> [(ngành, [từ khoá], [chữ cấm])].
-    Hai bộ đọc phải ra một kết quả — có khoi_tao.py (Bản Trọn bộ) thì máy so luôn hai bộ."""
-    m = re.search(r"^## 6\..*?(?=^## 7\.|\Z)", doc(LUAT), re.M | re.S)
-    ra = []
-    for ln in (m.group(0) if m else "").splitlines():
-        cot = [c.strip() for c in ln.strip().strip("|").split("|")]
-        if len(cot) != 5 or cot[0] in ("Ngành", "") or set(cot[0]) <= set("-: "):
-            continue
-        tk = [] if cot[1].startswith("—") else [x.strip() for x in cot[1].split(" · ") if x.strip()]
-        cc = [] if cot[3].startswith("—") else [x.strip() for x in cot[3].split(" · ") if x.strip()]
-        ra.append((cot[0], tk, cc))
-    return ra
+    """Cùng luật đọc với khoi_tao.bang_nganh() (Bản Trọn bộ). Bộ đọc nằm ở dong_bo_nganh.py (vòng 14 · G-N:
+    máy đồng bộ dùng bảng này để biết ngành có luật quảng cáo riêng) — một bộ đọc, hai máy dùng."""
+    return DB.bang_muc_6()
 
 
 def khop_muc_6(o, bang):
-    van = nfc((o.get("nganh") or "") + " · " + (o.get("san_pham_dich_vu") or "")).lower()
-    return [(t, cc) for t, tk, cc in bang
-            if any(re.search(r"(?<!\w)" + re.escape(nfc(x).lower()) + r"(?!\w)", van) for x in tk)]
+    return DB.khop_muc_6(o, bang)
 
 
 def nap_chay_thu(p):

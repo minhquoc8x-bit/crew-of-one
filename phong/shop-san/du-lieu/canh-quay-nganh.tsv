@@ -1,0 +1,58 @@
+nganh	nhip	canh_quay
+mac_dinh	moc	Cận tay đang cầm sản phẩm, xoay nhẹ cho thấy mặt trước
+mac_dinh	chung	Cảnh sản phẩm đang được dùng đúng việc của nó, quay liền 5–8 giây
+mac_dinh	co	Sản phẩm trên lòng bàn tay hoặc cạnh vật quen (điện thoại, cốc) để thấy cỡ thật
+my-pham	moc	Cận tay mở nắp sản phẩm
+my-pham	chung	Bóp / lấy sản phẩm ra mu bàn tay, tán đều cho thấy kết cấu, quay liền 5–8 giây
+my-pham	co	Chai, hũ trên lòng bàn tay; quay mặt nhãn có dung tích
+tpcn	moc	Cận tay cầm hộp, xoay cho thấy mặt nhãn
+tpcn	chung	Mở hộp, lấy một viên / một gói ra lòng bàn tay, quay liền 5–8 giây (không quay cảnh uống kèm lời chữa bệnh)
+tpcn	co	Hộp cạnh điện thoại; quay mặt nhãn có số đăng ký công bố
+me-be	moc	Cận tay người lớn cầm sản phẩm (không quay mặt bé)
+me-be	chung	Cảnh dùng thật: mở, lắp, gấp, rót — quay liền 5–8 giây, chỉ thấy tay
+me-be	co	Sản phẩm cạnh vật quen (bình sữa, tã) để thấy cỡ
+dien-thoai	moc	Cận tay bật máy / cắm sạc, màn hình sáng lên
+dien-thoai	chung	Thao tác thật: bấm nút, cắm cổng, mở nắp ốp — quay liền 5–8 giây
+dien-thoai	co	Cầm trên tay hoặc cạnh điện thoại để thấy cỡ; quay đủ phụ kiện trong hộp
+sach-vpp	moc	Cận tay lật bìa / mở nắp bút
+sach-vpp	chung	Lật trang chậm hoặc viết một dòng, quay liền 5–8 giây
+sach-vpp	co	Sổ, sách cạnh điện thoại hoặc trên tay; trải đủ món trong bộ
+thoi-trang	moc	Người mặc đứng trước gương / tường trơn, cận phần cổ áo hoặc eo
+thoi-trang	chung	Mặc thử: xoay người chậm một vòng, đưa tay, bước đi — quay liền 5–8 giây
+thoi-trang	co	Ướm lên người hoặc trải phẳng cạnh thước dây; quay bảng size
+banh	moc	Cận tay cắt / bẻ bánh lộ ruột
+banh	chung	Cắt lát, bày ra đĩa, rắc topping — quay liền 5–8 giây
+banh	co	Bánh trong hộp giao, cạnh cốc hoặc dao để thấy cỡ
+ca-phe	moc	Cận rót cà phê / nước vào ly
+ca-phe	chung	Pha thật: rót, khuấy, đá rơi — quay liền 5–8 giây
+ca-phe	co	Túi hạt, ly cạnh điện thoại; quay khối lượng trên nhãn
+nong-san	moc	Cận tay bốc nắm hạt / bẻ đôi quả
+nong-san	chung	Đổ ra rổ, rửa, cắt lộ ruột — quay liền 5–8 giây
+nong-san	co	Túi, thùng đặt lên cân có số; hoặc trên lòng bàn tay
+quan-an	moc	Cận món vừa ra lò / vừa múc, còn bốc khói
+quan-an	chung	Gắp, cắt, rưới nước sốt — quay liền 5–8 giây
+quan-an	co	Phần ăn trong hộp giao, cạnh đôi đũa hoặc ly nước để thấy lượng
+noi-that	moc	Cận tay chạm bề mặt / bật đèn
+noi-that	chung	Lắp, kéo, mở, bật — thao tác thật trong phòng, quay liền 5–8 giây
+noi-that	co	Sản phẩm trong phòng thật, cạnh ghế / bàn để thấy cỡ; quay thước dây
+gom-thu-cong	moc	Cận tay xoay món đồ thấy men và vân
+gom-thu-cong	chung	Rót nước / cắm hoa / dùng thật, quay liền 5–8 giây
+gom-thu-cong	co	Món đồ trên lòng bàn tay hoặc cạnh cốc thường
+hoa-qua-tang	moc	Cận bó hoa / hộp quà mở ra
+hoa-qua-tang	chung	Mở hộp, kéo nơ, xoay bó hoa chậm — quay liền 5–8 giây
+hoa-qua-tang	co	Cầm bó hoa / hộp quà trên tay để thấy cỡ
+thu-cung	moc	Cận thú cưng dùng sản phẩm (ăn, chơi, nằm)
+thu-cung	chung	Thú cưng dùng thật: ăn, cắn đồ chơi, nằm đệm — quay liền 5–8 giây
+thu-cung	co	Sản phẩm cạnh thú cưng hoặc trên tay để thấy cỡ
+hoc-them	moc	Cận bảng / vở đang viết bài
+hoc-them	chung	Một đoạn giảng hoặc học sinh làm bài thật (che mặt nếu chưa xin phép) — quay liền 5–8 giây
+hoc-them	co	Tài liệu, bộ học liệu trải trên bàn
+homestay	moc	Cảnh mở cửa phòng, ánh sáng tự nhiên
+homestay	chung	Đi chậm một vòng phòng: giường, cửa sổ, nhà tắm — quay liền 5–8 giây
+homestay	co	Phòng quay góc rộng có người đứng để thấy cỡ
+spa-nail-toc	moc	Cận bàn tay / mái tóc vừa làm xong
+spa-nail-toc	chung	Thao tác thật: sơn, cắt, gội — quay liền 5–8 giây, chỉ thấy tay và tóc nếu khách chưa đồng ý quay mặt
+spa-nail-toc	co	Bảng màu / bộ dụng cụ trải trên bàn
+sua-xe	moc	Cận tay thợ đang tháo / siết
+sua-xe	chung	Sửa thật: tháo, thay, nổ máy — quay liền 5–8 giây
+sua-xe	co	Phụ tùng cũ và mới đặt cạnh nhau trên tay

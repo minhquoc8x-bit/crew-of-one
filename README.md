@@ -4,6 +4,8 @@
 
 Bạn gõ một câu trong Claude Code. Một AI Agent viết bài Facebook theo hồ sơ shop bạn. Một AI Agent khác soi từng chữ theo luật quảng cáo của ngành bạn; chỗ máy không tự phán được thì đánh dấu cho bạn đọc. Có sẵn 18 ngành bán lẻ và dịch vụ, thêm một trợ lý văn phòng chạy trên claude.ai.
 
+**Bán trên Shopee, TikTok Shop?** Bản Miễn phí có thêm phòng Shop trên sàn. Bạn chụp sản phẩm bằng điện thoại, bỏ ảnh vào một thư mục. Máy trả về hồ sơ shop, hai bài đăng riêng cho hai sàn, bộ ảnh sản phẩm đúng cỡ từng sàn làm từ chính ảnh bạn chụp, và kịch bản video để bạn tự quay. Bạn tự đăng.
+
 **0đ, giấy phép MIT.** Cần máy Windows, Claude Code (gói Claude Pro, 20 USD/tháng) và Python. Bài nằm trong máy bạn; bạn đọc rồi tự đăng. Người làm bộ: Châu Minh Quốc (Sạp Số).
 
 <details>
@@ -11,7 +13,7 @@ Bạn gõ một câu trong Claude Code. Một AI Agent viết bài Facebook theo
 
 Crew of One is a set of AI agents in Claude Code that write social posts for Vietnamese small businesses and check each other's work. An orchestrator agent writes the brief, a specialist agent writes the post, and a QA agent checks the actual file with code: brand name, form of address, banned words, words banned in your industry's advertising law, leftover template text. What code can't judge is flagged for you to read.
 
-The free edition ships advertising rules for 18 retail and service industries, each with a fictional sample shop, plus an Office department that runs on claude.ai. The Full Edition adds Web, Video read in your own voice, YouTube, SEO/GEO, a website chatbot, customer care, and three workflows that pass work between departments in one command, asking you first before anything costs money or leaves your machine: https://sapso.vn/mot-nguoi-mot-doi/
+The free edition ships advertising rules for 18 retail and service industries, each with a fictional sample shop, plus an Office department that runs on claude.ai, and a Marketplace Shop department: drop in phone photos of your products and get a shop profile, separate Shopee and TikTok Shop listings, an image set sized for each marketplace built from your own photos (no AI-drawn products), and a video script to shoot yourself. You post it yourself. The Full Edition runs the whole shop build in one command, cuts a vertical video from your clips, and adds the weekly work: profit per order from the marketplace's export file, replies to buyers and reviews, promotions checked against your margin, livestream scripts. It also adds Web, Video read in your own voice, YouTube, SEO/GEO, a website chatbot, customer care, and four workflows that pass work between departments in one command, asking you first before anything costs money or leaves your machine: https://sapso.vn/mot-nguoi-mot-doi/
 
 Needs Claude Code on Claude Pro (USD 20/month) and Python; Windows only (the guardrails call `py`, which only Windows has); not for Codex. **Rules are written in Vietnamese.** MIT-licensed.
 
@@ -25,6 +27,7 @@ Needs Claude Code on Claude Pro (USD 20/month) and Python; Windows only (the gua
 | Người bán mỹ phẩm, thực phẩm chức năng, đồ mẹ & bé | Biết chữ nào cấm trước khi bấm đăng | Chặn chữ cấm theo luật ngành, đòi câu khuyến cáo khi luật bắt có, nhắc bài cần người phụ trách pháp lý đọc |
 | Tiệm dịch vụ: spa, nail, tóc, học thêm, homestay, sửa xe | Bài kể đúng việc tiệm làm, không hứa quá tay | Luật riêng từng nghề, như giới hạn dịch vụ của spa hay việc công khai thông tin của lớp học thêm |
 | Nhân viên văn phòng chưa dùng Claude Code | Báo cáo, Excel, công văn nhanh mà số thật không lên mạng | Phòng Văn phòng chạy trên claude.ai bằng một skill; AI chỉ thấy form, bạn dán số thật trên máy mình |
+| Người sắp mở hoặc đang bán trên Shopee, TikTok Shop | Gian hàng đủ chữ, đủ ảnh mà không phải thuê thiết kế | Từ ảnh chụp điện thoại ra bộ ảnh đúng cỡ từng sàn, hai bài khác nhau cho hai sàn, mỗi khung chữ ghi dán vào ô nào |
 
 ## Đội gồm những ai
 
@@ -37,15 +40,18 @@ flowchart TB
   GR{{"Guardrail viết bằng code<br/>chưa chấm đạt thì không được báo xong"}}
   HS[("Hồ sơ doanh nghiệp<br/>+ luật ngành của bạn")]
   BN[("Bộ nhớ phòng ban<br/>+ bảng điều khiển")]
-  subgraph PHONG["Hai phòng dùng ngay"]
+  subgraph PHONG["Ba phòng dùng ngay"]
     ND["Phòng Nội dung & Social<br/>bài Facebook, carousel, khuôn tuần"]
+    SS["Phòng Shop trên sàn<br/>hồ sơ shop, bài hai sàn, bộ ảnh, kịch bản video"]
     VP["Phòng Văn phòng<br/>báo cáo, Excel, công văn · trên claude.ai"]
   end
   BAN --> DP
   HS --> DP
   DP --> CM
   CM --> ND
+  CM --> SS
   ND --> KD
+  SS --> KD
   KD --> GR
   GR --> BAN
   DP --- BN
@@ -63,6 +69,27 @@ flowchart LR
   D -- "đạt" --> E["Bài về thư mục<br/>kèm bảng chấm + chỗ cần mắt"]
   E --> F(["Bạn đọc, sửa nếu muốn, tự đăng"])
 ```
+
+## Dựng shop trên Shopee và TikTok Shop
+
+Phần mất công nhất khi lên sàn là chữ và ảnh: tên sản phẩm đủ từ khoá mà không dính chữ sàn cấm, mô tả viết riêng cho từng sàn, cả bộ ảnh đúng cỡ, hồ sơ shop. Phòng Shop trên sàn làm phần đó từ ảnh bạn chụp và hồ sơ shop bạn đã nạp.
+
+**Bạn đưa:** ảnh chụp từng sản phẩm bằng điện thoại (mặt trước, mặt sau, cận chất liệu, cầm trên tay), bỏ vào `phong/shop-san/anh-chup/<mã sản phẩm>/`. Cách chụp ghi sẵn trong thư mục đó.
+
+**Bạn nhận về:**
+- Hồ sơ shop cho từng sàn: giấy tờ cần chuẩn bị theo dạng người bán của bạn (cá nhân, hộ kinh doanh, công ty), tên shop, giới thiệu, danh mục, tin nhắn trả lời tự động, chính sách đổi trả. Mỗi khung chữ ghi dán vào ô nào trên trang người bán.
+- Hai bài khác nhau cho Shopee và TikTok Shop: tên, mô tả, phân loại, thuộc tính, từ khoá. Ô máy không biết, như xuất xứ hay hạn dùng, ghi "chủ shop điền" để bạn điền, máy không đoán.
+- Bộ ảnh PNG cho từng sàn: ảnh bìa, lợi ích, cận chất liệu, kích thước, phân loại, trong hộp có gì, cách dùng. Màu và phông lấy từ nhận diện của shop. Thêm ảnh đại diện và ảnh bìa shop.
+- Kịch bản video ngắn theo ngành của bạn, kèm danh sách cảnh tự quay bằng điện thoại.
+- Một tờ việc của bạn, xếp theo thứ tự: đăng ký người bán, điền ô còn trống, chụp lại tấm nào, dán gì vào đâu.
+
+**Ảnh làm từ ảnh bạn chụp.** AI Agent mở từng ảnh ra xem sản phẩm nằm đâu, máy cắt khung theo đó, chỉnh sáng, cân trắng và vẽ chữ bên ngoài sản phẩm. Ảnh chụp trên nền trơn thì máy tách nền được; bìa TikTok Shop phải là nền một màu, nên tấm đó bạn chụp trên tờ giấy hoặc tấm vải trơn. AI không vẽ sản phẩm, không vẽ chữ lên ảnh. Ảnh tối quá, mờ, nghiêng nhiều thì máy xin bạn chụp lại thay vì làm nét bằng AI. Tấm nào làm từ ảnh chụp nào, máy ghi lại; thư mục so sánh đặt ảnh gốc cạnh ảnh đã sửa để bạn xem màu còn đúng hàng thật không.
+
+**Chữ qua máy soát trước khi tới tay bạn:** chữ cấm của ngành và của shop, số điện thoại, Zalo hay link kéo khách ra ngoài sàn, "bán chạy", "top 1", số sao hay số đã bán tự viết, đổi quà lấy đánh giá. Con số của sàn như độ dài tên, số ảnh, dung lượng ảnh, máy đọc từ một bảng luật có nguồn và ngày tra; dòng nào quá 90 ngày, máy nhắc bạn tra lại.
+
+Phòng này cần thêm hai thư viện Python cho phần ảnh, cài một lần: `py -m pip install pillow numpy`.
+
+Bản Trọn bộ làm cả bộ bằng một lệnh, dựng video dọc từ clip bạn quay, và lo tiếp phần vận hành mỗi tuần sau khi shop chạy (xem mục "Khi bạn cần nhiều hơn bài đăng").
 
 ## 18 ngành có sẵn
 
@@ -114,6 +141,13 @@ Shop mẫu là doanh nghiệp hư cấu, để bạn xem một hồ sơ điền 
 - Câu lệnh tạo ảnh đi kèm bài.
 - Việc hằng tuần: lên kế hoạch tuần, làm nội dung, đặt lịch đăng, kiểm kênh TikTok.
 
+**Phòng Shop trên sàn** (Shopee, TikTok Shop)
+- Một lệnh dựng shop: soát chữ, chấm ảnh chụp, ghép bộ ảnh từng sàn, viết hồ sơ shop, bài từng sàn, kịch bản video, tờ việc của bạn.
+- Bộ ảnh có nhiều kiểu bố cục, chọn theo ngành; chữ trên ảnh do máy vẽ theo màu, phông của shop.
+- Máy chấm ảnh chụp: tối, mờ, nhỏ, nghiêng, nền bừa thì xin chụp lại.
+- Máy soát bài đăng sàn: chữ cấm, kéo khách ra ngoài sàn, hứa doanh số, bằng chứng tự bịa, đổi quà lấy đánh giá.
+- Luật hai sàn trong một bảng có nguồn, ngày tra; máy nhắc dòng quá 90 ngày.
+
 **Phòng Văn phòng** (chạy trên claude.ai, kể cả gói Claude miễn phí)
 - Báo cáo theo form công ty hoặc form riêng · Excel gộp, làm sạch, đối chiếu · email, công văn, biên bản họp · tóm tắt tài liệu · slide · lãi từng đơn bán trên sàn thương mại điện tử.
 - Số thật ở lại máy bạn: AI chỉ thấy form, tiêu đề cột, dữ liệu bịa; bạn dán số thật trên máy mình. Cách cài lên claude.ai ở `phong/van-phong/HUONG-DAN.md`.
@@ -148,28 +182,41 @@ Vì sao phải có AI Agent kiểm định riêng: ngày 04/09/2026, một tác 
    - Máy ghi đã đổi chữ cấm nào, vì sao, ở `DONG-BO-MAY-CHAM.md`. Muốn tự điền tay: mở `HO-SO-DOANH-NGHIEP.md` bằng Notepad, thay từng chỗ `{{…}}` theo dòng `↳` (mẫu đã điền: `vi-du-ho-so/ho-so-tiem-banh.md`), rồi chạy `py -B phong/noi-dung-social/cong-cu/dong_bo_nganh.py <mã ngành> --ghi`.
 4. **Gõ `/giao-viec viết một bài Facebook giới thiệu shop`.** AI Agent điều phối báo bài nằm ở đâu, dạng `dieu-phoi/giao-viec/<mã việc>/ra/bai-fb-1.md`, kèm kết quả chấm và chỗ bạn nên đọc lại.
 
+Muốn dựng shop trên sàn: cài `py -m pip install pillow numpy` một lần, bỏ ảnh chụp vào `phong/shop-san/anh-chup/<mã sản phẩm>/`, rồi gõ `/giao-viec dựng shop Shopee và TikTok Shop từ ảnh trong anh-chup`. Máy dựng xong thì báo bộ shop nằm ở đâu; mở tờ `DOC-TRUOC.md` trong đó trước.
+
 Hôm sau mở lại `MO.bat` rồi gõ `/mo-phien`: AI Agent điều phối rà việc đang có và nhắc việc kế tiếp.
 
 ## Những việc Bản Miễn phí không làm
 
-- Không tự đăng bài, không giữ mật khẩu Facebook hay TikTok của bạn.
-- Không làm web, video, YouTube, SEO, chatbot, không tính trần quảng cáo, không chạy quy trình liên phòng. Những phần đó ở Bản Trọn bộ.
-- Máy chấm so chữ. Nó không hiểu ý ngầm, không xem ảnh, nên bài vẫn cần bạn đọc.
+- Không tự đăng bài, không giữ mật khẩu Facebook hay TikTok của bạn. Không đăng nhập Kênh Người Bán hay Seller Center: đăng ký người bán, nộp giấy tờ, đăng sản phẩm, đặt giá là bạn làm.
+- Không làm web, video thành phẩm, YouTube, SEO, chatbot, không tính trần quảng cáo, không chạy quy trình liên phòng. Phòng Shop trên sàn ở bản này ra kịch bản để bạn tự quay; video dựng từ clip của bạn và phần vận hành shop mỗi tuần ở Bản Trọn bộ.
+- Máy chấm bài so chữ. Nó không hiểu ý ngầm, nên bài vẫn cần bạn đọc. Máy chấm ảnh đo sáng, mờ, nghiêng, nền; nó không biết màu trên ảnh có đúng hàng thật không, nên bạn vẫn so ảnh với hàng trước khi đăng.
 - Ngành có luật quảng cáo riêng: bài nên qua người phụ trách pháp lý trước khi đăng.
 - Chỉ chạy trên Windows: guardrail gọi Python bằng lệnh `py`, chỉ Windows có. Không chạy trên Codex.
+- Guardrail là lưới, không phải ổ khoá: lệnh viết vòng vẫn có thể lọt qua. Cổng cuối là hộp Claude Code hỏi bạn có cho phép một lệnh lạ hay không. Chỉ bấm cho phép lệnh bạn hiểu nó làm gì.
 
 ## Khi bạn cần nhiều hơn bài đăng
 
-Bản Miễn phí viết bài. Bản Trọn bộ chạy cả doanh nghiệp: thêm sáu phòng ban AI đã gắn sẵn công cụ (Web, Video đọc bằng giọng bạn, YouTube, SEO/GEO, Phễu với chatbot, Khách hàng), Onboarding Agent sửa luật cả bộ theo ngành bạn, và ba quy trình để các phòng chuyền việc cho nhau bằng một lệnh.
+Bản Miễn phí viết bài và dựng shop trên sàn. Bản Trọn bộ chạy cả doanh nghiệp: thêm sáu phòng ban AI đã gắn sẵn công cụ (Web, Video đọc bằng giọng bạn, YouTube, SEO/GEO, Phễu với chatbot, Khách hàng), Onboarding Agent sửa luật cả bộ theo ngành bạn, và bốn quy trình để các phòng chuyền việc cho nhau bằng một lệnh.
+
+Với shop trên sàn, Bản Trọn bộ thêm phần vận hành sau khi shop chạy:
+- Báo cáo tuần và lãi từng đơn từ file xuất của Shopee, TikTok Shop. File thiếu cột thì máy dừng và nói thiếu cột nào.
+- Câu trả lời khách, trả lời đánh giá, xử lý trả hàng theo giọng của shop.
+- Lịch khuyến mãi và quảng cáo: máy tính còn lãi không trước khi đề xuất giảm giá hay voucher, chặn giá gạch chưa từng bán thật.
+- Kịch bản livestream, tiêu chí chọn người làm tiếp thị liên kết TikTok, thư mời soạn sẵn để bạn tự gửi.
+- Đọc số qua API chỉ đọc của sàn, khi shop bạn đã tự đăng ký được tài khoản đối tác với sàn. Shop nhỏ thường chưa đủ điều kiện; dùng file xuất thì báo cáo ra y như vậy.
 
 | | Miễn phí | Trọn bộ |
 |---|---|---|
 | Đội lõi: AI Agent điều phối, chuyên môn, kiểm định, guardrail, brief giao việc, bộ nhớ phòng ban, bảng điều khiển | ✓ | ✓ |
 | Phòng Nội dung & Social, luật 18 ngành | ✓ | ✓, thêm bài cho bốn kênh |
 | Phòng Văn phòng | ✓ | ✓ |
+| Shop trên sàn: hồ sơ shop, bài hai sàn, bộ ảnh từ ảnh chụp thật, kịch bản video | ✓ | ✓, chạy một lệnh, có hỏi bạn trước |
+| Shop trên sàn: video dọc từ clip bạn quay, trang tổng kết để chép chữ, tải ảnh | — | ✓ |
+| Vận hành shop trên sàn: báo cáo tuần và lãi từng đơn, trả lời khách, khuyến mãi có tính lãi, livestream và tiếp thị liên kết TikTok | — | ✓ |
 | Nạp hồ sơ | 8 câu | Onboarding Agent 11 câu, sửa luật từng phòng |
 | Web, Video giọng bạn, YouTube, SEO/GEO, Phễu, Khách hàng | — | ✓ |
-| Ba quy trình liên phòng (Dựng thương hiệu, Ra mắt sản phẩm, Khách mới hỏi), chạy một lệnh, có bước hỏi bạn trước, máy bàn giao | — | ✓ |
+| Bốn quy trình liên phòng (Dựng thương hiệu, Ra mắt sản phẩm, Khách mới hỏi, Dựng shop trên sàn), chạy một lệnh, có bước hỏi bạn trước, máy bàn giao | — | ✓ |
 | Máy đối chiếu câu kể về shop | chạy khi bạn bảo | ✓, gắn sẵn trong quy trình |
 | Máy tính trần quảng cáo, chatbot lên web một lệnh | — | ✓ |
 | Sổ 35 lần hỏng | — | ✓ |
@@ -198,6 +245,12 @@ Hồ sơ và bài nằm trên máy bạn. Khi làm việc, Claude đọc chúng 
 
 **Dùng trên Mac được không?**
 Không. Bộ chỉ dành cho Windows: guardrail gọi Python bằng lệnh `py`, lệnh này chỉ có trên Windows. Trên Mac hay Linux, guardrail chặn báo xong không chạy, còn guardrail chặn đọc báo cáo tự khai thì chặn luôn mọi thao tác.
+
+**Có tự đăng sản phẩm lên Shopee, TikTok Shop không?**
+Không. Máy soạn chữ và ghép ảnh; bạn đăng ký người bán, nộp giấy tờ, đăng sản phẩm, đặt giá trong trang người bán của sàn. Bộ không đăng nhập trang người bán thay bạn.
+
+**Ảnh sản phẩm có phải AI vẽ không?**
+Không. Mọi tấm làm từ ảnh bạn chụp; máy chỉ sửa nhẹ, cắt khung, tách nền nếu ảnh nền trơn, rồi vẽ chữ. Bộ không làm chứng nhận, số đã bán hay số sao giả lên ảnh.
 
 **Dùng xong có chắc bán được nhiều hơn?**
 Không ai hứa được. Bộ giúp bài đúng luật và đúng giọng; bán được hay không là ở cách bạn dùng.

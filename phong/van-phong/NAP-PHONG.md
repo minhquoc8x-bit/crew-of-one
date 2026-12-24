@@ -51,7 +51,7 @@ Bản đầy đủ + lý do từng luật: `phong/van-phong/AGENTS.md`. Tóm t�
 **Sửa skill rồi phát hành lại:**
 1. Sửa tệp trong `phong/van-phong/skill/tro-ly-van-phong/`. SKILL.md giữ NGẮN (hiện 599 chữ); chi tiết đẩy vào tệp phụ `viec-*.md`, `cong-thuc.md`, `mau-van-ban.md`, `rut-form.md` (nguồn: phong/van-phong/skill/tro-ly-van-phong/SKILL.md).
 2. Đổi luật ⇒ sửa `AGENTS.md` của phòng **và** `KIEM-CHUNG.md` cùng lúc (luật số một: file luật đúng, file kiểm theo).
-3. Đóng gói: `py -B phong/van-phong/dong_goi.py --ra <thư mục ra>` ⇒ `tro-ly-van-phong.zip` + bản dự phòng mô tả không dấu. Máy kiểm frontmatter + kiểm mọi tệp SKILL.md nhắc tới đều có trong zip (nguồn: phong/van-phong/dong_goi.py).
+3. Đóng gói: `py -B phong/van-phong/dong_goi.py` (mặc định ra `_tam/van-phong/`; `--ra` chỉ nhận thư mục trong `_tam/` hoặc thư mục tạm của Windows) ⇒ `tro-ly-van-phong.zip` + bản dự phòng mô tả không dấu. Máy kiểm frontmatter + kiểm mọi tệp SKILL.md nhắc tới đều có trong zip (nguồn: phong/van-phong/dong_goi.py).
 4. Thử lại bằng máy: chép skill vào `<thư mục thử>/.claude/skills/`, chạy `claude -p` chế độ sạch (`--setting-sources project,local --strict-mcp-config`, `--no-session-persistence`, `--output-format stream-json --verbose`); token đọc từ `modelUsage` của dòng `result`.
 5. Kiểm đầu ra: phiếu ghi `· Phòng: van-phong` ⇒ `kiem_phieu.py` tự cộng KIỂM CHUNG (nguồn: phong/van-phong/KIEM-CHUNG.md). File Excel ⇒ tính lại công thức thật (Excel COM hoặc LibreOffice không giao diện) trên dữ liệu giả, so với `vi-du/dap-an.json`; không tính lại được ⇒ ghi "công thức CHƯA KIỂM".
 

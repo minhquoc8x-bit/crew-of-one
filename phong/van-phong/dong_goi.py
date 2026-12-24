@@ -74,8 +74,15 @@ def nen(ra_zip, skill_md_moi):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ra", default=os.path.join(GOC, "..", "..", "..", "_tam", "bh6"))
+    # vòng 13 · KW: mặc định cũ `../../../_tam/bh6` nằm NGOÀI gốc khung (chỗ thử của xưởng) ⇒ đổi về `_tam/van-phong` trong khung
+    ap.add_argument("--ra", default=os.path.join(GOC, "..", "..", "_tam", "van-phong"))
     a = ap.parse_args()
+    sys.path.insert(0, os.path.join(GOC, "..", "..", "cong-cu"))
+    import vung_an_toan as VAT  # vòng 13 · KW: --ra chỉ ghi vào vùng an toàn
+    ld = VAT.ly_do_cam_ghi(a.ra, thu_muc=True)
+    if ld:
+        print(VAT.bao_tu_choi("dong_goi.py", "--ra", a.ra, ld))
+        return 2
     sys.stdout.reconfigure(encoding="utf-8")
     md = open(os.path.join(THU_MUC, "SKILL.md"), encoding="utf-8").read()
     loi, name, desc = kiem(md)

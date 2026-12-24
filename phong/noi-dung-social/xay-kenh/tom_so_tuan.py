@@ -43,6 +43,9 @@ for _s in (_sys_utf8.stdout, _sys_utf8.stderr):
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "cong-cu"))
+import vung_an_toan as VAT  # noqa: E402  (vòng 13 · KW2/KW4/KW5: --ghi-vao chỉ ghi KE-HOACH.md trong vùng an toàn)
+CHO_KE_HOACH = ("phong/noi-dung-social/xay-kenh/*/KE-HOACH.md",)
 KHUON_KH = os.path.join(HERE, "_MAU-KE-HOACH.md")
 COT = ["kenh", "ma_bai", "ngay_dang", "dang", "quang_cao", "luot_xem", "tuong_tac", "tin_nhan"]
 SO = ["luot_xem", "tuong_tac", "tin_nhan"]
@@ -280,6 +283,10 @@ def main():
     if p_truoc:
         print(f"(so với {os.path.relpath(p_truoc)})")
     if a.ghi_vao:
+        ld = VAT.ly_do_cam_ghi(a.ghi_vao, them=CHO_KE_HOACH, ten="KE-HOACH.md")
+        if ld:
+            print(VAT.bao_tu_choi("tom_so_tuan.py", "--ghi-vao", a.ghi_vao, ld))
+            return 2
         try:
             ghi_vao(a.ghi_vao, L, ghi)
         except BangSai as e:

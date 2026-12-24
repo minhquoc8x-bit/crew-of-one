@@ -49,7 +49,7 @@ O_RIENG_SHOP = ("thuong_hieu", "chu", "nganh", "khu_vuc", "san_pham_dich_vu", "k
                 "chu_cam_rieng", "vi_du_giong", "kenh_chot_don", "loi_tu_choi_hay_gap", "bang_chung_dung_duoc",
                 "cau_khach_hay_hoi", "chu_de_kenh", "san_pham_mien_phi", "mau_giay_to")
 KHONG = ("", "không", "chưa có", "khong", "chua co")
-PHONG_CO = {None, "noi-dung-social"}          # Bản Miễn phí: ô chung + ô riêng phòng Nội dung & Social
+PHONG_CO = {None, "noi-dung-social", "shop-san"}   # Bản Miễn phí: ô chung + ô riêng phòng Nội dung & Social, Shop trên sàn
 sys.path.insert(0, os.path.join(GOC, "dieu-phoi", "giao-viec"))
 import kiem_phieu as KP  # noqa: E402
 try:                                          # vòng 3 · G4: ô nhan_dien (màu #RRGGBB · chữ · logo)

@@ -10,3 +10,8 @@ __pycache__/
 dieu-phoi/BANG-DIEU-KHIEN.md
 dieu-phoi/BANG-DIEU-KHIEN.html
 dieu-phoi/bang-dieu-khien/co-san.tsv
+# Phòng Shop trên sàn: ảnh chụp, bộ shop máy dựng, file xuất từ sàn (có thể có thông tin người mua) — giữ trên máy
+phong/shop-san/anh-chup/*/
+phong/shop-san/ra/
+phong/shop-san/file-xuat/*
+!phong/shop-san/file-xuat/README.md

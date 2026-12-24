@@ -325,6 +325,12 @@ def main(a):
     if "--ghi-vong" in a:
         thu_muc = dich if os.path.isdir(dich) else os.path.dirname(dich)
         log = os.path.join(os.path.dirname(thu_muc) if os.path.basename(thu_muc) == "ra" else thu_muc, LOG)
+        sys.path.insert(0, os.path.join(GOC, "cong-cu"))
+        import vung_an_toan as VAT  # vòng 13 · KW: --ghi-vong chỉ ghi cham-diem.tsv của một việc (hoặc trong vùng an toàn)
+        ld = VAT.ly_do_cam_ghi(log, them=("dieu-phoi/giao-viec/*/" + LOG,), ten=LOG)
+        if ld:
+            print(VAT.bao_tu_choi("cham_diem_bai.py", "--ghi-vong", log, ld))
+            return 2
         for r in kq:
             ten = os.path.relpath(r["tep"], thu_muc).replace("\\", "/")
             v = doc_vong(log, ten) + 1

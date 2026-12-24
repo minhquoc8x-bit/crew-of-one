@@ -47,11 +47,15 @@ def main():
     if not RE_DONG.match(dong) or "\n" in dong:
         print("HỎNG: dòng sai mẫu — cần `- YYYY-MM-DD · <việc> · <ai làm> · <kết quả> · → <đường dẫn>`")
         return 2
-    if so.replace("\\", "/").rsplit("/", 1)[-1].lower() not in ("so-chung.md", "so.md"):
+    # vòng 13 · KW: đúng hai chỗ sổ (không chỉ so tên cuối — `vi-du/so.md`, `../x/so.md`, đường tuyệt đối đều bị từ chối)
+    if not re.fullmatch(r"(?i)\./?dieu-phoi/so-chung\.md|dieu-phoi/so-chung\.md|(?:\./)?phong/[^/.][^/]*/so\.md", so.replace("\\", "/")):
         print(f"HỎNG: chỉ ghi vào so-chung.md hoặc phong/<phòng>/so.md, không ghi {so}")
         return 2
     goc = tim_goc(os.path.dirname(os.path.abspath(__file__)))
     p = os.path.join(goc, so) if goc else so
+    if goc and not os.path.realpath(p).startswith(os.path.realpath(goc) + os.sep):
+        print(f"HỎNG: sổ {so} nằm ngoài gốc khung")
+        return 2
     if not os.path.isfile(p):
         print(f"HỎNG: không thấy sổ {so}")
         return 2
@@ -68,7 +72,7 @@ def main():
     if cm:
         vt += cm.end()
     van = van[:vt] + dong + nl + van[vt:]
-    with open(p, "w", encoding="utf-8", newline="") as f:
+    with open(p, "w", encoding="utf-8", newline="") as f:  # ghi: chỉ đúng hai chỗ sổ (khớp mẫu + realpath trong gốc — kiểm ở trên)
         f.write(van)
     print(f"ĐÃ GHI {so}: {dong}")
     return 0

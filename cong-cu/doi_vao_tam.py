@@ -8,12 +8,18 @@ Luật khung: AI KHÔNG xoá tệp. Tệp thừa ⇒ dời bằng máy này (có
 khi muốn. Hook `chan_loi_khai.py` chặn lệnh xoá và chỉ về máy này.
 
 Máy chỉ dời tệp NHÁP. Từ chối (để nguyên, báo chủ):
-  - ngoài gốc khung, chính gốc khung, thư mục cấp một (`phong/`, `dieu-phoi/`…), tệp đã ở trong `_tam/`;
-  - `.claude/`, `.git/`, `cong-cu/` (máy của khung), nhật ký quy trình `dieu-phoi/quy-trinh/nhat-ky/`;
-  - máy (`.py` `.pyw` `.bat` `.cmd` `.ps1`), hồ sơ, luật, sổ, brief, báo cáo tự khai (`AGENTS.md`, `CLAUDE.md`, `README.md`,
-    `HO-SO-DOANH-NGHIEP.md`, `PHIEU.md`, `BAO-CAO.md`, `TIEN-DO.md`, `NOP-BAI.csv`, `so.md`, `so-chung.md`, `SO-SONG.csv`,
-    `NAP-PHONG.md`, `KIEM-CHUNG.md`, `LICENSE`);
-  - thư mục có chứa một trong các tệp trên.
+  - ngoài gốc khung, chính gốc khung, thư mục cấp một (`phong/`, `dieu-phoi/`…), thư mục một phòng, tệp đã ở trong `_tam/`;
+  - `.claude/`, `.git/`, `cong-cu/` (máy của khung), `vi-du-ho-so/`, `docs/`, nhật ký quy trình `dieu-phoi/quy-trinh/nhat-ky/`,
+    trang tổng kết `dieu-phoi/quy-trinh/tong-ket/`;
+  - máy (`.py` `.pyw` `.bat` `.cmd` `.ps1` `.vbs` `.sh` `.js` `.mjs` `.cjs` `.ts` `.toml`), cấu hình (`package.json`,
+    `wrangler.toml`, `settings.json`, `dieu-phoi/quy-trinh/*.json`), hồ sơ (cả bản chép `HO-SO-DOANH-NGHIEP (1).md`), luật
+    (`AGENTS.md`, `CLAUDE.md`, `README.md`, tệp `LUAT…`, `phong/*/nganh/`), sổ, brief, báo cáo tự khai (`PHIEU.md`,
+    `BAO-CAO.md`, `TIEN-DO.md`, `NOP-BAI.csv`, `so.md`, `so-chung.md`, `SO-SONG.csv`, `NAP-PHONG.md`, `KIEM-CHUNG.md`),
+    `NGUON-BEN-THU-BA.md`, `LICENSE`; mọi tệp có trong bảng băm của gói (`cong-cu/nang-cap/BANG-BAM-GOI.tsv`, Bản Trọn bộ);
+  - thư mục `dieu-phoi/giao-viec/<MÃ>/ra/` (cả thư mục đầu ra) và tệp trong `ra/` của việc đã đóng ĐẠT trong sổ (bài chủ
+    đã nhận) — vòng 13 · DT;
+  - thư mục có chứa một trong các thứ trên.
+(Vòng 13 · phá thử DT20–DT31: luật nằm ở `cong-cu/vung_an_toan.py`, dùng chung với các máy có cờ ghi tệp.)
 
 Chạy ở gốc khung (Windows `py -B`, macOS/Linux `python3 -B`):
     py -B cong-cu/doi_vao_tam.py <tệp hoặc thư mục> [<tệp> …]
@@ -24,58 +30,16 @@ import datetime
 import os
 import shutil
 import sys
-import unicodedata
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHO_RAC = ("_tam", "_to_delete")
-GOC_CAM = {".claude", ".git", "cong-cu"}
-THU_MUC_CAM = ("dieu-phoi/quy-trinh/nhat-ky",)
-DUOI_MAY = (".py", ".pyw", ".bat", ".cmd", ".ps1")
-TEN_CAM = {"AGENTS.MD", "CLAUDE.MD", "README.MD", "HO-SO-DOANH-NGHIEP.MD", "PHIEU.MD", "BAO-CAO.MD", "TIEN-DO.MD",
-           "NOP-BAI.CSV", "SO.MD", "SO-CHUNG.MD", "SO-SONG.CSV", "NAP-PHONG.MD", "KIEM-CHUNG.MD", "LICENSE"}
-
-
-def bo_dau(s):
-    s = unicodedata.normalize("NFD", s)
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
-    return s.replace("đ", "d").replace("Đ", "D")
-
-
-def tep_cam(ten):
-    """Lý do tệp này không được dời (tên đã bỏ dấu, so không phân biệt hoa thường), hoặc None."""
-    t = bo_dau(ten).upper()
-    if t.lower().endswith(DUOI_MAY):
-        return "là máy của khung"
-    if t in TEN_CAM:
-        return "là hồ sơ / luật / sổ / brief / báo cáo — để nguyên"
-    return None
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vung_an_toan as VAT  # noqa: E402  — (vòng 13 · DT) MỘT bộ luật "tệp nào được dời" cho cả khung
 
 
 def ly_do_tu_choi(p):
-    """Đường tuyệt đối đã realpath ⇒ lý do từ chối hoặc None."""
-    goc = os.path.realpath(GOC)
-    if not os.path.exists(p):
-        return "không có tệp này"
-    if p == goc or not p.startswith(goc + os.sep):
-        return "nằm ngoài gốc khung (hoặc là chính gốc khung)"
-    rel = os.path.relpath(p, goc).replace(os.sep, "/")
-    phan = rel.split("/")
-    if phan[0].lower() == "_tam":
-        return "đã ở trong `_tam/` (chỗ nháp) — để nguyên, chủ dọn"
-    if phan[0].lower() in GOC_CAM:
-        return f"nằm trong `{phan[0]}/` (khung)"
-    if any(rel.lower() == t or rel.lower().startswith(t + "/") for t in THU_MUC_CAM):
-        return "là nhật ký quy trình (bằng chứng chủ đồng ý) — để nguyên"
-    if os.path.isdir(p):
-        if len(phan) == 1:
-            return "là thư mục cấp một của khung"
-        for goc_con, _ds_tm, ds_tep in os.walk(p):
-            for ten in ds_tep:
-                lt = tep_cam(ten)
-                if lt:
-                    return f"thư mục có `{os.path.relpath(os.path.join(goc_con, ten), goc)}` ({lt})"
-        return None
-    return tep_cam(phan[-1])
+    """Đường tuyệt đối đã realpath ⇒ lý do từ chối hoặc None (luật ở `cong-cu/vung_an_toan.py`)."""
+    return VAT.ly_do_cam_doi(p)
 
 
 def dich_cho(rel, ngay):

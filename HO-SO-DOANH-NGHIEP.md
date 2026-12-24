@@ -123,6 +123,12 @@
 - mau_giay_to: chưa có
   ↳ Giấy tờ đưa khách xem trước khi nhận tiền/làm việc (vd `phiếu báo giá + phiếu đồng ý điều trị`, `biên bản thoả thuận`), ngăn ` · `, hoặc `chưa có`. Khung chỉ dựng MẪU THAM KHẢO — giấy có giá trị pháp lý phải người có chuyên môn pháp lý duyệt.
 
+## 7.8 Riêng phòng `shop-san` (Shopee, TikTok Shop)
+- san_ban: chưa có
+  ↳ Sàn đang / sẽ bán, ngăn ` · `: `shopee` · `tiktok-shop`, hoặc `không` (không bán trên sàn). Phòng Shop trên sàn soạn bài riêng cho từng sàn ghi ở đây.
+- loai_nguoi_ban: chưa có
+  ↳ Đăng ký người bán dạng `cá nhân` · `hộ kinh doanh` · `công ty`. Máy liệt kê đúng giấy tờ sàn đòi theo dạng này; `chưa có` ⇒ liệt kê cả ba.
+
 ## 8. Khởi Tạo ghi — chỉ sau khi người mua gật
 > Ô dưới đây đổi cách các phòng chạy. Onboarding Agent chỉ ghi khi bạn đã gật đề xuất (máy `phong/khoi-tao/cong-cu/khoi_tao.py ap`); Bản Miễn phí: tự sửa tay nếu muốn.
 - phong_tat: không

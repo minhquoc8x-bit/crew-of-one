@@ -223,6 +223,7 @@ def main(argv=None):
     p = p if os.path.isabs(p) else os.path.join(goc, p)
     if a.ghi:
         os.makedirs(os.path.dirname(p), exist_ok=True)
+        # ghi: chỉ khi gọi thẳng `so_do.py --ghi` (người làm khung) — máy này không có quyền cho sẵn; sinh_bang chỉ nạp hàm sinh()
         with open(p, "w", encoding="utf-8", newline="\n") as f:
             f.write(moi)
         print(f"ĐÃ GHI: {os.path.relpath(p, goc)}")

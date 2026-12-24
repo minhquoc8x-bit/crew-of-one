@@ -19,6 +19,10 @@ Với mỗi phiếu chưa đóng (không giới hạn tuổi — phiếu bỏ qu
   - `kiem_phieu.py PHIEU.md ra` không ĐẠT      ⇒ chặn: sửa cho đạt, hoặc nói thật với chủ và ghi nhật ký KHÔNG ĐẠT.
   - ĐẠT nhưng chưa ghi nhật ký                  ⇒ chặn: nhắc bước 5 của /giao-viec (ghi_nhat_ky.py).
 Phiếu đã có dòng ĐẠT: chỉ chạy lại máy cho các phiếu có động tĩnh trong GIO_KIEM_LAI giờ qua (mới nhất trước).
+(vòng 14 · BH27 G-C) Việc cũ mang sang lúc lên bản vá (dòng trong `giu-lai-khi-nang-cap/VIEC-CU.tsv`, máy nâng cấp ghi) mà phiếu
++ `ra/` CÒN Y NGUYÊN (cùng dấu `dau_viec`) ⇒ KHÔNG chạy lại: việc cũ giữ kết quả cũ. Máy chấm của bản mới khắt khe hơn không được
+biến việc đã ĐẠT thành "dòng ĐẠT giả" rồi bắt AI ghi KHÔNG ĐẠT vào sổ — máy nâng cấp đã chấm lại và báo riêng cho chủ.
+Phiếu hay đầu ra đổi sau khi vá ⇒ dấu khác ⇒ chạy lại như thường.
 
 Lần dừng lặp (`stop_hook_active` = true): vẫn kiểm, vẫn chặn — tối đa LAN_CHAN_TOI_DA lần liên tiếp mỗi phiên
 (đếm trong `_tam/chan_bao_xong.json`), quá thì cho dừng nhưng in cảnh báo cho chủ (`systemMessage`) để không lặp vô tận.
@@ -97,6 +101,35 @@ def luc_sua(p):
         return 0
 
 
+VIEC_CU = "giu-lai-khi-nang-cap/VIEC-CU.tsv"
+
+
+def dau_viec(thu):
+    """Dấu một việc: băm PHIEU.md + mọi tệp trong ra/ (đường tương đối + băm). Máy nâng cấp dùng CHÍNH hàm này."""
+    import hashlib
+    h = hashlib.sha256()
+    ds = [os.path.join(thu, "PHIEU.md")] + sorted(file_ra(os.path.join(thu, "ra")))
+    for p in ds:
+        r = os.path.relpath(p, thu).replace("\\", "/")
+        try:
+            with open(p, "rb") as f:
+                b = hashlib.sha256(f.read()).hexdigest()
+        except OSError:
+            b = "-"
+        h.update(f"{r}\t{b}\n".encode("utf-8"))
+    return h.hexdigest()[:24]
+
+
+def viec_cu(goc):
+    """{mã: dấu} của việc cũ đã ĐẠT, máy nâng cấp ghi lúc lên bản vá."""
+    o = {}
+    for ln in doc(os.path.join(goc, *VIEC_CU.split("/"))).splitlines():
+        x = ln.split("\t")
+        if len(x) >= 2 and not ln.startswith("#"):
+            o[x[0].strip()] = x[1].strip()
+    return o
+
+
 def chay_kiem(goc, phieu, ra):
     may = os.path.join(goc, "dieu-phoi", "giao-viec", "kiem_phieu.py")
     try:
@@ -124,6 +157,7 @@ def danh_gia(goc, bay_gio, quy=None):
     bat_dau = time.monotonic()
     quy = TONG_GIAY if quy is None else quy
     dong_so = dong_nhat_ky(goc)
+    cu = viec_cu(goc)
     can_chay = []   # (giờ sửa, mã, phiếu, ra, kiểu)
     loi = []
     for p in sorted(glob.glob(os.path.join(goc, "dieu-phoi", "giao-viec", "*", "PHIEU.md"))):
@@ -140,6 +174,8 @@ def danh_gia(goc, bay_gio, quy=None):
         if "KHÔNG ĐẠT" in kl:
             continue                                   # nói thật là chưa đạt ⇒ đóng
         if "ĐẠT" in kl:
+            if ma in cu and cu[ma] == dau_viec(thu):
+                continue                               # vòng 14 · G-C: việc cũ trước bản vá, còn y nguyên ⇒ giữ kết quả cũ
             if bay_gio - moi <= GIO_KIEM_LAI * 3600:
                 can_chay.append((moi, ma, p, thu_ra, "doi-chieu"))
             continue

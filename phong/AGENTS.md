@@ -272,6 +272,7 @@ Mỗi phòng ghi vào `so.md` của mình, mới nhất lên đầu, mỗi lần
 | Phòng | Thư mục | Phương châm | Trạng thái |
 |---|---|---|---|
 | 📣 Nội dung & Social — dấu chân thương hiệu | `noi-dung-social/` | *rao cho người ta nhớ tên, không rao cho người ta bấm* | luật mọi ngành (1.3b) + máy kiểm bài · đọc hồ sơ doanh nghiệp · sổ khuôn trống · chạy trọn một vòng ra một bài đăng |
+| 🛒 Shop trên sàn — dựng shop Shopee, TikTok Shop từ ảnh chụp thật: hồ sơ shop, bài riêng từng sàn, bộ ảnh PNG, kịch bản video | `shop-san/` | *máy soạn, người đăng* | gói này có phần dựng shop · luật sàn đọc từ `shop-san/du-lieu/luat-san.tsv` · sổ khuôn trống. ⛔ máy đăng nhập trang người bán, đăng bài, nhắn khách, sửa giá, chi tiền |
 | 🗂️ Văn phòng — phòng mẫu cho nhân viên văn phòng: báo cáo theo form, Excel, công văn/biên bản, tóm tắt, slide | `van-phong/` | *dữ liệu ở lại máy, AI chỉ thấy FORM* | luật + skill `tro-ly-van-phong` + máy rút FORM + dữ liệu giả · **chạy trên Claude.ai bằng skill, không qua Claude Code** (gói Free, cài bằng một zip — `van-phong/HUONG-DAN.md`) · sổ khuôn trống |
 
 Bản Trọn bộ thêm 6 phòng làm ra sản phẩm (Web, Video, YouTube, SEO/GEO, Phễu, Khách hàng) và Phòng Khởi Tạo — không có trong gói này. Giao việc cho phòng không có thư mục là chôn việc: Điều phối giữ việc.

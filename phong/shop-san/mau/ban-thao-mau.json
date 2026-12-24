@@ -1,0 +1,262 @@
+{
+ "_huong_dan": "Khuôn bản thảo shop trên sàn. Ví dụ đã điền cho shop HƯ CẤU Hạt Mơ Skincare — thay bằng chữ từ hồ sơ của bạn. Ô chưa biết ghi `chủ shop điền`. anh_chup: thư mục ảnh tính từ phong/shop-san/. anh.vai: tấm ảnh sàn nào dùng ảnh chụp nào (bia, bia_tiktok — ảnh nền trơn riêng cho bìa TikTok Shop nếu có —, loi_ich, boi_canh, kich_thuoc, trong_hop, can, cach_dung, phan_loai). anh.giay_to.tep: chỉ điền khi có tệp giấy tờ THẬT. Tuỳ chọn: anh.phong_cach (studio | bien-tap | chia-doi | o-luoi | kinh-lup — mặc định theo ngành); anh.phu_kin [tên ảnh vải/thảm phủ kín khung]; anh.vung_sp {tên ảnh: [trái, trên, phải, dưới]} mỗi số 0–1, ôm trọn sản phẩm — AI Agent mở ảnh nhìn rồi ghi, nên có cho mọi ảnh; anh.kich_thuoc.bang {cot: [..], dong: [[..]]} cho bảng size (thời trang) — mỗi ô một số, vd cot [Size, Ngực, Dài], dong [[S, 84, 118]]. anh.phong_to {\"<chú thích>\": [trái, trên, phải, dưới]} — chỗ chú thích nói tới trên ảnh (AI mở ảnh nhìn rồi ghi; không ghi ⇒ máy không vẽ vòng phóng; điều không nhìn thấy thì không ghi). video.clip_thay_tron [tên clip thấy trọn sản phẩm từ giây đầu] và video.cho_chu {\"clip-1.mp4\": \"tren\" | \"duoi\" | \"khong\"} — ghi sau khi mở tờ khung hình `to_khung.py`; clip chưa ghi chỗ ⇒ không chữ trên clip. shop.san: chỉ sàn chủ bán — máy chỉ dựng sàn đó.",
+ "shop": {
+  "ten_shop": "Hạt Mơ Skincare",
+  "nganh_ma": "my-pham",
+  "loai_nguoi_ban": "hộ kinh doanh",
+  "san": [
+   "shopee",
+   "tiktok-shop"
+  ],
+  "gioi_thieu": {
+   "shopee": "Hạt Mơ Skincare bán mỹ phẩm chăm da cho da dầu và da nhạy cảm, mỗi sản phẩm đều có phiếu công bố mỹ phẩm tra được trên cổng của Cục Quản lý Dược. Kho nhỏ ở Gò Vấp, đóng gói có quay video lúc gói hàng. Mơ không bán hàng xách tay không phiếu công bố, không bán kem trộn và không tư vấn thay bác sĩ da liễu. Da đang mụn viêm thì bạn nên đi khám da liễu trước nha.",
+   "tiktok-shop": "Mỹ phẩm chăm da dầu, da nhạy cảm, có phiếu công bố tra được. Đóng gói có quay video. Không bán kem trộn, không bán hàng xách tay."
+  },
+  "danh_muc": [
+   "Làm sạch",
+   "Dưỡng ẩm",
+   "Serum",
+   "Chống nắng"
+  ],
+  "tra_loi_tu_dong": {
+   "chao": "Chào bạn, Hạt Mơ Skincare đây. Bạn cần tư vấn sản phẩm nào cho loại da của mình? Mơ trả lời từ 8h đến 21h mỗi ngày nha.",
+   "ngoai_gio": "Mơ đã nhận tin của bạn. Shop trả lời từ 8h đến 21h, sáng mai Mơ nhắn lại liền nha.",
+   "hoi_da_nhay_cam": "Da nhạy cảm thì bạn thoa thử một ít ở cổ tay trước, đợi một ngày không rát rồi mới dùng lên mặt nha. Da đang mụn viêm thì nên đi khám da liễu trước."
+  },
+  "chinh_sach": {
+   "doi_tra": "Đổi hàng khi sản phẩm lỗi, sai mẫu hoặc móp vỏ khi nhận. Da bị kích ứng khi dùng thì nhắn Mơ để được đổi sang sản phẩm khác theo phiếu đổi hàng.",
+   "dong_goi": "Mỗi đơn được quay video lúc gói hàng; vỏ từng hộp được kiểm trước khi gói.",
+   "giao_hang": "Giao toàn quốc qua đơn vị vận chuyển của sàn."
+  }
+ },
+ "san_pham": [
+  {
+   "ma": "sua-rua-mat-diu-nhe",
+   "anh_chup": "anh-chup/sua-rua-mat",
+   "ten_goi": "Sữa rửa mặt dịu nhẹ",
+   "nganh_hang_goi_y": {
+    "shopee": "Sắc Đẹp > Chăm sóc da mặt > Sữa rửa mặt",
+    "tiktok-shop": "Chăm sóc sắc đẹp & cá nhân > Chăm sóc da mặt > Sữa rửa mặt"
+   },
+   "shopee": {
+    "ten": "Sữa rửa mặt dịu nhẹ Hạt Mơ 100ml dạng gel ít bọt cho da dầu và da nhạy cảm",
+    "mo_ta": "Sữa rửa mặt dịu nhẹ dạng gel trong, ít bọt, dành cho da dầu và da nhạy cảm.\n\nĐẶC ĐIỂM\n- Dung tích 100 ml, tuýp nắp vặn.\n- Dạng gel, tạo ít bọt, rửa sạch không để lại cảm giác nhờn.\n- Có phiếu công bố mỹ phẩm, số phiếu tra được trên cổng của Cục Quản lý Dược.\n\nCÁCH DÙNG\n1. Làm ướt mặt bằng nước sạch.\n2. Lấy một lượng bằng hạt đậu ra tay, xoa đều cho có bọt.\n3. Mát xa nhẹ lên mặt khoảng 30 giây rồi rửa sạch bằng nước.\nDùng sáng và tối.\n\nLƯU Ý\n- Da nhạy cảm: thoa thử một ít ở cổ tay trước, đợi một ngày không rát rồi mới dùng lên mặt.\n- Tránh để sản phẩm dính vào mắt. Nếu dính, rửa ngay bằng nước sạch.\n- Sản phẩm là mỹ phẩm làm sạch da, không phải thuốc. Da đang mụn viêm thì nên đi khám da liễu.\n- Bảo quản nơi khô mát, tránh ánh nắng trực tiếp. Hạn dùng in trên vỏ tuýp.\n\nVỀ HẠT MƠ SKINCARE\nHạt Mơ Skincare bán online từ tháng 5/2023. Mỗi đơn được quay video lúc gói hàng.\n\n#suaruamat #suaruamatdadau #danhaycam #chamsocda #hatmoskincare",
+    "phan_loai": [
+     {
+      "nhom": "Dung tích",
+      "lua_chon": [
+       "100ml"
+      ]
+     }
+    ],
+    "thuoc_tinh": {
+     "Thương hiệu": "Hạt Mơ",
+     "Loại da": "Da dầu, Da nhạy cảm",
+     "Dung tích": "100ml",
+     "Dạng sản phẩm": "Gel",
+     "Xuất xứ": "chủ shop điền",
+     "Hạn sử dụng": "chủ shop điền theo lô"
+    },
+    "tu_khoa": [
+     "sữa rửa mặt",
+     "sữa rửa mặt da dầu",
+     "sữa rửa mặt da nhạy cảm",
+     "gel rửa mặt ít bọt"
+    ]
+   },
+   "tiktok-shop": {
+    "ten": "Sữa rửa mặt dạng gel ít bọt 100ml cho da dầu, da nhạy cảm",
+    "mo_ta": "Gel rửa mặt trong, tạo ít bọt, rửa sạch dầu trên da mà không để lại cảm giác nhờn. Hợp với da dầu và da nhạy cảm.\n\nCách dùng: làm ướt mặt, lấy một lượng bằng hạt đậu, xoa ra bọt rồi mát xa nhẹ khoảng 30 giây, rửa sạch bằng nước. Dùng sáng và tối.\n\nDa nhạy cảm nên thoa thử ở cổ tay trước một ngày. Tránh để dính vào mắt. Đây là mỹ phẩm làm sạch da, không phải thuốc; da đang mụn viêm nên đi khám da liễu.\n\nCó phiếu công bố mỹ phẩm. Mỗi đơn quay video lúc gói hàng.",
+    "diem_ban": [
+     "Gel trong, ít bọt, rửa sạch không nhờn",
+     "Dành cho da dầu và da nhạy cảm",
+     "Tuýp 100 ml, nắp vặn kín"
+    ],
+    "phan_loai": [
+     {
+      "nhom": "Dung tích",
+      "lua_chon": [
+       "100ml"
+      ]
+     }
+    ],
+    "thuoc_tinh": {
+     "Thương hiệu": "Hạt Mơ",
+     "Loại da": "Da dầu, Da nhạy cảm",
+     "Dung tích": "100ml",
+     "Xuất xứ": "chủ shop điền",
+     "Nhà sản xuất": "chủ shop điền"
+    },
+    "tu_khoa": [
+     "sữa rửa mặt da dầu",
+     "gel rửa mặt",
+     "rửa mặt da nhạy cảm"
+    ]
+   },
+   "anh": {
+    "vai": {
+     "bia": "01-mat-truoc.jpg",
+     "loi_ich": "01-mat-truoc.jpg",
+     "boi_canh": "04-tren-tay.jpg",
+     "kich_thuoc": "01-mat-truoc.jpg",
+     "trong_hop": "06-trai-phang.jpg",
+     "can": "05-can-gel.jpg",
+     "cach_dung": "01-mat-truoc.jpg"
+    },
+    "bia_chu": "Gel ít bọt cho da dầu",
+    "loi_ich_tieu_de": "Rửa sạch mà không khô căng",
+    "loi_ich": [
+     "Gel trong, ít bọt",
+     "Hợp da dầu, da nhạy cảm",
+     "Tuýp 100 ml nắp vặn"
+    ],
+    "boi_canh_chu": "Vừa tay, mang theo dễ",
+    "kich_thuoc": {
+     "cao_cm": 16,
+     "rong_cm": 4.5,
+     "ghi_chu": "Tuýp 100 ml"
+    },
+    "trong_hop": [
+     "Tuýp 100 ml",
+     "Hộp giấy",
+     "Tờ hướng dẫn"
+    ],
+    "can_tieu_de": "Kết cấu gel trong",
+    "can_chu": "Gel trong, xoa ra ít bọt",
+    "cach_dung_tieu_de": "Dùng sáng và tối",
+    "cach_dung": [
+     "Làm ướt mặt",
+     "Xoa ra bọt",
+     "Rửa sạch"
+    ],
+    "phong_to": {
+     "Gel trong, xoa ra ít bọt": [
+      0.3,
+      0.35,
+      0.7,
+      0.75
+     ]
+    }
+   },
+   "video": {
+    "moc": "Da dầu rửa mặt xong vẫn nhờn?",
+    "loi_ich": [
+     "Gel trong, ít bọt",
+     "Rửa sạch, không khô căng"
+    ],
+    "goi": "Bấm giỏ hàng để xem",
+    "clip_thay_tron": [
+     "clip-1-mat-truoc.mp4"
+    ],
+    "cho_chu": {
+     "clip-1-mat-truoc.mp4": "tren",
+     "clip-2-xoa-gel.mp4": "duoi"
+    }
+   }
+  },
+  {
+   "ma": "serum-vitamin-c",
+   "anh_chup": "anh-chup/serum-vitamin-c",
+   "ten_goi": "Serum vitamin C",
+   "nganh_hang_goi_y": {
+    "shopee": "Sắc Đẹp > Chăm sóc da mặt > Serum, tinh chất",
+    "tiktok-shop": "Chăm sóc sắc đẹp & cá nhân > Chăm sóc da mặt > Serum & tinh chất"
+   },
+   "shopee": {
+    "ten": "Serum vitamin C Hạt Mơ 30ml chai thủy tinh nắp bóp nhỏ giọt dưỡng da",
+    "mo_ta": "Serum vitamin C dạng lỏng trong chai thủy tinh màu hổ phách 30 ml, nắp bóp nhỏ giọt.\n\nĐẶC ĐIỂM\n- Dung tích 30 ml.\n- Chai thủy tinh màu hổ phách che bớt ánh sáng.\n- Có phiếu công bố mỹ phẩm, số phiếu tra được trên cổng của Cục Quản lý Dược.\n\nCÁCH DÙNG\n1. Rửa mặt sạch, lau khô.\n2. Nhỏ 2 đến 3 giọt ra tay, thoa đều lên mặt.\n3. Thoa kem dưỡng ẩm sau đó. Ban ngày dùng thêm kem chống nắng.\n\nLƯU Ý\n- Lần đầu dùng: thoa thử ở cổ tay trước một ngày. Thấy rát thì ngưng dùng.\n- Da nhạy cảm mới dùng nên bắt đầu cách ngày.\n- Đậy kín nắp sau khi dùng, bảo quản nơi khô mát, tránh nắng. Hạn dùng in trên vỏ hộp.\n- Đây là mỹ phẩm dưỡng da, không phải thuốc.\n\nVỀ HẠT MƠ SKINCARE\nHạt Mơ Skincare bán online từ tháng 5/2023. Mỗi đơn được quay video lúc gói hàng.\n\n#serumvitaminc #serum #duongda #chamsocda #hatmoskincare",
+    "phan_loai": [
+     {
+      "nhom": "Dung tích",
+      "lua_chon": [
+       "30ml"
+      ]
+     }
+    ],
+    "thuoc_tinh": {
+     "Thương hiệu": "Hạt Mơ",
+     "Loại da": "Mọi loại da",
+     "Dung tích": "30ml",
+     "Dạng sản phẩm": "Lỏng",
+     "Xuất xứ": "chủ shop điền",
+     "Hạn sử dụng": "chủ shop điền theo lô"
+    },
+    "tu_khoa": [
+     "serum vitamin c",
+     "serum dưỡng da",
+     "tinh chất vitamin c"
+    ]
+   },
+   "tiktok-shop": {
+    "ten": "Serum vitamin C 30ml chai thủy tinh nắp bóp nhỏ giọt",
+    "mo_ta": "Serum vitamin C dạng lỏng, chai thủy tinh màu hổ phách 30 ml có nắp bóp nhỏ giọt để lấy đúng lượng.\n\nCách dùng: rửa mặt sạch, nhỏ 2 đến 3 giọt ra tay, thoa đều lên mặt rồi thoa kem dưỡng ẩm. Ban ngày dùng thêm kem chống nắng.\n\nLần đầu dùng nên thoa thử ở cổ tay trước một ngày, thấy rát thì ngưng. Da nhạy cảm nên bắt đầu cách ngày. Đậy kín nắp, để nơi khô mát. Đây là mỹ phẩm dưỡng da, không phải thuốc.",
+    "diem_ban": [
+     "Chai thủy tinh hổ phách 30 ml",
+     "Nắp bóp nhỏ giọt, lấy đúng lượng",
+     "Có phiếu công bố mỹ phẩm"
+    ],
+    "phan_loai": [
+     {
+      "nhom": "Dung tích",
+      "lua_chon": [
+       "30ml"
+      ]
+     }
+    ],
+    "thuoc_tinh": {
+     "Thương hiệu": "Hạt Mơ",
+     "Dung tích": "30ml",
+     "Xuất xứ": "chủ shop điền",
+     "Nhà sản xuất": "chủ shop điền"
+    },
+    "tu_khoa": [
+     "serum vitamin c",
+     "serum dưỡng da"
+    ]
+   },
+   "anh": {
+    "vai": {
+     "bia": "01-mat-truoc.jpg",
+     "loi_ich": "01-mat-truoc.jpg",
+     "kich_thuoc": "01-mat-truoc.jpg",
+     "trong_hop": "04-trai-phang.jpg",
+     "can": "03-can-giot.jpg",
+     "cach_dung": "01-mat-truoc.jpg",
+     "boi_canh": "02-nghieng.jpg"
+    },
+    "bia_chu": "Serum vitamin C 30 ml",
+    "loi_ich_tieu_de": "Nhỏ giọt, lấy đúng lượng",
+    "loi_ich": [
+     "Chai thủy tinh hổ phách",
+     "Nắp bóp nhỏ giọt",
+     "Có phiếu công bố"
+    ],
+    "kich_thuoc": {
+     "cao_cm": 11,
+     "rong_cm": 3.8,
+     "ghi_chu": "Chai 30 ml"
+    },
+    "trong_hop": [
+     "Chai 30 ml",
+     "Hộp giấy"
+    ],
+    "can_tieu_de": "Dạng lỏng, thấm nhanh",
+    "can_chu": "2–3 giọt cho cả mặt",
+    "cach_dung_tieu_de": "Dùng sau khi rửa mặt",
+    "cach_dung": [
+     "Rửa mặt sạch",
+     "Nhỏ 2–3 giọt",
+     "Thoa kem dưỡng"
+    ]
+   },
+   "video": {
+    "moc": "2 giọt là đủ cho cả mặt",
+    "loi_ich": [
+     "Nắp bóp nhỏ giọt",
+     "Chai thủy tinh hổ phách"
+    ],
+    "goi": "Bấm giỏ hàng để xem"
+   }
+  }
+ ]
+}

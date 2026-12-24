@@ -48,6 +48,7 @@ GOC = os.path.dirname(os.path.dirname(PHONG))
 NGANH = os.path.join(PHONG, "nganh")
 CA_THU = os.path.join(NGANH, "ca-thu")
 NHAT_KY = os.path.join(GOC, "DONG-BO-MAY-CHAM.md")
+LUAT = os.path.join(PHONG, "luat-noi-dung.md")
 sys.path.insert(0, HERE)
 import ho_so  # noqa: E402
 import soi_bai_fb as G  # noqa: E402
@@ -123,6 +124,31 @@ def doc_tep_nganh(ma):
         elif khoa not in o:
             o[khoa] = gt
     return o
+
+
+def bang_muc_6():
+    """Bảng 5 cột mục 6 của luat-noi-dung.md -> [(ngành, [từ khoá], [chữ cấm])].
+    Cùng luật đọc với khoi_tao.bang_nganh() (Bản Trọn bộ); thu_nganh.py dùng lại hàm này."""
+    if not os.path.isfile(LUAT):
+        return []
+    m = re.search(r"^## 6\..*?(?=^## 7\.|\Z)", doc(LUAT), re.M | re.S)
+    ra = []
+    for ln in (m.group(0) if m else "").splitlines():
+        cot = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cot) != 5 or cot[0] in ("Ngành", "") or set(cot[0]) <= set("-: "):
+            continue
+        tk = [] if cot[1].startswith("—") else [x.strip() for x in cot[1].split(" · ") if x.strip()]
+        cc = [] if cot[3].startswith("—") else [x.strip() for x in cot[3].split(" · ") if x.strip()]
+        ra.append((cot[0], tk, cc))
+    return ra
+
+
+def khop_muc_6(o, bang=None):
+    """Các dòng mục 6 mà ô `nganh` + `san_pham_dich_vu` của hồ sơ khớp từ khoá (ngành có luật quảng cáo riêng)."""
+    bang = bang_muc_6() if bang is None else bang
+    van = nfc((o.get("nganh") or "") + " · " + (o.get("san_pham_dich_vu") or "")).lower()
+    return [(t, cc) for t, tk, cc in bang
+            if any(re.search(r"(?<!\w)" + re.escape(nfc(x).lower()) + r"(?!\w)", van) for x in tk)]
 
 
 def chung_co_dieu_kien(o):
@@ -317,6 +343,16 @@ def main():
     if not os.path.isfile(a.ho_so):
         print("HỎNG: không có hồ sơ %s" % a.ho_so)
         return 2
+    if a.ghi:
+        sys.path.insert(0, os.path.join(GOC, "cong-cu"))
+        import vung_an_toan as VAT  # vòng 13 · KW: --ghi chỉ sửa hồ sơ (của shop / hồ sơ mẫu / bản chép trong _tam), không tệp khác
+        for co, d, kw in (("--ho-so", a.ho_so, dict(them=("HO-SO-DOANH-NGHIEP.md", "vi-du-ho-so/ho-so-*.md", "_tam/**"), duoi=(".md",),
+                                                     vung_chung=False, bo_qua_ten=True)),
+                          ("--nhat-ky", a.nhat_ky, dict(them=("DONG-BO-MAY-CHAM.md",), ten="DONG-BO-MAY-CHAM.md"))):
+            ld = VAT.ly_do_cam_ghi(d, **kw)
+            if ld:
+                print(VAT.bao_tu_choi("dong_bo_nganh.py --ghi", co, d, ld))
+                return 2
     c_khach = nap_ban_chep(a.ho_so)
     kq = tinh(ng, c_khach["o"])
     print("ĐỒNG BỘ MÁY CHẤM · ngành %s · hồ sơ %s" % (a.ma, os.path.relpath(a.ho_so, GOC)))
@@ -332,8 +368,14 @@ def main():
     if ng.get("doi_khi_trung"):
         print("  ⚠️ tệp ngành còn dòng doi_khi_trung (cách vòng 2) — vòng 3 không dùng nữa, bỏ dòng đó")
     lq = (c_khach["o"].get("luat_quang_cao_rieng") or "").strip().lower()
-    if (kq["cau"] or ds(ng.get("chu_cam_nganh"))) and lq.startswith("không"):
-        print("  ⚠️ ngành có luật quảng cáo riêng mà ô luat_quang_cao_rieng ghi 'không' — sửa ô đó (luat-noi-dung.md mục 6)")
+    # vòng 14 · G-N: chữ cấm ngành KHÔNG có nghĩa là ngành có luật quảng cáo riêng (gốm có chữ cấm vì nói sai sự thật,
+    # không có luật riêng). Luật riêng = có câu bắt buộc, hoặc ngành khớp từ khoá một dòng mục 6 của luat-noi-dung.md
+    # có chữ cấm máy (cùng điều thu_nganh.py đòi `có`). Dòng mục 6 không có chữ máy (`—`) chỉ là "đọc thêm": từ khoá
+    # rộng (`căn hộ` khớp "bàn ăn cho căn hộ") ⇒ không báo, để khỏi hỏi oan chủ.
+    luat = [t for t, cc in khop_muc_6(c_khach["o"]) if cc]
+    if (kq["cau"] or luat) and lq.startswith("không"):
+        print("  ⚠️ ngành có luật quảng cáo riêng (%s) mà ô luat_quang_cao_rieng ghi 'không' — sửa ô đó (luat-noi-dung.md mục 6)"
+              % (" · ".join(x[:40] for x in luat) or "có câu bắt buộc"))
     if kq["xung"]:
         print("\nXUNG ĐỘT — chưa ghi gì (%d):" % len(kq["xung"]))
         for x in kq["xung"]:

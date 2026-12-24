@@ -7,6 +7,8 @@ Hai phần:
    luật mang chữ khuôn trần, AI đọc rồi nói lại. Luật viết "chủ" (= ô `chu` của hồ sơ); thẻ máy trong sổ viết trong dấu code.
    Quét: AGENTS.md, CLAUDE.md, .claude/skills/*/SKILL.md, .claude/agents/*.md, dieu-phoi/*.md, dieu-phoi/*/*.md,
    phong/AGENTS.md, phong/*/{AGENTS,NAP-PHONG,KIEM-CHUNG,CAU-HOI}.md, và BANG-DIEU-KHIEN.md (nếu đã sinh).
+   (vòng 14 · BH27 G-G) dòng DỮ LIỆU của sổ (dòng `- …`/`| …` của dieu-phoi/so-chung.md) còn chữ khuôn ⇒ chỉ CẢNH BÁO, không
+   TRƯỢT — sổ của người mua, AI không được sửa dòng cũ; chủ tự sửa bằng Notepad.
    "Trần" = ngoài `code` một dòng và ngoài khối ``` . Được phép: CHO_PHEP dưới (mỗi dòng một lý do). Không quét HO-SO-DOANH-NGHIEP.md.
 2. CHUỖI IN (BH17) — mọi script `.py .bat .cmd .mjs .js .cjs .ps1 .sh` của khung (trừ _tam, node_modules). Vì sao: BH16 thấy script
    phòng Video in thẳng chữ khuôn ra cửa sổ đen của người mua (`title`, `echo`, `print`). Luật: chuỗi trong mã (không phải chú thích)
@@ -60,7 +62,20 @@ def khuon_tran(s):
     return ra
 
 
-def kiem(goc):
+def la_so(rel):
+    """sổ (dieu-phoi/so-chung.md, phong/<phòng>/so.md): dòng dữ liệu là của người mua — AI chỉ ghi thêm, ⛔ sửa dòng cũ."""
+    return rel == "dieu-phoi/so-chung.md" or re.fullmatch(r"phong/[^/]+/so\.md", rel) is not None
+
+
+def dong_du_lieu_so(s, i):
+    """dòng thứ i (đếm từ 1) của sổ là dòng dữ liệu (nhật ký, việc mở, án lệ) — không phải khuôn/luật đầu sổ."""
+    d = s.splitlines()[i - 1].lstrip()
+    return d.startswith("- ") or d.startswith("| ")
+
+
+def kiem(goc, canh_bao=None):
+    """-> [lỗi]. (vòng 14 · BH27 G-G) dòng DỮ LIỆU của sổ còn chữ khuôn (AI bản cũ chép khuôn vào nhật ký) KHÔNG làm TRƯỢT:
+    sổ là của người mua, AI không được sửa dòng cũ ⇒ /khoi-tao bị khoá mãi. Đưa vào canh_bao (list) để báo chủ tự sửa."""
     loi = []
     for rel in tep_quet(goc):
         if (rel, "*") in CHO_PHEP:
@@ -68,8 +83,13 @@ def kiem(goc):
         with open(os.path.join(goc, rel), encoding="utf-8", errors="replace") as f:
             s = f.read()
         for i, k in khuon_tran(s):
-            if (rel, k) not in CHO_PHEP:
-                loi.append(f"{rel}:{i} còn chữ khuôn trần {k}")
+            if (rel, k) in CHO_PHEP:
+                continue
+            if la_so(rel) and dong_du_lieu_so(s, i):
+                if canh_bao is not None:
+                    canh_bao.append(f"{rel}:{i} dòng sổ còn chữ khuôn {k}")
+                continue
+            loi.append(f"{rel}:{i} còn chữ khuôn trần {k}")
     return loi
 
 
@@ -220,7 +240,10 @@ def main():
     ma = 0
     if not a.chi_in:
         n = len(tep_quet(a.goc))
-        loi = kiem(a.goc)
+        cb = []
+        loi = kiem(a.goc, cb)
+        for x in cb[:10]:
+            print(f"LƯU Ý (không tính trượt) — {x}: sổ của chủ, chủ tự sửa bằng Notepad")
         if loi:
             print(f"TRƯỢT — {len(loi)} chỗ chữ khuôn trần trong {n} tệp Điều phối/phòng đọc (Điều phối sẽ nói chữ khuôn ra miệng):")
             for x in loi[:40]:

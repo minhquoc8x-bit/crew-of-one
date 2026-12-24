@@ -217,9 +217,10 @@ def dien_ten(s, ten, html=False):
 
 def ghi_nguyen_tu(path, noi_dung, ma="utf-8"):
     tmp = path + ".tmp"
+    # ghi: chỉ hai tên tệp cố định của bảng điều khiển trong gốc khung (--goc phải là một gốc khung — la_goc ở main)
     with open(tmp, "w", encoding=ma, newline="\n") as f:
         f.write(noi_dung)
-    os.replace(tmp, path)
+    os.replace(tmp, path)  # ghi: như trên
 
 
 # ---------- đọc xlsx bằng zipfile + xml (thư viện chuẩn) ----------
@@ -1529,6 +1530,42 @@ def dong_kenh_md(kenh, rong, tran):
     return L
 
 
+def ban_va_moi(goc, bay_gio=None, ngay=7):
+    """(vòng 14 · BH27 G-H) lần nâng cấp gần nhất trong `ngay` ngày qua: báo cáo giu-lai-khi-nang-cap/NANG-CAP-<giờ>.md
+    -> chuỗi tóm tắt cho dòng 🔄 (rỗng = không có). Chỉ đọc, không ghi."""
+    d = os.path.join(goc, "giu-lai-khi-nang-cap")
+    try:
+        ds = sorted(f for f in os.listdir(d) if re.fullmatch(r"NANG-CAP-\d{8}-\d{6}\.md", f))
+    except OSError:
+        return ""
+    if not ds:
+        return ""
+    ten = ds[-1]
+    try:
+        t = time.mktime(time.strptime(ten[9:24], "%Y%m%d-%H%M%S"))
+    except ValueError:
+        return ""
+    if (bay_gio or time.time()) - t > ngay * 86400:
+        return ""
+    try:
+        s = open(os.path.join(d, ten), encoding="utf-8").read()
+    except OSError:
+        return ""
+    def dem(dau):
+        m = re.search(r"(?m)^" + re.escape(dau) + r"[^\n]*?: (\d+)$", s)
+        return int(m.group(1)) if m else 0
+    can = [(dem("⚠️ GIỮ CẢ HAI"), "tệp GIỮ CẢ HAI (chỉ cần đọc nếu chủ từng sửa tay tệp khung đó)"),
+           (dem("Việc cũ đã ĐẠT — sổ GIỮ"), "việc cũ luật mới chấm khác (sổ giữ kết quả cũ; muốn làm lại thì giao lại)"),
+           (dem("⚠️ Sổ có dòng nhật ký còn chữ khuôn"), "chỗ sổ còn chữ khuôn — chủ tự sửa bằng Notepad"),
+           (dem("⚠️ Hồ sơ THIẾU Ô"), "ô hồ sơ mới chưa điền — gõ /khoi-tao"),
+           (dem("Lỗi"), "lỗi lúc nâng cấp")]
+    ds_can = [f"{n} {t}" for n, t in can if n]
+    bot = "bot dựng lại từ dữ liệu của chủ" if "dựng lại từ dữ liệu của bạn" in s else ""
+    ngay_s = time.strftime("%d/%m %H:%M", time.localtime(t))
+    return (f"`giu-lai-khi-nang-cap/{ten}` ({ngay_s})" + (f" · {bot}" if bot else "") + " · "
+            + (" · ".join(ds_can) if ds_can else "không có việc gì cần chủ làm"))
+
+
 def render_md(d, muc_cat=0):
     """Tự cắt theo MUC_CAT. Số sống / {{CHU}} / Đầu ra chưa nghiệm thu / 🧭 luôn in đủ, nguyên văn."""
     c = MUC_CAT[min(muc_cat, len(MUC_CAT) - 1)]
@@ -1549,6 +1586,9 @@ def render_md(d, muc_cat=0):
     if d.get("may_thieu"):
         a(f"> 🧰 **Máy thiếu (MO.bat dò lúc mở):** {d['may_thieu'].replace(',', ', ')} — việc của phòng cần món đó: báo chủ MỘT lần kèm lệnh cài "
           "(`py -B cong-cu/phu-thuoc/yeu_cau_may.py --may --phong <phòng>`), ⛔ tự cài; phòng không cần món đó cứ làm.")
+    if d.get("ban_va"):
+        a(f"> 🔄 **Vừa lên bản vá:** {d['ban_va']} — báo chủ MỘT lần, ngắn, đúng các mục này (đọc báo cáo đó khi chủ hỏi chi tiết); "
+          "⛔ tự sửa sổ, ⛔ ghép tay tệp giữ cả hai thay chủ.")
     a("")
     # Số sống
     a("## 💰 Số sống (`dieu-phoi/SO-SONG.csv` — số trong sổ hay brief mà khác đây thì đây đúng)")
@@ -2255,6 +2295,7 @@ def main():
     except OSError:
         d["may_thieu"] = ""
     d["ho_so"] = trang_thai_ho_so(goc)
+    d["ban_va"] = ban_va_moi(goc)
     THOI_GIAN["thu thập nguồn (tổng)"] = time.perf_counter() - t0
     loi = d["loi"]
 

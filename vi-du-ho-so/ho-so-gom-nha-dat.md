@@ -78,5 +78,9 @@
 - bot_xin_so: không
 - mau_giay_to: tem ghi loại men và cách dùng
 
+## 7.8 Riêng phòng `shop-san` (Shopee, TikTok Shop)
+- san_ban: shopee · tiktok-shop
+- loai_nguoi_ban: cá nhân
+
 ## 8. Khởi Tạo ghi — chỉ sau khi người mua gật
 - phong_tat: không

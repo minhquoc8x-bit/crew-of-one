@@ -784,6 +784,12 @@ def phan_loai_chu_cam(van, chu, khong_lam=()):
         cau_ke = ke[:m2.start()] if m2 else ke
         if _mien_phu_dinh(_ve_truoc(truoc), c_tu, kl) or _mien_chuyen_mon(cau_truoc, cau_sau, cau_ke):
             continue
+        # (vòng 14 · BH27 G-E) chỗ khớp nằm trong NGUYÊN VĂN một mục ô khong_lam mở bằng chữ phủ định ("không bán đồ gốm giả
+        # cổ gọi là cổ vật") ⇒ đó là lời từ chối của chủ, phòng Web phải ghi đúng ô đó ⇒ không chặn. Trước: vế giữa "không"
+        # và chữ cấm dài hơn 4 chữ ⇒ chặn ⇒ --co đòi ghi mà --cam cấm, chặng web không thể ĐẠT.
+        if any(k.split()[:1] and k.split()[0] in PHU_DINH and c in k
+               and dong[max(0, v - k.index(c)):v - k.index(c) + len(k)] == k for k in kl):
+            continue
         return "cam"
     return "xem"
 
@@ -1019,7 +1025,7 @@ def chay_co_luu(a):
         return 2
     os.makedirs(os.path.dirname(p), exist_ok=True)
     cu = sys.stdout
-    with open(p, "w", encoding="utf-8", newline="") as f:
+    with open(p, "w", encoding="utf-8", newline="") as f:  # ghi: --luu chỉ nhận tệp trong `_tam/` của gốc khung (dich_luu)
         sys.stdout = _Chep(cu, f)
         try:
             ma = chay(a)

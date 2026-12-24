@@ -10,5 +10,5 @@ Dữ liệu thật ở lại máy người dùng: AI chỉ thấy FORM (tên she
 | Người dựng / sửa phòng | `AGENTS.md` (luật + lý do) → `NAP-PHONG.md` (hiện trạng) → `skill/tro-ly-van-phong/` |
 | Điều phối nghiệm thu | `KIEM-CHUNG.md` (tự cộng vào phiếu `· Phòng: van-phong`) + tính lại công thức Excel trên `vi-du/` |
 
-Đóng gói: `py -B dong_goi.py --ra <thư mục ra>` ⇒ `tro-ly-van-phong.zip` (thư mục skill ở gốc zip) + bản dự phòng mô tả không dấu.
+Đóng gói: `py -B dong_goi.py` (mặc định ra `_tam/van-phong/`; `--ra` chỉ nhận thư mục trong `_tam/` hoặc thư mục tạm của Windows) ⇒ `tro-ly-van-phong.zip` (thư mục skill ở gốc zip) + bản dự phòng mô tả không dấu.
 `vi-du/` là FORM GIẢ + dữ liệu GIẢ (không vào zip); file .xlsx giả sinh bằng `py -B vi-du/tao_vi_du.py` (ghi ra `_tam/`). `so.md` để trống cho người mua.
